@@ -723,8 +723,9 @@
     @media (hover: hover) and (pointer: fine) { .chip:hover { border-color: var(--ink); } }
     @media (pointer: coarse) { .chip { padding: 8px 14px; font-size: 12.5px; } .chips { scrollbar-width: none; } .chips::-webkit-scrollbar { display: none; } }
     @media (max-width: 680px) {
-      .row-l { flex-direction: column; align-items: stretch; gap: 6px; margin-top: 12px; }
-      .chips { margin: 0 -16px; padding: 0 16px 2px; scroll-padding: 0 16px; }
+      .row-l { flex-direction: column; flex-wrap: nowrap; align-items: stretch; gap: 6px; margin-top: 12px; min-width: 0; }
+      .row-l .chips { width: 100%; max-width: 100%; min-width: 0; }
+      .chips { margin: 0; padding: 0 0 4px; scroll-padding: 0 16px; }
       .sbox { padding: 14px 16px; }
       .field input { font-size: 16px; } /* evita el zoom automàtic d'iOS */
     }
