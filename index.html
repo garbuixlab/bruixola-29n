@@ -168,11 +168,14 @@
     }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: center; }
     .btn-lime { background: var(--lime); border-color: var(--lime); color: var(--ink); padding: 15px 26px; font-size: 14.5px; }
-    .btn-ghost { background: transparent; border-color: rgba(255, 255, 255, .28); color: #fff; padding: 15px 22px; font-size: 14.5px; }
+    .btn-ghost { background: var(--ink); border-color: rgba(255, 255, 255, .28); color: #fff; padding: 15px 22px; font-size: 14.5px; }
     @media (hover: hover) and (pointer: fine) {
       .btn-lime:hover { background: #e2ff6a; border-color: #e2ff6a; }
-      .btn-ghost:hover { background: rgba(255, 255, 255, .08); border-color: rgba(255, 255, 255, .5); }
+      .btn-ghost:hover { background: #1f211e; border-color: rgba(255, 255, 255, .5); }
     }
+    .hero-link { display: inline-block; margin-top: 16px; font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, .78); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .35); text-underline-offset: 4px; transition: color .15s ease, text-decoration-color .15s ease; }
+    .hero-link:hover { color: var(--lime); text-decoration-color: var(--lime); }
+    @media (hover: none) { .hero-link:hover { color: rgba(255, 255, 255, .78); } }
 
     /* Escenari de les targetes: tota la caixa, ancorat a la vora inferior.
        Totes les mides són en cqw (1 % de l'amplada de la caixa), igual que la referència. */
@@ -218,7 +221,8 @@
       .hero-copy { font-size: 13.5px; line-height: 1.45; margin-bottom: 16px; }
       .hero-actions { width: 100%; gap: 8px; }
       .hero-actions .btn { flex: 1 1 auto; justify-content: center; padding: 13px 18px; }
-      .pcard { left: var(--mx); bottom: var(--myb); rotate: var(--mrot); width: 42cqw; }
+      .pcard { left: var(--mx); bottom: var(--myb); rotate: var(--mrot); width: 40cqw; }
+      .hero-link { margin-top: 12px; }
       .pc-in { padding: 9cqw 9cqw 8cqw 10cqw; }
       .pc-name { font-size: var(--nf, 19cqw); }
       .pc-cand { font-size: 6.2cqw; margin-top: 3cqw; }
@@ -257,13 +261,14 @@
     .brand-credit { font-size: 11.5px; color: var(--mute); }
 
     .nav-pills { display: flex; gap: 5px; align-items: center; }
-    .nav-pills button {
+    .nav-pills button, .nav-pills a.ext-link {
       border: 1px solid var(--line); background: var(--surface); color: var(--ink-2);
       font-family: var(--f-body); font-size: 12.5px; font-weight: 500;
       padding: 5px 14px; border-radius: 999px; cursor: pointer; white-space: nowrap;
       transition: background-color .15s ease, border-color .15s ease, color .15s ease;
     }
-    @media (hover: hover) and (pointer: fine) { .nav-pills button:hover { border-color: var(--ink); color: var(--ink); } }
+    @media (hover: hover) and (pointer: fine) { .nav-pills button:hover, .nav-pills a.ext-link:hover { border-color: var(--ink); color: var(--ink); } }
+    .nav-pills a.ext-link { text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
     .nav-pills button.active { background: var(--lime); border-color: var(--lime); color: var(--ink); font-weight: 600; }
 
     .desktop-only { display: flex; align-items: center; gap: 8px; }
@@ -299,7 +304,7 @@
     }
     .mobile-drawer.open { display: flex; animation: drawerIn .2s var(--ease-out); }
     @keyframes drawerIn { from { opacity: 0; transform: translateY(-6px) scale(.97); } }
-    .mobile-drawer button {
+    .mobile-drawer button, .mobile-drawer a.ext-link {
       width: 100%;
       text-align: left;
       border: 1px solid var(--line);
@@ -315,7 +320,8 @@
       align-items: center;
       transition: transform .12s var(--ease-out);
     }
-    .mobile-drawer button:active { transform: scale(.98); }
+    .mobile-drawer button:active, .mobile-drawer a.ext-link:active { transform: scale(.98); }
+    .mobile-drawer a.ext-link { text-decoration: none; display: flex; justify-content: space-between; align-items: center; font: 500 13.5px var(--f-body); color: var(--ink); background: var(--soft); border: 1px solid var(--line); padding: 13px 16px; min-height: 48px; border-radius: 14px; }
     .mobile-drawer button.active {
       background: var(--lime);
       border-color: var(--lime);
@@ -879,6 +885,7 @@
               <button type="button" class="btn btn-lime" id="startTestBtn">Començar el test →</button>
               <button type="button" class="btn btn-ghost" id="skipToExploreBtn">Consultar els programes</button>
             </div>
+            <a class="hero-link" href="https://bruixola29n.garbuix.site/mesa">T'ha tocat mesa? Consulta la guia pràctica →</a>
           </div>
 
           </div>
@@ -924,6 +931,7 @@
       <div class="nav-pills desktop-only" id="stage2Bar" hidden>
         <button type="button" class="active">Qüestionari</button>
         <button type="button" id="skipFromTestBtn">Saltar i consultar programes →</button>
+        <a class="ext-link" href="https://bruixola29n.garbuix.site/mesa">Guia de mesa ↗</a>
       </div>
 
       <div class="nav-pills desktop-only" id="stage3Bar" hidden>
@@ -931,6 +939,7 @@
         <button type="button" data-subview="search">Cercador</button>
         <button type="button" data-subview="parties">Partit a partit</button>
         <button type="button" data-subview="method">Mètode i fonts</button>
+        <a class="ext-link" href="https://bruixola29n.garbuix.site/mesa">Guia de mesa ↗</a>
       </div>
 
       <button type="button" class="btn btn-outline btn-sm desktop-only" id="backToTestBtn" hidden>← Modificar respostes</button>
@@ -1774,7 +1783,7 @@ const pts = (pid, tid) => D[pid][tid][1].map(([x, pg], i) => ({ x, pg, e: E[pid 
 (() => {
   const DESK = { pp:[13.4,9.3,9.9], erc:[56.7,9.7,-11.7], vox:[82.0,8.5,5.6], psc:[14.5,24.5,22.2], comuns:[37.7,17.0,-30.7], junts:[87.2,24.3,-12.9] };
   // Mòbil: disposició de la referència (x, centre; y, centre des de la base; rotació), en cqw de la caixa
-  const MOB  = { psc:[25.4,74.5,22], comuns:[70.9,71.5,-31], pp:[29.6,46.1,10], junts:[75.9,44,-13], erc:[25.5,17,-9], vox:[70.7,15.6,5] };
+  const MOB  = { psc:[25.4,70,22], comuns:[70.9,67,-31], pp:[29.6,43,10], junts:[75.9,41,-13], erc:[25.5,15,-9], vox:[70.7,14,5] };
   const NAMES = { comuns: { text: "Front ampli", size: "15.5cqw" } };
   // Ordre de caiguda: primer la base de la pila, després les peces de dalt
   // Ordre al DOM = ordre de superposició: les de sota primer, i a cada fila les de la dreta per sobre.
@@ -1883,6 +1892,7 @@ function renderMobileDrawer() {
     drawer.innerHTML = `
       <button type="button" class="active"><span>Qüestionari</span><span>●</span></button>
       <button type="button" id="mobSkipBtn"><span>Saltar i consultar programes</span><span>→</span></button>
+      <a class="ext-link" href="https://bruixola29n.garbuix.site/mesa"><span>Guia de mesa</span><span>↗</span></a>
       <button type="button" id="mobHomeBtn"><span>Tornar a l'inici</span><span>⌂</span></button>`;
     $("#mobSkipBtn").addEventListener("click", () => { toggleMobileMenu(false); setStage("results", "parties"); });
     $("#mobHomeBtn").addEventListener("click", () => { toggleMobileMenu(false); setStage("welcome"); });
@@ -1898,6 +1908,7 @@ function renderMobileDrawer() {
         <span>${it.label}</span><span>${state.subview === it.id ? "●" : "→"}</span>
       </button>`).join("") + `
       <button type="button" id="mobEditTestBtn"><span>← Modificar respostes del test</span></button>
+      <a class="ext-link" href="https://bruixola29n.garbuix.site/mesa"><span>Guia de mesa</span><span>↗</span></a>
       <button type="button" id="mobHomeBtn"><span>Tornar a l'inici</span><span>⌂</span></button>`;
 
     drawer.querySelectorAll("[data-mob-sv]").forEach(btn => {
