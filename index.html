@@ -758,7 +758,7 @@
     .pc header { display: flex; align-items: center; gap: 12px; padding: 16px 20px; background: var(--pc-tint, var(--soft)); }
     .pc header .nm { font-family: var(--f-serif); font-size: 28px; font-weight: 400; line-height: 1; color: inherit; }
     .pc header .fn { font-size: 12.5px; color: inherit; opacity: .8; margin-top: 3px; }
-    .cnt { margin-left: auto; font-size: 11.5px; font-weight: 600; background: rgba(255,255,255,.72); padding: 4px 10px; border-radius: 999px; color: var(--ink); }
+    .cnt { margin-left: auto; flex-shrink: 0; white-space: nowrap; font-size: 11.5px; font-weight: 600; background: rgba(255,255,255,.72); padding: 4px 10px; border-radius: 999px; color: var(--ink); }
     .sumbox { margin: 14px 20px 4px; padding: 12px 15px; border-radius: 14px; background: var(--soft); font-size: 14px; font-weight: 500; color: var(--ink); line-height: 1.45; }
     .pts { list-style: none; margin: 0; padding: 4px 20px 16px; }
     .pts li { padding: 11px 0; border-top: 1px solid var(--line); }
@@ -2659,7 +2659,7 @@ function search(raw) {
     if (!items.length && !sums.length) continue;
     const real = items.filter(o => o.pg !== "—").length;
     count += real; np++;
-    html += `<article class="pc">${cardHead(p, `<span class="cnt">${real} proposta${real === 1 ? "" : "es"}</span>`)}
+    html += `<article class="pc">${cardHead(p, `<span class="cnt">${real} ${real === 1 ? "proposta" : "propostes"}</span>`)}
       ${sums.map(([t, s]) => `<div class="sumbox">${sums.length > 1 ? `<span class="tg-soft">${esc(t.n)}</span> ` : ""}${esc(s)}</div>`).join("")}
       <ul class="pts">${items.map(o => liHtml(p.id, o, topics.includes(TM[o.t]) ? "" : q, topics.length !== 1 || !topics.includes(TM[o.t]))).join("")}</ul></article>`;
   }
