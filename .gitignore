@@ -1,0 +1,5 @@
+# Només es publica la web. Els documents de disseny i els fitxers de treball queden en local.
+*
+!.gitignore
+!index.html
+!README.md
