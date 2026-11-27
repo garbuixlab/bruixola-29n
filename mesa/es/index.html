@@ -106,18 +106,6 @@ nav a svg{width:24px;height:24px}
 nav a.on{color:var(--navy2)}
 nav a.on svg{stroke-width:2.4}
 /* modal */
-.sheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.45);display:none;align-items:flex-end;justify-content:center}
-.sheet.on{display:flex}
-.panel{background:var(--bg);width:100%;max-width:720px;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
-.ph{display:flex;align-items:center;justify-content:space-between}
-.ph h2{margin:0}
-.close{width:44px;height:44px;border:0;background:var(--line);border-radius:50%;font-size:20px;cursor:pointer}
-.ph-row{display:flex;gap:10px;align-items:center;padding:12px 14px;border-top:1px solid var(--line)}
-.ph-row:first-child{border-top:0}
-.ph-row div{flex:1}.ph-row b{display:block}.ph-row small{color:var(--mute);font-size:13px;display:block}
-.ph-row input{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font-size:16px;margin-top:6px;background:var(--card)}
-.call{min-width:64px;min-height:44px;border-radius:12px;background:var(--ok);color:#fff;font-weight:700;text-decoration:none;display:grid;place-items:center;padding:0 12px}
-.call.off{background:var(--line);color:var(--mute);pointer-events:none}
 .foot{font-size:12.5px;color:var(--mute);margin:26px 0 10px;text-align:center}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:380px){.ballots{grid-template-columns:minmax(0,1fr)}h2{font-size:23px}}
@@ -168,16 +156,13 @@ nav{background:#fff;border-top:1px solid var(--line)}
 nav a{font-size:12px;font-weight:500}
 nav a.on{color:var(--ink);background:var(--lime);border-radius:14px;margin:6px 8px;padding-top:6px;padding-bottom:7px}
 nav a.on svg{stroke-width:2.2}
-.sheet{background:rgba(20,21,19,.45)}
-.panel{border-radius:24px 24px 0 0}
-.call{background:var(--ok);border-radius:14px}
 .foot{font-size:12.5px}
 mark{background:var(--lime);color:var(--ink)}
 @media(max-width:380px){h2{font-size:36px}}
 
 /* Selector d'idioma ES | CA */
 .hrow h1{font-size:clamp(20px,6vw,26px)}
-@media(max-width:420px){.tel-t{display:none}.tel{padding:9px 12px}.lang a{padding:5px 8px}}
+@media(max-width:420px){.tel{padding:9px 12px}.lang a{padding:5px 8px}}
 
 .lang{display:flex;flex:none;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:3px}
 .lang a{color:rgba(255,255,255,.82);text-decoration:none;font-size:12.5px;font-weight:600;padding:6px 10px;border-radius:999px;min-height:32px;display:flex;align-items:center}
@@ -223,7 +208,7 @@ nav a svg{flex:none}
     <div class="lang" role="group" aria-label="Idioma">
       <a href="" class="on" data-l="es" lang="es" aria-current="page">ES</a><a href="/mesa/" data-l="ca" lang="ca">CA</a>
     </div>
-    <button class="tel" id="openTel" aria-label="Teléfonos útiles"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg><span class="tel-t">Ayuda</span></button>
+    <a class="tel" href="https://bruixola29n.garbuix.site/">Brúixola 29N</a>
   </div>
   <button class="now" id="now"><i class="dot"></i><div><b id="nowT">…</b><span id="nowS"></span></div></button>
 </header>
@@ -356,15 +341,6 @@ nav a svg{flex:none}
 <p class="foot">Guía de apoyo no oficial basada en el Manual de instrucciones para Mesas electorales · Elecciones a Cortes Generales 2026. Ante cualquier duda prevalecen el manual, el representante de la Administración y la Junta Electoral de Zona.</p>
 </main>
 
-
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="telh">
-  <div class="panel">
-    <div class="ph"><h2 id="telh">¿A quién llamo?</h2><button class="close" id="closeTel" aria-label="Cerrar">×</button></div>
-    <p class="lead" style="margin-top:6px">Primero, el representante de la Administración: está en el local. Escribe aquí los números cuando te los den; se guardan en este móvil.</p>
-    <div class="card" id="tels"></div>
-    <div class="tip">El teléfono de la <b>Junta Electoral de Zona</b> te lo da el representante de la Administración a primera hora. Pídeselo nada más llegar.</div>
-  </div>
-</div>
 
 <script>
 {
@@ -559,7 +535,7 @@ function runSearch(){const q=$('#q').value.trim();$('#qx').style.display=q?'bloc
  $$('.chip').forEach(ch=>ch.classList.toggle('on',ch.textContent===q));
  if(!q){$('#count').textContent=`${C.length} situaciones. Toca una etiqueta o escribe.`;$('#res').innerHTML=C.map(c=>card(c,[],false)).join('');return}
  const r=search(q),qs=toks(q);
- if(!r.length){$('#count').textContent='';$('#res').innerHTML=`<div class="empty"><p><b>No encuentro “${q.replace(/</g,'&lt;')}”.</b></p><p>Prueba con otra palabra (por ejemplo, “urna”, “censo” o “correo”) o toca <b>Ayuda</b> arriba para ver a quién llamar.</p></div>`;return}
+ if(!r.length){$('#count').textContent='';$('#res').innerHTML=`<div class="empty"><p><b>No encuentro “${q.replace(/</g,'&lt;')}”.</b></p><p>Prueba con otra palabra (por ejemplo, “urna”, “censo” o “correo”).</p></div>`;return}
  $('#count').textContent=r.length===1?'1 resultado':`${r.length} resultados, el más probable primero`;
  $('#res').innerHTML=r.slice(0,12).map((x,i)=>card(x.c,qs,i===0)).join('')}
 
@@ -629,12 +605,6 @@ function dt(k='s'){const n=DT[k],el=$('#dtree');
  if(n[0]==='ok'||n[0]==='no'){el.innerHTML=`<div class="dq"><div class="${n[0]==='ok'?'okb':'warn'}" style="margin-top:0">${n[1]}</div><button class="btn" data-dt="s">Empezar de nuevo</button></div>`}
  else el.innerHTML=`<div class="dq"><p>${n[0]}</p><div class="btns">${n[1].map(([l,t],i)=>`<button class="btn${i===0?' pri':''}" data-dt="${t}">${l}</button>`).join('')}</div>${k!=='s'?'<button class="ghost" style="margin-top:12px" data-dt="s">← Volver al inicio</button>':''}</div>`}
 
-/* ---------- TELÉFONOS ---------- */
-const TELS=[['rep','Representante de la Administración','Está en el local. Es tu primer apoyo.',''],['jez','Junta Electoral de Zona','Material, falta de miembros, interrupciones.',''],['v1','Vocal 1','',''],['v2','Vocal 2','',''],['112','Emergencias','Sanitarias, policía y bomberos.','112']];
-function renderTels(){const st=store.get('tels',{});
- $('#tels').innerHTML=TELS.map(([id,n,d,fix])=>{const v=fix||st[id]||'';const clean=v.replace(/[^\d+]/g,'');
-  return `<div class="ph-row"><div><b>${n}</b>${d?`<small>${d}</small>`:''}${fix?`<small style="font-size:16px;color:var(--ink);font-weight:700">${fix}</small>`:`<input type="tel" inputmode="tel" data-tel="${id}" value="${v.replace(/"/g,'')}" placeholder="Escribe el número" aria-label="Teléfono de ${n}">`}</div><a class="call${clean?'':' off'}" href="tel:${clean}" data-call="${id}">Llamar</a></div>`}).join('')}
-
 /* ---------- AHORA TOCA ---------- */
 function now(){const d=new Date(),day=new Date(2026,10,29),t=d.getHours()+d.getMinutes()/60;
  const same=d.toDateString()===day.toDateString();let T,S,go;
@@ -661,7 +631,7 @@ const safe=f=>{try{f()}catch(e){console.error(e)}};
 safe(()=>$$('[data-list]').forEach(el=>renderList(el.dataset.list,el)));safe(renderEsc);safe(()=>renderCam('c'));
 $('#early').innerHTML=C.filter(c=>c.f==='8–9 h'&&/No se presenta|No llega|urna|después|Dudo/.test(c.t)).map(c=>card(c,[],false)).join('');
 $('#chips').innerHTML=CHIPS.map(c=>`<button class="chip">${c}</button>`).join('');
-[renderFaq,renderGlo,()=>dt(),renderTels,bindChecks,prog,runSearch].forEach(safe);setInterval(()=>safe(now),60000);
+[renderFaq,renderGlo,()=>dt(),bindChecks,prog,runSearch].forEach(safe);setInterval(()=>safe(now),60000);
 window.addEventListener('hashchange',route);
 $('#q').addEventListener('input',runSearch);
 $('#qx').addEventListener('click',()=>{$('#q').value='';runSearch();$('#q').focus()});
@@ -670,11 +640,6 @@ $('#gq').addEventListener('input',e=>renderGlo(e.target.value));
 $$('[data-seg]').forEach(b=>b.addEventListener('click',()=>{$$('[data-seg]').forEach(x=>x.classList.toggle('on',x===b));$('#seg-faq').hidden=b.dataset.seg!=='faq';$('#seg-glo').hidden=b.dataset.seg!=='glo'}));
 $$('[data-cam]').forEach(b=>b.addEventListener('click',()=>renderCam(b.dataset.cam)));
 $('#dtree').addEventListener('click',e=>{const b=e.target.closest('[data-dt]');if(b)dt(b.dataset.dt)});
-const sh=$('#sheet');$('#openTel').addEventListener('click',()=>sh.classList.add('on'));$('#closeTel').addEventListener('click',()=>sh.classList.remove('on'));
-sh.addEventListener('click',e=>{if(e.target===sh)sh.classList.remove('on')});
-document.addEventListener('keydown',e=>{if(e.key==='Escape')sh.classList.remove('on')});
-$('#tels').addEventListener('input',e=>{const i=e.target.closest('[data-tel]');if(!i)return;const st=store.get('tels',{});st[i.dataset.tel]=i.value;store.set('tels',st);
- const a=$(`[data-call="${i.dataset.tel}"]`),c=i.value.replace(/[^\d+]/g,'');a.href='tel:'+c;a.classList.toggle('off',!c)});
 }
 </script>
 <script>
