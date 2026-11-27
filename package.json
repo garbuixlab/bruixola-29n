@@ -1,0 +1,9 @@
+{
+  "name": "bruixola-29n",
+  "private": true,
+  "type": "module",
+  "description": "Web estàtica (index.html) + dues funcions de Vercel per a la vista prèvia dels resultats compartits (api/r.js i api/og.js).",
+  "dependencies": {
+    "@vercel/og": "0.11.1"
+  }
+}

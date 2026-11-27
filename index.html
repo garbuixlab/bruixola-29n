@@ -136,7 +136,7 @@
     }
     .hero-content {
       position: relative; z-index: 2;
-      padding: clamp(24px, 3.2vw, 48px) clamp(24px, 3.2vw, 48px) 0;
+      padding: clamp(18px, 2vw, 30px) clamp(24px, 3.2vw, 48px) 0;
       display: flex; flex-direction: column; align-items: center; text-align: center;
     }
     .hero-top { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
@@ -146,7 +146,7 @@
       padding: 6px 14px; border-radius: 999px; color: rgba(255, 255, 255, .82);
     }
     .pill-tag i { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); display: inline-block; }
-    .hero-main { margin-top: clamp(26px, 3.6vw, 56px); display: flex; flex-direction: column; align-items: center; }
+    .hero-main { margin-top: clamp(14px, 1.8vw, 28px); display: flex; flex-direction: column; align-items: center; }
     .hero-serif {
       font-family: var(--f-serif);
       font-size: clamp(54px, 6.4vw, 118px);
@@ -158,6 +158,14 @@
       text-wrap: balance;
     }
     .hero-serif em { font-style: italic; color: var(--lime); }
+    @media (min-width: 901px) {
+      .hero-serif { font-size: clamp(48px, min(6.4vw, 10.5vh), 118px); margin-bottom: min(22px, 2.2vh); }
+      .hero-main { margin-top: min(28px, 2.4vh); }
+      .hero-copy { margin-bottom: min(26px, 2.6vh); }
+    }
+    /* Salt de línia forçat: «Com orientes / el teu vot el 29N?» (al mòbil, salt natural) */
+    .hero-serif .hl { display: block; white-space: nowrap; }
+    @media (max-width: 560px) { .hero-serif .hl { display: inline; white-space: normal; } }
     .hero-copy {
       font-size: clamp(15px, 1.1vw, 16.5px);
       line-height: 1.55;
@@ -173,6 +181,9 @@
       .btn-lime:hover { background: #e2ff6a; border-color: #e2ff6a; }
       .btn-ghost:hover { background: #1f211e; border-color: rgba(255, 255, 255, .5); }
     }
+    .privacy-note { display: flex; gap: 8px; align-items: flex-start; margin: 10px 0 0; padding: 9px 12px; max-width: 72ch; border-radius: 12px; background: var(--soft); border: 1px solid var(--line); font-size: 12px; line-height: 1.45; color: var(--ink-2); }
+    .privacy-note svg { flex: none; margin-top: 2px; }
+    .privacy-note strong { color: var(--ink); font-weight: 600; }
     .hero-link { display: inline-block; margin-top: 16px; font-size: 14px; font-weight: 600; color: rgba(255, 255, 255, .78); text-decoration: underline; text-decoration-color: rgba(255, 255, 255, .35); text-underline-offset: 4px; transition: color .15s ease, text-decoration-color .15s ease; }
     .hero-link:hover { color: var(--lime); text-decoration-color: var(--lime); }
     @media (hover: none) { .hero-link:hover { color: rgba(255, 255, 255, .78); } }
@@ -189,7 +200,6 @@
       background: var(--pv); color: var(--pvt);
       border-radius: 8px;
       container-type: inline-size;
-      box-shadow: 0 14px 26px -16px rgba(0, 0, 0, .6);
       animation: pcDrop 1.7s cubic-bezier(.2, .7, .35, 1) both;
       animation-delay: var(--d, 0s);
       will-change: translate, opacity;
@@ -211,6 +221,13 @@
     @media (prefers-reduced-motion: reduce) {
       .pcard { animation: none; opacity: 1; }
     }
+    /* Mode amb gravetat (Matter.js): la posició i el gir els posa el motor de física cada fotograma */
+    .hero-stage.physics .pcard {
+      left: 0; top: 0; bottom: auto; translate: none; rotate: none;
+      animation: none; opacity: 0; transform-origin: 50% 50%; will-change: transform;
+    }
+    /* Tauleta: la pila fa servir la composició ampla, amb targetes proporcionades */
+    @media (min-width: 561px) and (max-width: 900px) { .hero-stage.physics .pcard { width: 25cqw; } }
 
     @media (max-width: 900px) {
       /* Caixa a tota l'alçada visible; el titular a dalt i les targetes apilades a baix, dins la caixa */
@@ -235,7 +252,32 @@
       flex: 1; border-radius: var(--r); padding: 22px; display: flex; flex-direction: column;
       justify-content: space-between; gap: 14px; min-height: 150px; background: var(--surface); border: 1px solid var(--line);
     }
+    /* El text dels passos no pot desbordar mai: la targeta no es fa més baixa que el seu contingut.
+       Si la columna no hi cap, és la graella la que creix (i la pàgina fa scroll), no el text el que surt. */
+    /* Escriptori (alçada fixa, sense scroll): si els passos no hi caben, el JS redueix --bps
+       fins que el text de cada pas hi cap sencer (vegeu fitSteps). */
+    @media (min-width: 1024px) {
+      .welcome-cards { --bps: 1; }
+      .bento-preview { min-height: 0; overflow: hidden; padding: calc(22px * var(--bps)); gap: calc(14px * var(--bps)); }
+      .bp-num { font-size: calc(clamp(52px, 5vw, 76px) * var(--bps)); margin-bottom: calc(8px * var(--bps)); }
+      .bp-desc { font-size: calc(13.5px * max(var(--bps), .82)); }
+      .bp-dots { margin: calc(2px * var(--bps)) 0 calc(12px * var(--bps)); }
+      .bp-dots i { width: calc(20px * max(var(--bps), .7)); height: calc(20px * max(var(--bps), .7)); }
+      .welcome-cards.tight .bp-dots { display: none; }
+      .welcome-cards.tight .bento-preview { justify-content: flex-start; padding: calc(14px * max(var(--bps), .7)) 16px; }
+      .welcome-cards.tight .bp-desc { font-size: 11.5px; line-height: 1.35; }
+    }
     .bento-preview.lime { background: var(--lime); border-color: transparent; }
+    /* Accés sota el pas 3: guia per a la presidència de mesa */
+    .welcome-actions { display: flex; flex-direction: column; gap: 8px; flex: none; }
+    .welcome-actions .btn { width: 100%; justify-content: center; text-align: center; padding: 10px 16px; font-size: 12.5px; }
+    .btn.btn-mesa { background: var(--surface); color: var(--ink); border: 1px solid var(--line); transition: background-color .2s var(--ease-out), border-color .2s var(--ease-out), transform .12s var(--ease-out); }
+    .btn.btn-mesa .arr { display: inline-block; transition: transform .25s var(--ease-out); }
+    @media (hover: hover) and (pointer: fine) {
+      .btn.btn-mesa:hover { background: var(--lime); border-color: var(--lime); }
+      .btn.btn-mesa:hover .arr { transform: translateX(5px); }
+    }
+    .btn.btn-mesa:focus-visible { background: var(--lime); border-color: var(--lime); }
     .bp-label { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .07em; color: var(--ink-2); opacity: .78; }
     .bp-num { font-family: var(--f-serif); font-size: clamp(52px, 5vw, 76px); line-height: .9; letter-spacing: -.03em; color: var(--ink); margin: 0 0 8px; }
     .bp-desc { font-size: 13.5px; line-height: 1.45; color: var(--ink-2); margin: 0; }
@@ -532,7 +574,7 @@
     .floating-lime-card.compact .fl-title { font-size: 22px; margin: 0; white-space: nowrap; }
     .floating-lime-card.compact .fl-bottom { flex-wrap: nowrap; align-items: center; gap: 12px; }
     .floating-lime-card.compact .fl-pct { font-size: 34px; line-height: 1; }
-    @media (max-width: 680px) { .floating-lime-card.compact .fl-title { font-size: 19px; } .floating-lime-card.compact .btn { display: none; } .floating-lime-card.compact { padding: 10px 18px; } }
+    @media (max-width: 680px) { .floating-lime-card.compact .fl-title { font-size: 19px; } .floating-lime-card.compact .fl-ghost { display: none; } .floating-lime-card.compact { padding: 8px 8px 8px 16px; } }
 
     /* GRÀFICS: bombolles de color ple, xifres en Instrument Serif to sobre to */
     .bubble-node { cursor: pointer; -webkit-tap-highlight-color: transparent; outline: none; }
@@ -838,8 +880,8 @@
     @media (hover: hover) and (pointer: fine) { .sf-more:hover { background: rgba(255, 255, 255, .14); } }
     .sf-more-label { font-size: 11.5px; color: rgba(255, 255, 255, .6); }
     .sf-more-name { display: inline-flex; align-items: center; gap: 8px; font-family: var(--f-serif); font-size: 20px; line-height: 1; }
-    .sf-rumia { height: 14px; width: auto; display: block; color: #fff; }
-    @media (max-width: 1023px) { .sf-rumia { height: 17px; } }
+    .sf-rumia { height: 11px; width: auto; display: block; color: #fff; }
+    @media (max-width: 1023px) { .sf-rumia { height: 13px; } }
     .sf-more-name em { font-family: var(--f-body); font-style: normal; font-size: 11.5px; color: rgba(255, 255, 255, .55); }
     .sf-more-name i { font-style: normal; font-family: var(--f-body); font-size: 13px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--lime); color: var(--ink); }
     @media (max-width: 1023px) {
@@ -855,6 +897,66 @@
       .sf-more-label { font-size: 12px; }
     }
     @media (max-width: 1023px) { .sf-more { flex-wrap: wrap; } }
+
+    /* BOTONS DE LA TARGETA VERDA: compartir (principal) + modificar test (secundari) */
+    .fl-actions { display: flex; flex-direction: column; gap: 6px; align-items: stretch; }
+    .fl-actions .btn { justify-content: center; }
+    .btn.fl-ghost { background: transparent; color: var(--ink); border-color: rgba(20, 21, 19, .32); }
+    @media (hover: hover) and (pointer: fine) { .btn.fl-ghost:hover { background: rgba(20, 21, 19, .08); border-color: var(--ink); } }
+    .floating-lime-card.compact .fl-actions { flex-direction: row; }
+    .floating-lime-card.compact .fl-title { overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
+
+    /* DIÀLEG PER EXPORTAR / COMPARTIR EL GRÀFIC */
+    .share-dialog {
+      border: 0; padding: 0; border-radius: var(--r); background: var(--surface); color: var(--ink);
+      width: min(520px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); overflow: auto;
+      box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .6);
+    }
+    .share-dialog::backdrop { background: rgba(20, 21, 19, .62); backdrop-filter: blur(3px); }
+    .share-dialog[open] { animation: sdIn .28s var(--ease-out); }
+    @keyframes sdIn { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+    .sd-inner { padding: 22px; display: flex; flex-direction: column; gap: 16px; }
+    .sd-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+    .sd-head h2 { font-size: 30px; }
+    .sd-head p { margin: 6px 0 0; color: var(--mute); font-size: 13px; line-height: 1.45; }
+    .sd-close {
+      flex: none; width: 36px; height: 36px; border-radius: 50%; border: 0; cursor: pointer;
+      background: var(--soft-2); color: var(--ink); font: 400 20px/1 var(--f-body); display: grid; place-items: center;
+    }
+    @media (hover: hover) and (pointer: fine) { .sd-close:hover { background: #dcdde1; } }
+    .sd-formats { display: inline-flex; align-self: flex-start; background: var(--soft-2); border-radius: 999px; padding: 3px; }
+    .sd-fmt {
+      border: 0; background: transparent; color: var(--ink-2); cursor: pointer; white-space: nowrap;
+      font: 500 12.5px var(--f-body); padding: 7px 14px; border-radius: 999px;
+      transition: background-color .2s var(--ease-out), color .2s var(--ease-out);
+    }
+    .sd-fmt b { font-weight: 700; margin-right: 5px; }
+    .sd-fmt.active { background: var(--ink); color: #fff; }
+    .sd-preview {
+      background: var(--soft); border-radius: var(--r-sm); padding: 14px;
+      display: flex; align-items: center; justify-content: center; height: min(50vh, 440px);
+    }
+    .sd-preview img { display: block; max-width: 100%; max-height: 100%; border-radius: 8px; box-shadow: 0 14px 30px -16px rgba(0, 0, 0, .45); transition: opacity .2s ease; }
+    .sd-preview.loading img { opacity: .35; }
+    .sd-controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .sd-nets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .sd-net {
+      height: 35px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 0;
+      border: 1.5px solid var(--ink); background: var(--ink); color: #fff; cursor: pointer; text-decoration: none;
+      padding: 0 12px; border-radius: 999px; font: 600 12.5px var(--f-body); white-space: nowrap;
+      transition: background-color .15s ease, border-color .15s ease, color .15s ease, transform .12s var(--ease-out);
+    }
+    @media (hover: hover) and (pointer: fine) { .sd-net:hover { background: var(--lime); border-color: var(--lime); color: var(--ink); } }
+    .sd-net:active { transform: scale(.97); }
+    .sd-net svg { width: 16px; height: 16px; flex: none; display: block; }
+    .sd-net span { overflow: hidden; text-overflow: ellipsis; }
+    .sd-net:disabled, .sd-net.is-busy { opacity: .45; cursor: progress; pointer-events: none; }
+    @media (max-width: 480px) { .sd-nets { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+    .sd-foot { display: flex; flex-direction: column; align-items: center; gap: 6px; text-align: center; }
+    .sd-link { border: 0; background: none; padding: 0; cursor: pointer; font: 600 13px var(--f-body); color: var(--ink-2); text-decoration: underline; text-underline-offset: 4px; text-decoration-color: rgba(20, 21, 19, .3); }
+    .sd-link:hover { color: var(--ink); text-decoration-color: var(--ink); }
+    .sd-status { margin: 0; min-height: 1.4em; font-size: 12.5px; line-height: 1.45; color: var(--mute); text-wrap: pretty; }
+    @media (max-width: 480px) { .sd-inner { padding: 18px; } .sd-head h2 { font-size: 26px; } }
 
     /* Moviment reduït: mantenim els canvis d'opacitat i color, traiem desplaçaments */
     @media (prefers-reduced-motion: reduce) {
@@ -872,12 +974,12 @@
         <div class="hero-box" id="heroBox">
           <div class="hero-content">
           <div class="hero-top">
-            <span class="pill-tag"><i></i>Eleccions generals · 29 de novembre de 2026</span>
+            <span class="pill-tag"><i></i>Eleccions generals · <span id="electionCountdown">29 de novembre de 2026</span></span>
             <span class="pill-tag">Catalunya · 6 candidatures</span>
           </div>
 
           <div class="hero-main">
-            <h1 class="hero-serif">Com orientes el teu vot el <em>29N</em>?</h1>
+            <h1 class="hero-serif"><span class="hl">Com orientes</span> <span class="hl">el teu vot el <em>29N</em>?</span></h1>
             <p class="hero-copy">
               Brúixola electoral i cercador directe dels programes oficials a Catalunya. Modula la teva posició en 15 temes clau o salta directament a consultar què proposa cada candidatura.
             </p>
@@ -885,7 +987,6 @@
               <button type="button" class="btn btn-lime" id="startTestBtn">Començar el test →</button>
               <button type="button" class="btn btn-ghost" id="skipToExploreBtn">Consultar els programes</button>
             </div>
-            <a class="hero-link" href="https://bruixola29n.garbuix.site/mesa">Ets presidenta de mesa? Consulta la guia →</a>
           </div>
 
           </div>
@@ -914,6 +1015,9 @@
               <div class="bp-num" id="welcomePts">0</div>
               <p class="bp-desc">Propostes verificades, explicades «En clar» i enllaçades a la pàgina exacta de cada PDF oficial.</p>
             </div>
+          </div>
+          <div class="welcome-actions span2">
+            <a class="btn btn-mesa" href="https://bruixola29n.garbuix.site/mesa">Ets presidenta de mesa? Consulta la guia <span class="arr" aria-hidden="true">→</span></a>
           </div>
         </div>
       </div>
@@ -963,6 +1067,7 @@
           <div>
             <h2>Modula els teus interessos</h2>
             <span style="font-size:12px;color:var(--mute)">0 = totalment en desacord · 5 = totalment d'acord. Pots deixar preguntes sense marcar.</span>
+            <p class="privacy-note"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span><strong>Les teves respostes són només teves.</strong> No es desen ni s'envien enlloc: el càlcul es fa al teu navegador i desapareix quan tanques o recarregues la pàgina. Si comparteixes el resultat, l'enllaç només porta els percentatges finals, no les respostes.</span></p>
           </div>
           <button type="button" class="btn btn-outline btn-sm" id="resetTestBtn">Reiniciar</button>
         </div>
@@ -1105,6 +1210,42 @@
     </div>
   </section>
 
+  <!-- DIÀLEG: EXPORTAR / COMPARTIR EL GRÀFIC D'AFINITAT -->
+  <dialog class="share-dialog" id="shareDialog" aria-labelledby="sdTitle">
+    <div class="sd-inner">
+      <div class="sd-head">
+        <div>
+          <h2 id="sdTitle">Comparteix el teu resultat</h2>
+          <p>Tria el gràfic, el format i la xarxa. La imatge va amb un text i un enllaç que convida a fer el test.</p>
+        </div>
+        <button type="button" class="sd-close" id="sdClose" aria-label="Tancar">×</button>
+      </div>
+      <div class="sd-controls">
+        <div class="sd-formats" role="group" aria-label="Tipus de gràfic">
+          <button type="button" class="sd-fmt active" data-chart="cluster" aria-pressed="true">Bombolles</button>
+          <button type="button" class="sd-fmt" data-chart="matrix" aria-pressed="false">Mapa d'eixos</button>
+        </div>
+        <div class="sd-formats" role="group" aria-label="Format de la imatge">
+          <button type="button" class="sd-fmt active" data-fmt="1x1" aria-pressed="true"><b>1:1</b>Publicació</button>
+          <button type="button" class="sd-fmt" data-fmt="9x16" aria-pressed="false"><b>9:16</b>Story</button>
+        </div>
+      </div>
+      <div class="sd-preview" id="sdPreview" data-fmt="1x1"><img id="sdImg" alt="Previsualització de la imatge del teu resultat d'afinitat" /></div>
+      <div class="sd-nets" role="group" aria-label="Compartir a">
+        <a class="sd-net" data-net="whatsapp" href="#" target="_blank" rel="noopener noreferrer" title="Compartir a WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg><span>WhatsApp</span></a>
+        <button type="button" class="sd-net" data-net="instagram" title="Compartir a Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg><span>Instagram</span></button>
+        <a class="sd-net" data-net="x" href="https://twitter.com/intent/tweet" target="_blank" rel="noopener noreferrer" title="Compartir a X"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M14.234 10.162 22.977 0h-2.072l-7.591 8.824L7.251 0H.258l9.168 13.343L.258 24H2.33l8.016-9.318L16.749 24h6.993zm-2.837 3.299-.929-1.329L3.076 1.56h3.182l5.965 8.532.929 1.329 7.754 11.09h-3.182z"/></svg><span>X</span></a>
+        <a class="sd-net" data-net="telegram" href="#" target="_blank" rel="noopener noreferrer" title="Compartir a Telegram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg><span>Telegram</span></a>
+        <a class="sd-net" data-net="facebook" href="#" target="_blank" rel="noopener noreferrer" title="Compartir a Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg><span>Facebook</span></a>
+        <a class="sd-net" data-net="linkedin" href="#" target="_blank" rel="noopener noreferrer" title="Compartir a LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg><span>LinkedIn</span></a>
+      </div>
+      <div class="sd-foot">
+        <button type="button" class="sd-link" id="sdDownloadBtn">Descarregar imatge</button>
+        <p class="sd-status" id="sdStatus" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+  </dialog>
+
   <!-- PEU DE PÀGINA COMÚ -->
   <footer class="site-foot" id="siteFoot">
     <div class="site-foot-inner">
@@ -1121,6 +1262,7 @@
     </div>
   </footer>
 
+<script src="vendor/matter.min.js"></script>
 <script>
 {
 // Paleta mat desaturada dels 6 partits (harmònica i ben diferenciada del verd elèctric --lime de la plataforma)
@@ -1788,15 +1930,215 @@ const pts = (pid, tid) => D[pid][tid][1].map(([x, pg], i) => ({ x, pg, e: E[pid 
   // Ordre de caiguda: primer la base de la pila, després les peces de dalt
   // Ordre al DOM = ordre de superposició: les de sota primer, i a cada fila les de la dreta per sobre.
   // El temps de caiguda és el mateix a l'escriptori i al mòbil: primer la base, després la resta.
-  const delay = { vox: 0.15, erc: 0.3, pp: 0.45, psc: 0.8, comuns: 0.95, junts: 1.15 };
+  // ERC abans que Vox (Vox s'hi recolza inclinada); Front Ampli abans que PSC (s'encaixa entre PP i ERC)
+  const delay = { erc: 0.15, pp: 0.3, comuns: 0.6, vox: 0.9, junts: 1.3, psc: 1.6 };
   const order = ["pp", "erc", "vox", "psc", "comuns", "junts"];
   $("#heroStage").innerHTML = order.map(id => {
     const d = delay[id];
     const p = PM[id], [x, yb, rot] = DESK[id], [mx, myb, mrot] = MOB[id];
-    return `<div class="pcard" style="--x:${x}cqw;--yb:${yb}cqw;--rot:${rot}deg;--mx:${mx}cqw;--myb:${myb}cqw;--mrot:${mrot}deg;--pv:${p.v};--pvt:${p.vt};--d:${d}s">
+    return `<div class="pcard" data-id="${id}" style="--x:${x}cqw;--yb:${yb}cqw;--rot:${rot}deg;--mx:${mx}cqw;--myb:${myb}cqw;--mrot:${mrot}deg;--pv:${p.v};--pvt:${p.vt};--d:${d}s">
       <div class="pc-in"><span class="pc-name" style="${NAMES[id] ? `--nf:${NAMES[id].size}` : ""}">${esc(NAMES[id] ? NAMES[id].text : p.n)}</span><span class="pc-cand">${esc(p.cand)}</span></div></div>`;
   }).join("");
   $("#heroDots").innerHTML = P.map(p => `<i style="background:${p.v}"></i>`).join("");
+})();
+
+// Portada amb gravetat real: les targetes cauen per ordre, xoquen entre elles i s'acomoden a la pila.
+// Si la caixa canvia de mida, la pila s'escala i es torna a assentar. Sense Matter.js o amb
+// «reduir moviment» es manté l'animació CSS amb les posicions fixes.
+(() => {
+  const M = window.Matter;
+  if (!M || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const { Engine, Bodies, Body, Composite, Sleeping, Bounds } = M;
+  const box = $("#heroBox"), stage = $("#heroStage");
+  const cards = [...stage.querySelectorAll(".pcard")];
+  const mobMQ = matchMedia("(max-width: 560px)"); // fins a 560 px: dues columnes; per sobre, la composició ampla
+  const STEP = 1000 / 60, WALL = 600;
+  const MAX_ANG = 35 * Math.PI / 180; // gir màxim: les targetes s'inclinen però el text sempre es llegeix
+  // On cau cada targeta [x en % de l'amplada, gir inicial en graus]: dues piles que flanquegen el text,
+  // amb petits desplaçaments perquè les de dalt quedin encavalcades i inclinades sobre les de sota
+  // x < 0 / x > 100: la targeta cau arrambada a la paret esquerra / dreta, sense encavalcar-s'hi
+  const DROP_DESK = { pp: [14, 8], psc: [-1, 20], comuns: [33, -30], erc: [58, -9], vox: [82, 6], junts: [101, -13] };
+  const DROP_MOB  = { erc: [27, -14], vox: [73, 12], pp: [42, 18], comuns: [62, -24], psc: [-1, -20], junts: [101, 16] };
+  // Ordre de caiguda al mòbil: primer la base (ERC i Vox), després el mig i, per últim, les dels costats
+  const DELAY_MOB = { erc: 150, vox: 330, pp: 600, comuns: 800, psc: 1100, junts: 1300 };
+  let engine = null, bodies = [], walls = [], W = 0, H = 0, mobile = null, ceilY = 0;
+  // Sostre invisible just per sota dels botons: les targetes el travessen en caure, però un cop
+  // a sota ja no hi poden tornar a pujar (filtre de col·lisions). Així mai tapen el text.
+  const CAT_WORLD = 0x0001, CAT_CEIL = 0x0002;
+  const measureCeil = () => {
+    const br = box.getBoundingClientRect(), last = box.querySelector(".hero-actions");
+    return last ? last.getBoundingClientRect().bottom - br.top + 16 : 0;
+  };
+  let raf = 0, last = 0, acc = 0, simT = 0;
+  stage.classList.add("physics");
+
+  const cssNum = (el, v) => parseFloat(el.style.getPropertyValue(v)) || 0;
+
+  function setWalls() {
+    if (walls.length) Composite.remove(engine.world, walls);
+    const o = { isStatic: true, friction: 1 };
+    ceilY = measureCeil();
+    walls = [
+      Bodies.rectangle(W / 2, H + WALL / 2, W + WALL * 2, WALL, o),          // terra (vora inferior de la caixa)
+      Bodies.rectangle(-WALL / 2, H / 2 - H, WALL, H * 4, o),                // paret esquerra
+      Bodies.rectangle(W + WALL / 2, H / 2 - H, WALL, H * 4, o),             // paret dreta
+      Bodies.rectangle(W / 2, ceilY - 20, W + WALL * 2, 40, { ...o, collisionFilter: { category: CAT_CEIL, mask: 0xFFFFFFFF } }) // sostre
+    ];
+    Composite.add(engine.world, walls);
+  }
+
+  // Crea els cossos amb les targetes a escala k (1 = mida de disseny)
+  function makeBodies(k) {
+    cards.forEach(el => { el.style.width = ""; });
+    if (k < 1) { const w0 = cards[0].offsetWidth; cards.forEach(el => { el.style.width = `${(w0 / W) * 100 * k}cqw`; }); }
+    return cards.map(el => {
+      const w = el.offsetWidth, h = el.offsetHeight;
+      const [px, deg] = (mobile ? DROP_MOB : DROP_DESK)[el.dataset.id];
+      const rot = deg * Math.PI / 180;
+      const hug = (w / 2) * Math.cos(Math.abs(rot)) + (h / 2) * Math.sin(Math.abs(rot)) + 1;
+      const x = px < 0 ? hug : px > 100 ? W - hug : px / 100 * W;
+      const b = Bodies.rectangle(x, -h * 0.9, w, h, {
+        chamfer: { radius: Math.min(8, h * 0.08) }, angle: rot,
+        restitution: .08, friction: .9, frictionStatic: 1.2, frictionAir: .01, density: .002,
+        collisionFilter: { category: CAT_WORLD, mask: CAT_WORLD } // encara no xoca amb el sostre
+      });
+      Body.setInertia(b, b.inertia * 3); // costen més de girar: cauen inclinades sense voltar
+      Object.assign(b, { el, w, h, target: rot, delay: mobile ? DELAY_MOB[el.dataset.id] : cssNum(el, "--d") * 1000, dropped: false });
+      return b;
+    });
+  }
+
+  // Un pas de simulació. Les caigudes van pel temps simulat (no pel rellotge), de manera que
+  // la simulació prèvia i l'animació visible donen exactament el mateix resultat.
+  function step() {
+    simT += STEP;
+    bodies.forEach(b => {
+      // Només cau quan el seu punt de sortida és lliure (si no, apareixeria encavalcada amb l'anterior)
+      if (!b.dropped && simT >= b.delay && !bodies.some(o => o.dropped && Bounds.overlaps(o.bounds, b.bounds))) {
+        b.dropped = true;
+        Composite.add(engine.world, b);
+        if (b.onDrop) b.onDrop();
+      }
+    });
+    Engine.update(engine, STEP);
+    bodies.forEach(b => {
+      if (!b.dropped || b.isSleeping) return;
+      if (!b.below && b.bounds.min.y > ceilY) { b.below = true; b.collisionFilter.mask = CAT_WORLD | CAT_CEIL; }
+      // Cada targeta tendeix a la seva inclinació de disseny (al mòbil, amb més força: la pila queda
+      // més amuntegada i les de sota no s'aplanen)
+      Body.setAngularVelocity(b, b.angularVelocity * 0.9 + (b.target - b.angle) * (mobile ? 0.035 : 0.012));
+      if (Math.abs(b.angle) > MAX_ANG) { Body.setAngle(b, Math.sign(b.angle) * MAX_ANG); Body.setAngularVelocity(b, 0); }
+    });
+  }
+  const settled = () => bodies.every(b => b.dropped && b.isSleeping);
+
+  function reset(k) {
+    engine = Engine.create({ enableSleeping: true });
+    walls = [];
+    setWalls();
+    bodies = makeBodies(k);
+    simT = 0;
+  }
+
+  function build() {
+    stop();
+    W = box.clientWidth; H = box.clientHeight; mobile = mobMQ.matches;
+    // Les targetes mantenen sempre la mida de disseny
+    reset(1);
+    bodies.forEach(b => { b.el.style.opacity = "0"; b.onDrop = () => { b.el.style.opacity = "1"; }; });
+    start();
+  }
+
+  function render() {
+    bodies.forEach(b => {
+      if (!b.dropped) return;
+      b.el.style.transform = `translate(${(b.position.x - b.w / 2).toFixed(2)}px, ${(b.position.y - b.h / 2).toFixed(2)}px) rotate(${b.angle.toFixed(4)}rad)`;
+    });
+  }
+
+  function frame(t) {
+    raf = requestAnimationFrame(frame);
+    acc += Math.min(50, t - (last || t)); last = t;
+    while (acc >= STEP) { step(); acc -= STEP; }
+    render();
+    if (settled()) stop(); // tot quiet: aturem el bucle
+  }
+  function start() { if (!raf) { last = 0; acc = 0; raf = requestAnimationFrame(frame); } }
+  function stop() { cancelAnimationFrame(raf); raf = 0; }
+
+  // Pila ja assentada per a la mida actual, sense animació: es recalcula la caiguda de zero
+  // (la mateixa simulació determinista) i es pinta directament el resultat final.
+  function settleInstant() {
+    stop();
+    W = box.clientWidth; H = box.clientHeight; mobile = mobMQ.matches;
+    reset(1);
+    for (let i = 0; i < 1200 && !settled(); i++) step();
+    bodies.forEach(b => { b.el.style.opacity = "1"; });
+    render();
+  }
+
+  // Canvi de mida (zoom, finestra, rotació): la primera vegada es deixa caure tot amb animació;
+  // després, la pila es recalcula per a la nova mida i apareix ja col·locada. Així cap targeta
+  // queda surant ni encavalcada amb el sostre de sota els botons.
+  let resizeTimer = 0;
+  new ResizeObserver(() => {
+    const nW = box.clientWidth, nH = box.clientHeight;
+    if (nW < 50 || nH < 50) { stop(); return; }           // portada amagada
+    if (!engine) { build(); return; }
+    if (Math.abs(nW - W) < 1 && Math.abs(nH - H) < 1) {
+      if (!settled()) start();                             // torna a ser visible a mitja caiguda
+      return;
+    }
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(settleInstant, 120);         // espera que s'aturi el canvi de mida
+  }).observe(box);
+})();
+
+// Compte enrere fins al dia de les eleccions (29-N), segons la data a Catalunya
+(() => {
+  const el = $("#electionCountdown");
+  if (!el) return;
+  const ELECTION = Date.UTC(2026, 10, 29); // 29 de novembre de 2026
+  const madridToday = () => {
+    const p = Object.fromEntries(new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit" })
+      .formatToParts(new Date()).map(x => [x.type, x.value]));
+    return Date.UTC(+p.year, +p.month - 1, +p.day);
+  };
+  const update = () => {
+    const days = Math.round((ELECTION - madridToday()) / 86400000);
+    el.textContent = days > 1 ? `Falten ${days} dies`
+      : days === 1 ? "Demà, 29 de novembre"
+      : days === 0 ? "Avui, 29 de novembre"
+      : "29 de novembre de 2026";
+  };
+  update();
+  setInterval(update, 60000); // canvia sol en passar la mitjanit
+})();
+
+// Passos de la portada (escriptori, sense scroll): si el text d'algun pas no hi cap,
+// es redueix --bps de mica en mica fins que tots hi caben sencers
+(() => {
+  const col = document.querySelector(".welcome-cards"), deskMQ = matchMedia("(min-width: 1024px)");
+  if (!col) return;
+  let busy = false;
+  const fitSteps = () => {
+    if (busy) return; busy = true;
+    let bps = 1;
+    col.style.setProperty("--bps", "1");
+    if (deskMQ.matches && col.offsetHeight) {
+      const over = () => [...col.querySelectorAll(".bento-preview")].some(b => b.scrollHeight > b.clientHeight + 1);
+      col.classList.remove("tight");
+      while (over() && bps > 0.5) { bps = Math.round((bps - 0.04) * 100) / 100; col.style.setProperty("--bps", String(bps)); }
+      // Últim recurs en pantalles molt baixes: sense els punts de colors i amb la xifra més petita
+      if (over()) {
+        col.classList.add("tight");
+        while (over() && bps > 0.3) { bps = Math.round((bps - 0.04) * 100) / 100; col.style.setProperty("--bps", String(bps)); }
+      }
+    }
+    requestAnimationFrame(() => { busy = false; });
+  };
+  new ResizeObserver(fitSteps).observe(col);
+  document.fonts.ready.then(fitSteps);
 })();
 
 $("#welcomePts").textContent = P.reduce((n, p) => n + T.reduce((m, t) => m + D[p.id][t.id][1].filter(a => a[1] !== "—").length, 0), 0);
@@ -2418,9 +2760,13 @@ function renderResultsStage() {
       <div class="fl-sub">${esc(topParty.cand)} · el programa més proper a les teves respostes</div>
       <div class="fl-bottom">
         <span class="fl-pct">${topParty.affinity}<sup>%</sup></span>
-        <button type="button" class="btn btn-sm" id="flEditBtn">Modificar test</button>
+        <div class="fl-actions">
+          <button type="button" class="btn btn-sm" id="flShareBtn">Compartir ↗</button>
+          <button type="button" class="btn btn-sm fl-ghost" id="flEditBtn">Modificar test</button>
+        </div>
       </div>`;
     $("#flEditBtn").addEventListener("click", () => setStage("test"));
+    $("#flShareBtn").addEventListener("click", openShareDialog);
   }
 
   updateCaption();
@@ -2602,10 +2948,18 @@ window.addEventListener("scroll", onDetailScroll, { passive: true });
 
 document.querySelectorAll(".mode-btn").forEach(btn => {
   btn.addEventListener("click", () => {
+    if (state.chartMode === btn.dataset.mode) return;
+    // Canvi de gràfic: només s'actualitza el que en depèn (sense refer la fitxa ni la graella),
+    // i es manté l'scroll; alguns navegadors mòbils saltaven en reconstruir el contingut
+    const y = window.scrollY;
     state.chartMode = btn.dataset.mode;
     document.querySelectorAll(".mode-btn").forEach(b => b.classList.toggle("active", b === btn));
-    renderResultsStage();
-    requestAnimationFrame(measureChart);
+    $("#floatingLimeCard").classList.toggle("compact", state.chartMode === "matrix" && Object.keys(state.answers).length > 0);
+    updateCaption();
+    sizeNodes();
+    const keep = () => { if (Math.abs(window.scrollY - y) > 1) window.scrollTo({ top: y, behavior: "instant" }); };
+    keep();
+    requestAnimationFrame(() => { measureChart(); keep(); requestAnimationFrame(keep); });
   });
 });
 
@@ -2727,6 +3081,504 @@ $("#srcs").innerHTML = P.map(p => `
     <td>${esc(p.cand)}</td>
     <td><a href="${p.pdf}" target="_blank" rel="noopener">${esc(p.doc)} ↗</a>${p.pdf2 ? ` · <a href="${p.pdf2}" target="_blank" rel="noopener">Manifest PSC ↗</a>` : ""}</td>
   </tr>`).join("");
+
+/* =========================================================
+   EXPORTAR / COMPARTIR EL GRÀFIC D'AFINITAT
+   La imatge es dibuixa de nou en un canvas (no és una captura): composició pròpia per a
+   cada format i bombolles que s'escalen fins a omplir tota la superfície lliure, sense retalls.
+   ========================================================= */
+const SHARE_URL = "https://bruixola29n.garbuix.site/";
+const SHARE_HOST = SHARE_URL.replace(/^https?:\/\//, "").replace(/\/$/, "");
+const SERIF = '"Instrument Serif", Georgia, serif';
+const SANS = 'Inter, system-ui, -apple-system, sans-serif';
+const EXPORT_SCALE = 2; // PNG a doble densitat: 2160×2160 i 2160×3840 px
+// Escala tipogràfica i espais en px lògics (×2 a la imatge final), en múltiples d'una unitat de 4 px.
+// title i result són mides màximes: s'ajusten a l'amplada disponible. sp = espais entre blocs,
+// mesurats de la línia de base d'un bloc a l'alçada de majúscula del següent.
+const EXPORT_FORMATS = {
+  "1x1": {
+    W: 1080, H: 1080, pad: 60, padT: 64, padB: 56,
+    eb: 18, title: 104, label: 24, result: 48, foot: 22, axis: 15, bgap: 24,
+    sp: { ebTitle: 28, titleLabel: 44, labelResult: 16, headChart: 44, chartFoot: 40 },
+    titleLines: ["La meva afinitat de cara al 29N"], mapTitle: ["On em situo de cara al 29N"]
+  },
+  "9x16": {
+    W: 1080, H: 1920, pad: 72, padT: 136, padB: 112,
+    eb: 24, title: 168, label: 32, result: 64, foot: 28, axis: 20, bgap: 30,
+    sp: { ebTitle: 40, titleLabel: 72, labelResult: 20, headChart: 84, chartFoot: 72 },
+    titleLines: ["La meva afinitat", "de cara al 29N"], mapTitle: ["On em situo", "de cara al 29N"]
+  }
+};
+const C_INK = "#141513", C_LIME = "#d6f94e";
+const MUTE = "rgba(255,255,255,.6)";
+
+let exportFontsReady = null;
+const ensureExportFonts = () => exportFontsReady ??= Promise.all([
+  `400 64px ${SERIF}`, `400 16px ${SANS}`, `500 16px ${SANS}`, `600 16px ${SANS}`
+].map(f => document.fonts.load(f))).catch(() => {});
+
+// Logo de Garbuix (el mateix del peu de la web), tenyit de blanc per al fons fosc
+let exportLogoReady = null;
+const loadExportLogo = () => exportLogoReady ??= new Promise(res => {
+  const src = document.querySelector(".sf-logo img")?.src;
+  if (!src) return res(null);
+  const im = new Image();
+  im.onload = () => {
+    const c = document.createElement("canvas");
+    c.width = im.naturalWidth; c.height = im.naturalHeight;
+    const x = c.getContext("2d");
+    x.drawImage(im, 0, 0);
+    x.globalCompositeOperation = "source-in";
+    x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height);
+    // Retalla els marges transparents: així el logo es pot centrar amb precisió amb el text
+    const d = x.getImageData(0, 0, c.width, c.height).data;
+    let x0 = c.width, x1 = -1, y0 = c.height, y1 = -1;
+    for (let yy = 0; yy < c.height; yy++) for (let xx = 0; xx < c.width; xx++) {
+      if (d[(yy * c.width + xx) * 4 + 3] > 16) { if (xx < x0) x0 = xx; if (xx > x1) x1 = xx; if (yy < y0) y0 = yy; if (yy > y1) y1 = yy; }
+    }
+    if (x1 < 0) return res(c);
+    const t = document.createElement("canvas");
+    t.width = x1 - x0 + 1; t.height = y1 - y0 + 1;
+    t.getContext("2d").drawImage(c, x0, y0, t.width, t.height, 0, 0, t.width, t.height);
+    res(t);
+  };
+  im.onerror = () => res(null);
+  im.src = src;
+});
+
+const setLS = (ctx, px) => { if ("letterSpacing" in ctx) ctx.letterSpacing = px + "px"; };
+
+// Percentatge en serif amb el signe % petit i enlairat (com al gràfic de la web)
+function drawPct(ctx, v, cx, cy, size, color) {
+  const s2 = size * 0.48;
+  ctx.fillStyle = color; ctx.textBaseline = "middle"; ctx.textAlign = "left";
+  setLS(ctx, -0.03 * size);
+  ctx.font = `400 ${size}px ${SERIF}`; const w1 = ctx.measureText(String(v)).width;
+  setLS(ctx, 0);
+  ctx.font = `400 ${s2}px ${SERIF}`; const w2 = ctx.measureText("%").width;
+  const x0 = cx - (w1 + w2) / 2;
+  setLS(ctx, -0.03 * size);
+  ctx.font = `400 ${size}px ${SERIF}`; ctx.fillText(String(v), x0, cy);
+  setLS(ctx, 0);
+  ctx.font = `400 ${s2}px ${SERIF}`; ctx.fillText("%", x0 + w1 + size * 0.02, cy - size * 0.24);
+}
+
+// BOMBOLLES QUE OMPLEN LA CAIXA. Les àrees són proporcionals al pes de cada partit; es busca
+// (per bisecció) l'escala més gran amb què totes caben dins la caixa sense tocar-se.
+// Cada intent reparteix les bombolles en espiral per tota la caixa i les relaxa: es desencavalquen
+// entre elles i no poden sortir de les vores. Determinista: la mateixa entrada dona la mateixa imatge.
+function layoutBubbles(ws, box, gap) {
+  const n = ws.length, order = ws.map((_, i) => i).sort((a, b) => ws[b] - ws[a]);
+  const cx = box.x + box.w / 2, cy = box.y + box.h / 2;
+  const relax = k => {
+    const rs = ws.map(w => k * Math.sqrt(w));
+    const P = ws.map(() => ({ x: cx, y: cy }));
+    order.forEach((i, j) => {
+      const t = Math.sqrt((j + 0.5) / n), a = j * 2.39996 + 0.6;
+      P[i].x = cx + Math.cos(a) * t * box.w * 0.34;
+      P[i].y = cy + Math.sin(a) * t * box.h * 0.34;
+    });
+    const clamp = i => {
+      P[i].x = Math.max(box.x + rs[i], Math.min(box.x + box.w - rs[i], P[i].x));
+      P[i].y = Math.max(box.y + rs[i], Math.min(box.y + box.h - rs[i], P[i].y));
+    };
+    let worst = 0;
+    for (let it = 0; it < 500; it++) {
+      worst = 0;
+      for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) {
+        let dx = P[j].x - P[i].x, dy = P[j].y - P[i].y, d = Math.hypot(dx, dy);
+        if (d < 0.001) { dx = 1; dy = 0.5; d = Math.hypot(dx, dy); }
+        const min = rs[i] + rs[j] + gap;
+        if (d < min) {
+          const ov = min - d; worst = Math.max(worst, ov);
+          const ux = dx / d, uy = dy / d, ti = rs[j] / (rs[i] + rs[j]), tj = 1 - ti; // la petita es mou més
+          P[i].x -= ux * ov * ti; P[i].y -= uy * ov * ti;
+          P[j].x += ux * ov * tj; P[j].y += uy * ov * tj;
+        }
+      }
+      for (let i = 0; i < n; i++) clamp(i);
+      if (worst < 0.3 && it > 20) break;
+    }
+    return { ok: worst < 0.5, rs, P };
+  };
+  const maxW = Math.max(...ws);
+  let lo = 0, hi = Math.min(box.w, box.h) / 2 / Math.sqrt(maxW), best = null;
+  for (let k = 0; k < 18; k++) {
+    const mid = (lo + hi) / 2, r = relax(mid);
+    if (r.ok) { lo = mid; best = r; } else hi = mid;
+  }
+  best = relax(lo * 0.985) || best;
+  // Centrem el conjunt dins la caixa
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+  best.P.forEach((p, i) => { x0 = Math.min(x0, p.x - best.rs[i]); x1 = Math.max(x1, p.x + best.rs[i]); y0 = Math.min(y0, p.y - best.rs[i]); y1 = Math.max(y1, p.y + best.rs[i]); });
+  const ox = cx - (x0 + x1) / 2, oy = cy - (y0 + y1) / 2;
+  return best.P.map((p, i) => ({ x: p.x + ox, y: p.y + oy, r: best.rs[i] }));
+}
+
+// Alçada de majúscula d'una font (per alinear línies i elements per la seva part visible)
+const capCache = {};
+function capHeight(ctx, font) {
+  if (capCache[font] == null) { const f = ctx.font; ctx.font = font; capCache[font] = ctx.measureText("H").actualBoundingBoxAscent; ctx.font = f; }
+  return capCache[font];
+}
+const runFont = (r, s) => `${r.w || 500} ${s}px ${r.f || SANS}`;
+// Mida més gran (≤ size) amb què els trams caben a maxW
+function fitSize(ctx, runs, size, maxW) {
+  let s = size;
+  for (let k = 0; k < 40; k++) {
+    const w = runs.reduce((sum, r) => { ctx.font = runFont(r, s); setLS(ctx, (r.ls || 0) * s); const m = ctx.measureText(r.t).width; setLS(ctx, 0); return sum + m; }, 0);
+    if (w <= maxW) break;
+    s *= 0.97;
+  }
+  return s;
+}
+// Dibuixa una línia de trams amb la part superior de les majúscules a capTop. Retorna { size, baseline }.
+function drawLine(ctx, runs, x, capTop, size, maxW) {
+  const s = fitSize(ctx, runs, size, maxW);
+  const base = capTop + capHeight(ctx, runFont(runs[0], s));
+  let cx = x;
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+  runs.forEach(r => {
+    ctx.font = runFont(r, s); setLS(ctx, (r.ls || 0) * s);
+    ctx.fillStyle = r.c; ctx.fillText(r.t, cx, base);
+    cx += ctx.measureText(r.t).width;
+    setLS(ctx, 0);
+  });
+  return { size: s, baseline: base };
+}
+
+async function renderShareCanvas(fmtKey, mode = "cluster") {
+  const [, logo] = await Promise.all([ensureExportFonts(), loadExportLogo()]);
+  const F = EXPORT_FORMATS[fmtKey], { W, H } = F, isMap = mode === "matrix";
+  const canvas = document.createElement("canvas");
+  canvas.width = W * EXPORT_SCALE; canvas.height = H * EXPORT_SCALE;
+  const ctx = canvas.getContext("2d");
+  ctx.scale(EXPORT_SCALE, EXPORT_SCALE);
+
+  const scored = nodes.filter(n => n.affinity !== null);
+  const top = [...scored].sort((a, b) => b.affinity - a.affinity)[0];
+  const maxW = W - F.pad * 2;
+
+  // FONS
+  ctx.fillStyle = C_INK; ctx.fillRect(0, 0, W, H);
+
+  // CAPÇALERA. Jerarquia: avantítol (context) → titular (missatge) → etiqueta → resultat.
+  // Cada línia es col·loca per la línia de base i els espais es mesuren de base a alçada de majúscula.
+  let y = F.padT;
+  y = drawLine(ctx, [{ t: "BRÚIXOLA 29N · ELECCIONS GENERALS · 29 DE NOVEMBRE", c: C_LIME, w: 600, ls: 0.1 }], F.pad, y, F.eb, maxW).baseline;
+  y += F.sp.ebTitle;
+  const lines = isMap ? F.mapTitle : F.titleLines;
+  const tSize = Math.min(...lines.map(t => fitSize(ctx, [{ t, f: SERIF, w: 400, ls: -0.012 }], F.title, maxW)));
+  lines.forEach((t, i) => {
+    const r = drawLine(ctx, [{ t, c: "#fff", w: 400, f: SERIF, ls: -0.012 }], F.pad - tSize * 0.02, y, tSize, maxW + tSize * 0.04);
+    y = r.baseline + (i < lines.length - 1 ? tSize * 0.24 : 0);
+  });
+  y += F.sp.titleLabel;
+  y = drawLine(ctx, [{ t: "Programa més proper a les meves respostes", c: MUTE, w: 500 }], F.pad, y, F.label, maxW).baseline;
+  y += F.sp.labelResult;
+  y = drawLine(ctx, [
+    { t: top.f + "  ", c: "#fff", w: 400, f: SERIF, ls: -0.01 },
+    { t: `${top.affinity}%`, c: C_LIME, w: 400, f: SERIF, ls: -0.01 }
+  ], F.pad, y, F.result, maxW).baseline;
+  const headerBottom = y + F.result * 0.22; // descendents del resultat
+
+  // PEU: un sol eix horitzontal; logo i nom centrats a l'alçada de la càpsula de l'enllaç
+  const pillH = F.foot * 2.2, yc = H - F.padB - pillH / 2, padX = F.foot * 0.95;
+  ctx.font = `500 ${F.foot}px ${SANS}`;
+  const hostW = ctx.measureText(SHARE_HOST).width, pillW = hostW + padX * 2;
+  ctx.strokeStyle = C_LIME; ctx.lineWidth = 1.6;
+  ctx.beginPath(); ctx.roundRect(W - F.pad - pillW + 0.8, yc - pillH / 2 + 0.8, pillW - 1.6, pillH - 1.6, pillH / 2); ctx.stroke();
+  const capF = capHeight(ctx, `500 ${F.foot}px ${SANS}`);
+  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic"; ctx.fillStyle = C_LIME;
+  ctx.fillText(SHARE_HOST, W - F.pad - pillW + padX, yc + capF / 2);
+  let fx = F.pad;
+  if (logo) {
+    const lh = capF * 2.35, lw = logo.width / logo.height * lh;
+    ctx.drawImage(logo, fx, yc - lh / 2, lw, lh);
+    fx += lw + F.foot * 0.6;
+  } else {
+    ctx.font = `700 ${F.foot}px ${SANS}`; ctx.fillStyle = "#fff"; ctx.fillText("garbuix", fx, yc + capF / 2);
+    fx += ctx.measureText("garbuix").width + F.foot * 0.6;
+  }
+  ctx.font = `400 ${F.foot}px ${SANS}`; ctx.fillStyle = MUTE;
+  ctx.fillText("x", fx, yc + capF / 2);
+  fx += ctx.measureText("x").width + F.foot * 0.6;
+  ctx.font = `500 ${F.foot}px ${SANS}`; ctx.fillStyle = "#fff";
+  ctx.fillText("Sergio Alonso", fx, yc + capF / 2);
+
+  // GRÀFIC: tota la caixa entre la capçalera i el peu
+  const box = { x: F.pad, y: headerBottom + F.sp.headChart, w: maxW, h: (yc - pillH / 2 - F.sp.chartFoot) - (headerBottom + F.sp.headChart) };
+  if (isMap) drawShareMap(ctx, box, scored, F);
+  else drawShareBubbles(ctx, box, scored, F);
+  return canvas;
+}
+
+// Bombolles: àrea segons l'afinitat, escalades fins a omplir la caixa
+function drawShareBubbles(ctx, box, scored, F) {
+  const ws = scored.map(n => 0.1 + Math.pow(n.affinity / 100, 2.2));
+  layoutBubbles(ws, box, F.bgap).forEach((p, i) => {
+    const n = scored[i], { x, y, r: R } = p;
+    ctx.fillStyle = n.v;
+    ctx.beginPath(); ctx.arc(x, y, R, 0, Math.PI * 2); ctx.fill();
+    const pctFs = Math.max(18, Math.min(230, R * 0.62)), nameFs = Math.max(12, Math.min(30, R * 0.16));
+    drawPct(ctx, n.affinity, x, y - nameFs * 0.55, pctFs, n.vt);
+    ctx.textBaseline = "middle"; ctx.textAlign = "center";
+    ctx.font = `600 ${nameFs}px ${SANS}`; ctx.fillStyle = n.vt;
+    ctx.fillText(n.n, x, y + pctFs * 0.4 + 2);
+  });
+}
+
+// Mapa d'eixos: la mateixa geometria que el gràfic de la web (eix econòmic i territorial),
+// amb el marcador «JO» a la posició de l'usuari
+function drawShareMap(ctx, box, scored, F) {
+  const { x: bx, y: by, w: bw, h: bh } = box;
+  const mx = bx + bw / 2, my = by + bh / 2;
+  const s = Math.min(bw, bh) / 470;
+  const line = "rgba(255,255,255,.09)", strong = "rgba(255,255,255,.28)";
+  // Quadrants alterns i graella
+  ctx.fillStyle = "rgba(255,255,255,.03)";
+  ctx.fillRect(mx, by, bw / 2, bh / 2); ctx.fillRect(bx, my, bw / 2, bh / 2);
+  ctx.lineWidth = 1; ctx.strokeStyle = line; ctx.setLineDash([2, 6]);
+  [0.25, 0.75].forEach(f => {
+    ctx.beginPath(); ctx.moveTo(bx + bw * f, by); ctx.lineTo(bx + bw * f, by + bh); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(bx, by + bh * f); ctx.lineTo(bx + bw, by + bh * f); ctx.stroke();
+  });
+  ctx.setLineDash([]); ctx.strokeStyle = strong;
+  ctx.beginPath(); ctx.moveTo(mx, by); ctx.lineTo(mx, by + bh); ctx.moveTo(bx, my); ctx.lineTo(bx + bw, my); ctx.stroke();
+
+  // Etiquetes dels eixos (càpsules), als extrems de cada eix
+  const pfs = F.axis, ph = pfs * 2.1, pills = [];
+  const pill = (t, x, y, anchor) => {
+    ctx.font = `600 ${pfs}px ${SANS}`;
+    const w = ctx.measureText(t).width + pfs * 1.8;
+    const x0 = anchor === "start" ? x : anchor === "end" ? x - w : x - w / 2;
+    pills.push({ x: x0, y: y - ph / 2, w, h: ph });
+    ctx.fillStyle = "#26282a"; ctx.strokeStyle = "rgba(255,255,255,.14)"; ctx.lineWidth = 1;
+    ctx.beginPath(); ctx.roundRect(x0, y - ph / 2, w, ph, ph / 2); ctx.fill(); ctx.stroke();
+    ctx.fillStyle = "rgba(255,255,255,.85)"; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.fillText(t, x0 + w / 2, y + capHeight(ctx, ctx.font) / 2);
+  };
+  pill("↑ Més autogovern", mx, by + ph / 2, "middle");
+  pill("↓ Més centralització", mx, by + bh - ph / 2, "middle");
+  pill("← Esquerra · Intervenció", bx, my, "start");
+  pill("Dreta · Lliure mercat →", bx + bw, my, "end");
+
+  // Posicions: mateix càlcul que la web; després es desencavalquen sense allunyar-se gaire del lloc
+  const nameFs = Math.max(13, 15 * s), labH = nameFs * 1.6;
+  const inX = bx + 14 * s, inW = bw - 28 * s, inY = by + ph + 18 * s, inH = bh - ph * 2 - 36 * s - labH;
+  const gx = eco => inX + inW / 2 + (-eco / 100) * (inW / 2 - 40 * s);
+  const gy = ter => inY + inH / 2 + (-ter / 100) * (inH / 2 - 40 * s);
+  const ns = scored.map(n => ({ n, r: (16 + (n.affinity / 100) * 30) * s, tx: gx(n.eco), ty: gy(n.ter) }));
+  ctx.font = `600 ${nameFs}px ${SANS}`;
+  ns.forEach(o => { o.x = o.tx; o.y = o.ty; o.lw = ctx.measureText(o.n.n).width / 2 + 6 * s; }); // mitja amplada del nom
+  // «JO»: el punt i la càpsula de sobre són obstacles fixos per a les bombolles i els seus noms
+  const me = { x: gx(userMarker.eco), y: gy(userMarker.ter), r: 22 * s, fixed: true };
+  const meTag = { x: me.x, y: me.y - 36 * s, r: 24 * s, fixed: true };
+  const all = [...ns, me, meTag];
+  // Empeny una bombolla (amb el seu nom a sota) fora d'un rectangle
+  const pushOut = (o, b) => {
+    const half = o.r + 6 * s, cy = o.y + labH / 2, hh = o.r + labH / 2 + 6 * s;
+    const dx = Math.max(b.x - (o.x + half), 0, (o.x - half) - (b.x + b.w));
+    const dy = Math.max(b.y - (cy + hh), 0, (cy - hh) - (b.y + b.h));
+    if (dx > 0 || dy > 0) return; // no s'hi toca
+    const opts = [
+      [(o.x + half) - b.x, -1, 0], [(b.x + b.w) - (o.x - half), 1, 0],
+      [(cy + hh) - b.y, 0, -1], [(b.y + b.h) - (cy - hh), 0, 1]
+    ].sort((p, q) => p[0] - q[0]);
+    o.x += opts[0][1] * opts[0][0] * 0.5; o.y += opts[0][2] * opts[0][0] * 0.5;
+  };
+  for (let it = 0; it < 400; it++) {
+    for (let i = 0; i < all.length; i++) for (let j = i + 1; j < all.length; j++) {
+      const a = all[i], b = all[j];
+      let dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+      if (d < 0.01) { dx = 0.7; dy = 0.7; d = 1; }
+      const vert = Math.abs(dy) > Math.abs(dx) * 0.6 ? labH : 0; // reserva el nom si queden un sobre l'altre
+      // Si queden a la mateixa alçada, els noms (més amples que la bombolla) tampoc s'han de tocar
+      const side = Math.abs(dy) < (a.r + b.r) * 0.5 + labH ? Math.max(a.lw || a.r, b.r) + Math.max(b.lw || b.r, a.r) - (a.r + b.r) : 0;
+      const min = a.r + b.r + 8 * s + Math.max(vert, side);
+      if (d < min) {
+        const ov = (min - d), ux = dx / d, uy = dy / d;
+        const ka = a.fixed ? 0 : b.fixed ? 1 : 0.5, kb = 1 - ka;
+        a.x -= ux * ov * ka; a.y -= uy * ov * ka; b.x += ux * ov * kb; b.y += uy * ov * kb;
+      }
+    }
+    ns.forEach(o => {
+      o.x += (o.tx - o.x) * 0.04; o.y += (o.ty - o.y) * 0.04;
+      pills.forEach(b => pushOut(o, b));
+      o.x = Math.max(bx + o.r + 4, Math.min(bx + bw - o.r - 4, o.x));
+      o.y = Math.max(by + ph + o.r + 8 * s, Math.min(by + bh - ph - o.r - labH - 6 * s, o.y));
+    });
+  }
+
+  // Marcador «JO» (punt verd elèctric, el color propi de la plataforma)
+  ctx.fillStyle = "rgba(214,249,78,.22)"; ctx.beginPath(); ctx.arc(me.x, me.y, 20 * s, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = C_LIME; ctx.strokeStyle = C_INK; ctx.lineWidth = 2.5 * s;
+  ctx.beginPath(); ctx.arc(me.x, me.y, 8 * s, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  const jf = 12 * s, jw = 40 * s, jh = 24 * s;
+  ctx.fillStyle = C_LIME; ctx.beginPath(); ctx.roundRect(me.x - jw / 2, me.y - 24 * s - jh, jw, jh, jh / 2); ctx.fill();
+  ctx.font = `700 ${jf}px ${SANS}`; ctx.fillStyle = C_INK; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+  setLS(ctx, jf * 0.06);
+  ctx.fillText("JO", me.x, me.y - 24 * s - jh / 2 + capHeight(ctx, ctx.font) / 2);
+  setLS(ctx, 0);
+
+  // Partits: bombolla amb el percentatge i el nom a sota
+  ns.forEach(({ n, x, y, r }) => {
+    ctx.fillStyle = n.v; ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+    drawPct(ctx, n.affinity, x, y + 1, Math.max(14, r * 0.74), n.vt);
+    ctx.font = `600 ${nameFs}px ${SANS}`; ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+    ctx.lineJoin = "round"; ctx.lineWidth = 5 * s; ctx.strokeStyle = C_INK;
+    const ny = y + r + nameFs * 1.15;
+    ctx.strokeText(n.n, x, ny); ctx.fillStyle = "#fff"; ctx.fillText(n.n, x, ny);
+  });
+}
+
+/* ---------- Diàleg de compartir ---------- */
+const shareState = { fmt: "1x1", mode: "cluster", file: null, url: null, token: 0 };
+// Text que acompanya la imatge: només s'envia en compartir (no es mostra al diàleg)
+// Enllaç personal curt (/r/<codi>): porta el resultat i les xarxes en mostren la imatge com a
+// vista prèvia (api/r.js i api/og.js). Qui l'obre arriba a la portada.
+// Codi curt de l'enllaç compartit (10 caràcters): 6 afinitats × 7 bits (127 = sense dada),
+// eix econòmic i territorial × 8 bits (de -100 a 100, desplaçats +100), 1 bit per al mapa; 60 bits en base64url.
+const CODE_ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+const personalUrl = () => {
+  const aff = P.map(p => { const n = nodes.find(x => x.id === p.id); return n && n.affinity !== null ? n.affinity : null; });
+  const ax = v => Math.max(-100, Math.min(100, Math.round(v || 0))) + 100;
+  const bits = aff.map(v => (v === null ? 127 : v).toString(2).padStart(7, "0")).join("")
+    + ax(userMarker.eco).toString(2).padStart(8, "0") + ax(userMarker.ter).toString(2).padStart(8, "0")
+    + (shareState.mode === "matrix" ? "1" : "0") + "0";
+  let code = "";
+  for (let i = 0; i < 60; i += 6) code += CODE_ABC[parseInt(bits.slice(i, i + 6), 2)];
+  return `${SHARE_URL}r/${code}`;
+};
+const shareTextNoUrl = () => {
+  const top = [...nodes].filter(n => n.affinity !== null).sort((a, b) => b.affinity - a.affinity)[0];
+  return `He fet la Brúixola 29N i el programa més proper a les meves respostes és ${top.f} (${top.affinity} %). Quina és la teva afinitat de cara al 29N? Fes el test aquí`;
+};
+const shareText = () => `${shareTextNoUrl()}: ${personalUrl()}`;
+// A X s'esmenta el compte de Garbuix
+const xText = () => `${shareTextNoUrl().replace(/Fes el test aquí$/, "Fes el test de @GarbuixLab aquí")}: ${personalUrl()}`;
+const canShareFiles = f => !!(navigator.canShare && f && navigator.canShare({ files: [f] }));
+
+// Enllaç de publicació de cada xarxa amb el text i l'enllaç al web
+const enc = encodeURIComponent;
+const NETWORKS = {
+  whatsapp: () => `https://wa.me/?text=${enc(shareText())}`,
+  x:        () => `https://twitter.com/intent/tweet?text=${enc(xText())}`,
+  telegram: () => `https://t.me/share/url?url=${enc(personalUrl())}&text=${enc(shareTextNoUrl())}`,
+  facebook: () => `https://www.facebook.com/sharer/sharer.php?u=${enc(personalUrl())}`,
+  linkedin: () => `https://www.linkedin.com/sharing/share-offsite/?url=${enc(personalUrl())}`
+};
+const NET_NAME = { whatsapp: "WhatsApp", instagram: "Instagram", x: "X", telegram: "Telegram", facebook: "Facebook", linkedin: "LinkedIn" };
+// Mòbil i tauleta: el menú de compartir del sistema porta la imatge adjunta a l'app triada.
+// A l'ordinador, el menú del sistema no inclou les xarxes: s'obre directament la xarxa.
+const touchMQ = window.matchMedia("(pointer: coarse)");
+const useNativeShare = file => touchMQ.matches && canShareFiles(file);
+const updateNetLinks = () => document.querySelectorAll("a.sd-net").forEach(a => { a.href = NETWORKS[a.dataset.net](); });
+
+const setShareBusy = busy => {
+  document.querySelectorAll(".sd-net").forEach(b => b.classList.toggle("is-busy", busy));
+  $("#sdDownloadBtn").disabled = busy;
+};
+
+async function buildShareImage() {
+  const token = ++shareState.token, fmt = shareState.fmt;
+  const prev = $("#sdPreview");
+  prev.classList.add("loading");
+  prev.dataset.fmt = fmt;
+  setShareBusy(true);
+  const canvas = await renderShareCanvas(fmt, shareState.mode);
+  const blob = await new Promise(res => canvas.toBlob(res, "image/png"));
+  if (token !== shareState.token || !blob) return; // ha canviat el format mentrestant
+  if (shareState.url) URL.revokeObjectURL(shareState.url);
+  shareState.url = URL.createObjectURL(blob);
+  shareState.file = new File([blob], `bruixola29n-${shareState.mode === "matrix" ? "mapa" : "afinitat"}-${fmt === "1x1" ? "quadrat" : "story"}.png`, { type: "image/png" });
+  $("#sdImg").src = shareState.url;
+  prev.classList.remove("loading");
+  setShareBusy(false);
+}
+
+function openShareDialog() {
+  if (!nodes.some(n => n.affinity !== null)) return;
+  $("#sdStatus").textContent = "";
+  shareState.mode = state.chartMode; // es comparteix el gràfic que s'està mirant (bombolles o mapa)
+  shareState.token++;               // descarta una imatge anterior que encara s'estigués generant
+  shareState.file = null;
+  syncSeg("chart", shareState.mode);
+  updateNetLinks();
+  $("#shareDialog").showModal();
+  buildShareImage();
+}
+
+function downloadShareImage() {
+  if (!shareState.url) return;
+  const a = document.createElement("a");
+  a.href = shareState.url; a.download = shareState.file.name;
+  document.body.appendChild(a); a.click(); a.remove();
+}
+const copyText = async () => { try { await navigator.clipboard.writeText(shareText()); return true; } catch (_) { return false; } };
+
+$("#sdClose").addEventListener("click", () => $("#shareDialog").close());
+$("#shareDialog").addEventListener("click", e => { if (e.target === e.currentTarget) e.currentTarget.close(); }); // clic al fons
+// Selectors del diàleg: format (data-fmt) i tipus de gràfic (data-chart)
+const syncSeg = (attr, value) => document.querySelectorAll(`.sd-fmt[data-${attr}]`).forEach(x => {
+  const on = x.dataset[attr] === value; x.classList.toggle("active", on); x.setAttribute("aria-pressed", on);
+});
+document.querySelectorAll(".sd-fmt[data-fmt]").forEach(b => b.addEventListener("click", () => {
+  if (shareState.fmt === b.dataset.fmt) return;
+  shareState.fmt = b.dataset.fmt;
+  syncSeg("fmt", shareState.fmt);
+  $("#sdStatus").textContent = "";
+  buildShareImage();
+}));
+document.querySelectorAll(".sd-fmt[data-chart]").forEach(b => b.addEventListener("click", () => {
+  if (shareState.mode === b.dataset.chart) return;
+  shareState.mode = b.dataset.chart;
+  syncSeg("chart", shareState.mode);
+  updateNetLinks(); // l'enllaç personal inclou el tipus de gràfic
+  $("#sdStatus").textContent = "";
+  buildShareImage();
+}));
+$("#sdDownloadBtn").addEventListener("click", () => {
+  downloadShareImage();
+  $("#sdStatus").textContent = "Imatge descarregada.";
+});
+
+// Botons de xarxa.
+// · Mòbil: menú de compartir del sistema amb la imatge i el text; s'hi tria l'app (X, WhatsApp…).
+//   La imatge ja està generada, de manera que navigator.share es crida dins el mateix gest (Safari).
+// · Ordinador: l'enllaç obre la xarxa amb el text (és un <a>, així el navegador no el bloqueja mai)
+//   i alhora es descarrega la imatge per arrossegar-la a la publicació.
+function afterOpen(net) {
+  const name = NET_NAME[net];
+  if (net === "instagram") {
+    // Instagram no té cap manera de publicar des del web: només així es pot fer arribar la imatge
+    downloadShareImage();
+    copyText();
+    $("#sdStatus").textContent = "Instagram no permet publicar des del web: hem descarregat la imatge i copiat el text. Penja-la des de l'app.";
+    return;
+  }
+  const needsText = net === "facebook" || net === "linkedin";
+  if (needsText) copyText();
+  $("#sdStatus").textContent = `Hem obert ${name}${needsText ? " i copiat el text per enganxar-lo" : " amb el text"}. La imatge del teu resultat apareixerà com a vista prèvia de l'enllaç.`;
+}
+document.querySelectorAll(".sd-net").forEach(el => el.addEventListener("click", e => {
+  const file = shareState.file, net = el.dataset.net;
+  if (!file) { e.preventDefault(); return; }
+  if (useNativeShare(file)) {
+    e.preventDefault();
+    navigator.share({ files: [file], text: shareText(), title: "La meva afinitat · Brúixola 29N" })
+      .then(() => { $("#sdStatus").textContent = ""; })
+      .catch(err => {
+        if (err && err.name === "AbortError") return; // l'usuari ha tancat el menú
+        if (NETWORKS[net]) window.open(NETWORKS[net](), "_blank", "noopener,noreferrer");
+        afterOpen(net);
+      });
+    return;
+  }
+  // Ordinador: l'enllaç segueix el seu curs (s'obre la xarxa) i descarreguem la imatge
+  if (el.tagName === "A") el.href = NETWORKS[net]();
+  afterOpen(net);
+}));
 
 initChartDOM();
 $("#q").value = "Habitatge";

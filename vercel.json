@@ -1,0 +1,9 @@
+{
+  "rewrites": [
+    { "source": "/r/:code", "destination": "/api/r?c=:code" },
+    { "source": "/r", "destination": "/api/r" }
+  ],
+  "functions": {
+    "api/og.js": { "includeFiles": "api/_fonts/**" }
+  }
+}

@@ -2,7 +2,10 @@
 
 Brúixola electoral i cercador de programes electorals per a les eleccions generals del 29 de novembre de 2026 a Catalunya.
 
-Web estàtica d'un sol fitxer (`index.html`), sense dependències ni compilació.
+Web estàtica (`index.html`), sense compilació. Inclou:
+
+- `vendor/matter.min.js`: Matter.js 0.20.0 (MIT), per a la caiguda amb gravetat de les targetes de la portada.
+- `api/`: dues funcions de Vercel per compartir el resultat. `/r?…` és l'enllaç que es publica a les xarxes, i `/api/og?…` genera la imatge de vista prèvia amb el resultat (`@vercel/og`; fonts Instrument Serif i Inter en `api/_fonts`, llicència OFL).
 
 ## Publicació
 

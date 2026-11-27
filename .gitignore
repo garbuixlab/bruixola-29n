@@ -6,3 +6,9 @@
 !og-image.png
 !mesa/
 !mesa/**
+!vendor/
+!vendor/**
+!package.json
+!vercel.json
+!api/
+!api/**
