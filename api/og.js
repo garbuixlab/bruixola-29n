@@ -149,7 +149,7 @@ function porraChart(r, box) {
   // Hemicicle gran: ocupa gairebé tota la meitat dreta, centrat verticalment (sense llegenda)
   const g = hemiSeats(r.seatsTotal), { seats, dot } = g;
   const R = box.w / 2 / (1 + dot), cx = box.x + box.w / 2, cy = box.y + box.h - dot * R;
-  const ky = Math.min(1.6, (box.h - 2 * dot * R) / R); // estira l'arc perquè toqui dalt i baix
+  const ky = 1; // semicercle real (estirar-lo el deformava a X); la base s'alinia amb la línia del crèdit
   const ri = g.r0 - dot * 1.6, numF = Math.min(ri * 0.6, 0.3) * R, subF = Math.min(ri * 0.12, 0.058) * R;
   const out = seats.map((s, i) => {
     const p = colors[i], d = R * dot * 2 * (p ? 1 : 0.85), x = cx + s.x * R, y = cy - s.y * R * ky;
