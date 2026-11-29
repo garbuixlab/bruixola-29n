@@ -4123,7 +4123,7 @@ function renderPorraDots(scopeId) {
 function seatsLeftHtml(scope) {
   if (scope.id === "es") {
     const left = ES_REST - restSum();
-    return left > 0 ? `Queden <b>${left}</b> ${left === 1 ? "escó" : "escons"} per repartir a la resta d'Espanya.` : "Has repartit els <b>302</b> escons de la resta d'Espanya.";
+    return left > 0 ? `Queden <b>${left}</b> ${left === 1 ? "escó" : "escons"} per repartir a la resta d'Espanya.` : "Has repartit els <b>302</b> escons de la resta d'Espanya. Per donar-ne a un altre partit, treu-ne primer d'un altre.";
   }
   const left = scope.seats - sumOf(scope.id);
   return left > 0 ? `Queden <b>${left}</b> ${left === 1 ? "escó" : "escons"} per repartir.` : `Has repartit els <b>${scope.seats}</b> escons.`;
@@ -4155,7 +4155,7 @@ function renderPorra() {
       <div class="pr-step"><span class="pr-dwrap">${deltaTxt(v - rf)}</span>
         <button type="button" data-pid="${id}" data-d="-1" aria-label="Treure un escó a ${esc(name)}" ${v - fromCat <= 0 ? "disabled" : ""}>−</button>
         <output>${v}</output>
-        <button type="button" data-pid="${id}" data-d="1" aria-label="Afegir un escó a ${esc(name)}" ${v >= max ? "disabled" : ""}>+</button>
+        <button type="button" data-pid="${id}" data-d="1" aria-label="Afegir un escó a ${esc(name)}" ${v >= max || (isEs && ES_REST - restSum() === 0) ? "disabled" : ""}>+</button>
       </div>
       <input type="range" class="pr-range" min="0" max="${max}" step="1" value="${v}" data-pid="${id}" aria-label="Escons de ${esc(name)}" style="--fill:${(v / max) * 100}%">
     </div>`;
@@ -4216,19 +4216,12 @@ function setScopeSeats(scopeId, id, value) {
 }
 
 // Congrés (resta d'Espanya): `value` és el total del partit (Catalunya inclosa)
-// Si ja no queden escons lliures, en pujar un partit els escons es treuen dels altres (del que en té més)
+// Mai es treuen escons d'altres partits: només es pot pujar fins als escons que queden lliures
 function setSeats(scopeId, id, value) {
-  const fromCat = catCounts()[id] || 0, cur = porra.es[id];
-  const v = Math.max(0, Math.min(ES_REST, Math.round(value) - fromCat));
+  const fromCat = catCounts()[id] || 0, cur = porra.es[id], free = ES_REST - restSum() + cur;
+  const v = Math.max(0, Math.min(free, Math.round(value) - fromCat));
   if (v === cur) return false;
-  let need = v - (ES_REST - restSum() + cur); // escons que falten per poder arribar a v
-  while (need > 0) {
-    const donor = ES_ORDER.filter(x => x !== id && porra.es[x] > 0).sort((a, b) => porra.es[b] - porra.es[a])[0];
-    if (!donor) break;
-    const take = Math.min(need, porra.es[donor]);
-    porra.es[donor] -= take; need -= take;
-  }
-  porra.es[id] = v - Math.max(0, need); live.madeAt = new Date();
+  porra.es[id] = v; live.madeAt = new Date();
   return true;
 }
 function afterPorraChange(full) {
@@ -4242,7 +4235,7 @@ function afterPorraChange(full) {
       row.querySelector(".pr-step output").textContent = v;
       row.querySelector(".pr-dwrap").innerHTML = deltaTxt(v - (ref[id] || 0));
       row.querySelector('[data-d="-1"]').disabled = v - fromCat <= 0;
-      row.querySelector('[data-d="1"]').disabled = v >= mx;
+      row.querySelector('[data-d="1"]').disabled = v >= mx || (isEs && ES_REST - restSum() === 0);
     });
     renderPorraDots(scope.id);
     $("#porraLeft").innerHTML = seatsLeftHtml(scope);
