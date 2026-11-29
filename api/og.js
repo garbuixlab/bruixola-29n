@@ -146,18 +146,35 @@ function porraChart(r, box) {
   const by = Object.fromEntries(r.parties.map(p => [p.id, p]));
   const order = HEMI_ORDER[r.scope] || HEMI_ORDER.cat, m = r.scope === "es" ? 176 : null;
   const colors = []; order.forEach(id => { const p = by[id]; if (p) for (let i = 0; i < p.seats; i++) colors.push(p); });
-  // Hemicicle gran: ocupa gairebé tota la meitat dreta, centrat verticalment (sense llegenda)
+  // Composició: hemicicle a tota la zona dreta (dalt alineat amb l'avantítol) i, a sota, la barra de blocs
+  // amb les etiquetes a l'alçada del crèdit (baix alineat amb el peu de la columna esquerra)
+  const LIFT = 10, SUB_DY = -1; // ajust òptic: base de les etiquetes = base de «Sergio Alonso»
+  const PAD = 56, X0 = 400, X1 = W - PAD, barH = 10, labH = 26, barY = H - PAD - labH - 12 - barH - LIFT;
   const g = hemiSeats(r.seatsTotal), { seats, dot } = g;
-  const R = box.w / 2 / (1 + dot), cx = box.x + box.w / 2, cy = box.y + box.h - dot * R;
-  const ky = 1; // semicercle real (estirar-lo el deformava a X); la base s'alinia amb la línia del crèdit
-  const ri = g.r0 - dot * 1.6, numF = Math.min(ri * 0.6, 0.3) * R, subF = Math.min(ri * 0.12, 0.058) * R;
+  const gap = 40, R = Math.min((X1 - X0) / 2 / (1 + dot), (barY - gap - PAD) / (1 + 2 * dot));
+  const cx = (X0 + X1) / 2, top = PAD + dot * R, cy = top + R;
+  const ri = g.r0 - dot * 1.6, numF = Math.min(ri * 0.62, 0.32) * R, subF = Math.min(ri * 0.14, 0.057) * R;
+  const baseY = cy + dot * R; // base de la fila inferior de boles
   const out = seats.map((s, i) => {
-    const p = colors[i], d = R * dot * 2 * (p ? 1 : 0.85), x = cx + s.x * R, y = cy - s.y * R * ky;
-    return abs(x - d / 2, y - d / 2, d, d, p ? { borderRadius: 9999, background: p.v } : { borderRadius: 9999, border: "1px solid rgba(255,255,255,.28)" });
+    const p = colors[i], d = R * dot * 2 * (p ? 1 : 0.85), x = cx + s.x * R, y = cy - s.y * R;
+    return abs(x - d / 2, y - d / 2, d, d, p ? { borderRadius: 9999, background: p.v } : { borderRadius: 9999, border: "1.5px solid rgba(255,255,255,.3)" });
   });
   // Xifra central dins el forat i, a sota, «de N · majoria M»
-  out.push(abs(cx - 120, cy - subF * 2.1 - numF * 0.95, 240, numF, { justifyContent: "center", alignItems: "flex-end", fontFamily: SERIF, fontSize: numF, color: "#fff", lineHeight: 1 }, String(r.total)));
-  out.push(abs(cx - 150, cy - subF * 1.6, 300, subF * 1.4, { justifyContent: "center", fontSize: subF, fontWeight: 500, color: MUTE }, `de ${r.seatsTotal}${m ? ` · majoria ${m}` : ""}`));
+  // «de 350 · majoria 176» amb la base alineada a la base del cercle; la xifra just a sobre
+  const subTop = baseY - subF + SUB_DY;
+  out.push(abs(cx - 160, subTop - numF * 1.02, 320, numF, { justifyContent: "center", alignItems: "flex-end", fontFamily: SERIF, fontSize: numF, color: "#fff", lineHeight: 1 }, String(r.total)));
+  out.push(abs(cx - 160, subTop, 320, subF * 1.2, { justifyContent: "center", fontSize: subF, fontWeight: 500, color: MUTE, lineHeight: 1 }, `de ${r.seatsTotal}${m ? ` · majoria ${m}` : ""}`));
+  // Barra de blocs (mateix ample que l'hemicicle) amb la línia de majoria
+  const bx = cx - R * (1 + dot), bw = 2 * R * (1 + dot), N = r.seatsTotal;
+  out.push(abs(bx, barY, bw, barH, { borderRadius: 999, background: "rgba(255,255,255,.12)", overflow: "hidden" },
+    ...order.filter(id => by[id] && by[id].seats > 0).map(id => h("div", { width: bw * by[id].seats / N, height: barH, background: by[id].v }))));
+  if (m) out.push(abs(bx + bw * m / N - 1.5, barY - 9, 3, barH + 18, { background: "#fff" }));
+  const BL = [["Esquerra", ["podemos", "bildu", "bng", "comuns", "erc", "psc"]], ["Frontissa i altres", ["pnb", "junts", "cc", "altres"]], ["Dreta", ["upn", "pp", "vox"]]]
+    .map(([n, ids]) => [n, ids.reduce((a, id) => a + (by[id] ? by[id].seats : 0), 0)]);
+  const lab = ([n, v]) => h("div", { alignItems: "baseline" },
+    h("div", { fontSize: 15, fontWeight: 700, letterSpacing: 1.6, color: MUTE, marginRight: 8 }, n.toUpperCase()),
+    h("div", { fontFamily: SERIF, fontSize: 26, color: "#fff", lineHeight: 1 }, String(v)));
+  out.push(abs(bx, barY + barH + 12, bw, labH + 6, { justifyContent: "space-between", alignItems: "flex-end" }, lab(BL[0]), lab(BL[1]), lab(BL[2])));
   return out;
 }
 
