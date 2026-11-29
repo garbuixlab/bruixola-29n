@@ -16,6 +16,7 @@ export function GET(request) {
   const description = r && r.type === "porra"
     ? "Fes la teva porra del 29N, per demarcació, per a Catalunya i per al Congrés, a la Brúixola 29N."
     : "Fes el test de la Brúixola 29N i descobreix quin programa electoral s'acosta més a les teves idees.";
+  const landing = r && r.type === "porra" ? "/porra" : "/";
   const pageUrl = r ? `${origin}/r/${r.code}` : `${origin}/`;
   const html = `<!DOCTYPE html>
 <html lang="ca">
@@ -38,10 +39,10 @@ export function GET(request) {
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${esc(image)}">
   <link rel="canonical" href="${esc(origin)}/">
-  <meta http-equiv="refresh" content="0; url=/">
-  <script>location.replace("/");</script>
+  <meta http-equiv="refresh" content="0; url=${landing}">
+  <script>location.replace("${landing}");</script>
 </head>
-<body><a href="/">Fes el test de la Brúixola 29N</a></body>
+<body><a href="${landing}">Fes el test de la Brúixola 29N</a></body>
 </html>`;
   return new Response(html, {
     headers: { "content-type": "text/html; charset=utf-8", "cache-control": "public, max-age=3600" }

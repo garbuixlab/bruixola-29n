@@ -922,15 +922,19 @@
     .lm-head > div:first-child { flex: 1 1 100%; }
     .lm-head .mode-switch { flex: none; }
     @media (max-width: 560px) {
-      #liveViewSwitch { display: grid; grid-template-columns: 1fr 1fr; border-radius: 16px; width: 100%; }
-      #liveViewSwitch .mode-btn { border-radius: 12px; text-align: center; }
+      /* Mòbil: les tres vistes en una sola fila */
+      #liveViewSwitch { display: grid; grid-template-columns: auto 1fr 1fr; width: 100%; }
+      #liveViewSwitch .mode-btn { text-align: center; padding: 7px 8px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     }
-    .porra-dots { flex: none; width: 100%; align-self: center; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: var(--dg, 6px); min-height: 40px; padding: 4px 0; }
-    .porra-dots i { width: var(--ds, 18px); height: var(--ds, 18px); border-radius: 50%; display: block; background: var(--c); transition: background-color .2s var(--ease-out); }
+    @media (max-width: 380px) {
+      #liveViewSwitch .mode-btn { padding: 7px 5px; font-size: 11px; }
+    }
+    .porra-dots { flex: none; width: 100%; align-self: stretch; display: grid; grid-template-columns: repeat(var(--cols, 16), minmax(0, 1fr)); justify-items: center; gap: 6px 2px; min-height: 40px; padding: 4px 0; }
+    .porra-dots i { width: min(100%, var(--dmax, 26px)); aspect-ratio: 1; border-radius: 50%; display: block; background: var(--c); transition: background-color .2s var(--ease-out); }
     .porra-dots i.e { background: none; box-shadow: inset 0 0 0 1.5px #c9cbcf; }
-    .porra-dots i.cat { box-shadow: inset 0 0 0 max(1.5px, calc(var(--ds) * .16)) rgba(255, 255, 255, .75); }
-    .porra-dots-ref { opacity: .5; position: relative; padding-top: 14px; }
-    .pd-ref-lab { position: absolute; top: 0; left: 50%; transform: translateX(-50%); font: 700 10px var(--f-body); letter-spacing: .08em; color: var(--mute); }
+    .porra-dots i.cat { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .75); }
+    .porra-dots-ref { opacity: .5; position: relative; padding-top: 16px; width: 70%; align-self: center; gap: 3px 1px; }
+    .pd-ref-lab { grid-column: 1 / -1; position: absolute; top: 0; left: 50%; transform: translateX(-50%); font: 700 10px var(--f-body); letter-spacing: .08em; color: var(--mute); }
     .porra-toast { flex: none; min-height: 0; height: 0; overflow: hidden; text-align: center; font-size: 12.5px; font-weight: 600; color: var(--ink); transition: height .2s var(--ease-out); }
     .porra-toast.on { height: 26px; line-height: 26px; background: var(--lime); border-radius: 999px; }
     .porra-inplay { flex: none; padding: 10px 12px; border-radius: 14px; background: var(--soft); display: flex; flex-direction: column; gap: 4px; }
@@ -950,8 +954,7 @@
     .pr-pct { flex: none; min-width: 52px; text-align: right; font: 600 12.5px var(--f-body); color: var(--ink); }
     .pr-row.flash { animation: prFlash .9s var(--ease-out); }
     @keyframes prFlash { 0% { background: var(--lime); } 100% { background: transparent; } }
-    .porra-filter { flex: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
-    .porra-filter .pc-hint { flex: 1; }
+    .porra-filter { flex: none; display: flex; justify-content: flex-start; margin-bottom: -4px; }
     .porra-switch { flex: none; display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 12px 5px 6px; font: 600 12px var(--f-body); cursor: pointer; white-space: nowrap; }
     .porra-switch i { width: 26px; height: 15px; border-radius: 999px; background: var(--soft-2); position: relative; transition: background-color .2s var(--ease-out); }
     .porra-switch i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 11px; height: 11px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .2s var(--ease-out); }
@@ -1323,10 +1326,7 @@
               <h3>Com quedaran els escons?</h3>
             </div>
             <div class="porra-tabs" id="porraTabs" role="tablist" aria-label="Àmbit de la porra"></div>
-            <div class="porra-filter">
-              <p class="pc-hint" id="porraHint"></p>
-              <button type="button" class="porra-switch" id="porraCmpBtn" role="switch" aria-checked="false"><i aria-hidden="true"></i>Veure el 2023</button>
-            </div>
+            <p class="pc-hint" id="porraHint"></p>
             <div class="porra-dots" id="porraDots" role="img" aria-label="Escons del teu pronòstic"></div>
             <div class="porra-dots porra-dots-ref" id="porraDotsRef" aria-label="Escons del 2023" hidden></div>
             <div class="porra-toast" id="porraToast" role="status" aria-live="polite"></div>
@@ -1334,6 +1334,9 @@
             <p class="porra-left" id="porraLeft"></p>
             <div class="porra-inplay" id="porraInPlay"></div>
             <p class="porra-compare" id="porraCompare" hidden></p>
+            <div class="porra-filter">
+              <button type="button" class="porra-switch" id="porraCmpBtn" role="switch" aria-checked="false"><i aria-hidden="true"></i>Veure el 2023</button>
+            </div>
             <div class="porra-rows" id="porraRows"></div>
             <div class="porra-actions">
               <button type="button" class="btn" id="porraShareBtn">Compartir la meva porra ↗</button>
@@ -4125,18 +4128,14 @@ function dotsHtml(counts, scopeId, N, withCat) {
   return html;
 }
 function renderPorraDots(scopeId) {
-  const N = SC[scopeId].seats, ds = N <= 6 ? 30 : N <= 32 ? 20 : N <= 48 ? 17 : 10, dg = N <= 6 ? 10 : N <= 48 ? 6 : 3;
-  const maxW = N === 32 || N === 48 ? `${16 * (ds + dg)}px` : "";
-  const box = $("#porraDots");
-  box.style.setProperty("--ds", ds + "px"); box.style.setProperty("--dg", dg + "px"); box.style.maxWidth = maxW;
+  // Graella que ocupa tota l'amplada de la targeta: columnes segons els escons, boles amb mida màxima
+  const N = SC[scopeId].seats, cols = N <= 8 ? N : N <= 48 ? 16 : 25, max = N <= 6 ? 44 : N <= 48 ? 26 : 16;
+  const set = el => { el.style.setProperty("--cols", cols); el.style.setProperty("--dmax", max + "px"); };
+  const box = $("#porraDots"); set(box);
   box.innerHTML = dotsHtml(porraOf(scopeId), scopeId, N, true);
   const ref = $("#porraDotsRef");
   ref.hidden = !live.cmp;
-  if (live.cmp) {
-    ref.style.setProperty("--ds", Math.max(6, ds * 0.55) + "px"); ref.style.setProperty("--dg", Math.max(2, dg * 0.55) + "px");
-    ref.style.maxWidth = maxW ? `${16 * (ds + dg) * 0.55}px` : "";
-    ref.innerHTML = `<span class="pd-ref-lab">2023</span>` + dotsHtml(refOf(scopeId), scopeId, N, false);
-  }
+  if (live.cmp) { set(ref); ref.innerHTML = `<span class="pd-ref-lab">2023</span>` + dotsHtml(refOf(scopeId), scopeId, N, false); }
 }
 
 // Escó en joc (Catalunya: les quatre demarcacions; demarcació: la seva)
@@ -4356,37 +4355,34 @@ $("#goLiveBtn").addEventListener("click", () => setStage("results", "live"));
 
 // Imatge per compartir: hemicicle de l'àmbit triat, barra de blocs i llegenda
 function drawSharePorraCat(ctx, box, F) {
-  const counts = porraOf("cat"), { rows, total, height } = catRowsLayout();
+  // Mapa de Catalunya en punts amb els escons de cada demarcació (mateixa geometria que la web)
+  const counts = porraOf("cat"), { cols, rows, cells, seatCells } = MAP_GEO;
   const items = CAT_ORDER.filter(id => counts[id] > 0).sort((a, b) => counts[b] - counts[a]);
-  const lfs = F.label, lineH = lfs * 1.8, legendH = Math.ceil(items.length / 3) * lineH, gap = F.sp.chartFoot;
-  const LW = F.label * 4.2, S = Math.min((box.w - LW - F.title * 1.6) / CAT_ROW_COLS, (box.h - legendH - gap) / (height + 1));
-  // Contingut centrat verticalment a la caixa (important al format 9:16)
-  const contentH = (total + 3.4) * S + gap * 0.5 + legendH;
-  const x0 = box.x + LW, y0 = box.y + S * 0.5 + Math.max(0, (box.h - contentH) / 2), r = S * 0.39;
-  const lab = (t, n, y) => {
-    ctx.textAlign = "right"; ctx.textBaseline = "middle"; setLS(ctx, lfs * 0.06);
-    ctx.font = `700 ${lfs * 0.8}px ${SANS}`; ctx.fillStyle = "#fff"; ctx.fillText(t, x0 - S * 0.9 - ctx.measureText(` ${n}`).width, y);
-    ctx.font = `500 ${lfs * 0.8}px ${SANS}`; ctx.fillStyle = MUTE; ctx.fillText(` ${n}`, x0 - S * 0.9, y); setLS(ctx, 0);
-  };
-  const dots = (seats, n, yLine) => {
-    const L = []; CAT_ORDER.forEach(id => { for (let i = 0; i < (seats[id] || 0); i++) L.push(id); });
-    for (let i = 0; i < n; i++) {
-      const x = x0 + (i % CAT_ROW_COLS) * S, y = y0 + (yLine + Math.floor(i / CAT_ROW_COLS)) * S;
-      ctx.beginPath(); ctx.arc(x, y, L[i] ? r : r * 0.85, 0, Math.PI * 2);
-      if (L[i]) { ctx.fillStyle = PORRA_PARTY[L[i]].v; ctx.fill(); } else { ctx.strokeStyle = "rgba(255,255,255,.3)"; ctx.lineWidth = Math.max(1, r * 0.14); ctx.stroke(); }
-    }
-  };
-  rows.forEach(({ d, y0: yl }) => { lab(d.c, d.seats, y0 + yl * S); dots(porra[d.id], d.seats, yl); });
-  ctx.fillStyle = "rgba(255,255,255,.16)"; ctx.fillRect(box.x, y0 + (total - 0.9) * S, LW + CAT_ROW_COLS * S, 1);
-  lab("CAT", 48, y0 + total * S); dots(counts, 48, total);
-  ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
-  ctx.font = `400 ${S * 2.8}px ${SERIF}`; ctx.fillStyle = "#fff";
-  ctx.fillText(String(sumOf("cat")), x0 + CAT_ROW_COLS * S + S * 0.6, y0 + (total + 2) * S + S * 0.3);
-  ctx.font = `500 ${lfs * 0.75}px ${SANS}`; ctx.fillStyle = MUTE;
-  ctx.fillText("de 48 escons", x0 + CAT_ROW_COLS * S + S * 0.65, y0 + (total + 2) * S + S * 1.3);
-  const ly = y0 + (total + 3.4) * S + gap * 0.5, colW = box.w / 3; // per sota de «de 48 escons»
+  const lfs = F.label, lineH = lfs * 1.8, legendH = Math.ceil(items.length / 3) * lineH, gap = F.sp.chartFoot * 0.8;
+  const S = Math.min(box.w / (cols + 1), (box.h - legendH - gap) / (rows + 1.5));
+  const ox = box.x + (box.w - cols * S) / 2, oy = box.y + S * 1.2 + Math.max(0, (box.h - legendH - gap - (rows + 1.5) * S) / 2);
+  const taken = new Set(DEMARCS.flatMap(d => seatCells[d.id].map(p => p.c + "," + p.r)));
+  ctx.fillStyle = "rgba(255,255,255,.22)";
+  DEMARCS.forEach(d => cells[d.id].forEach(p => { if (!taken.has(p.c + "," + p.r)) { ctx.beginPath(); ctx.arc(ox + p.c * S, oy + p.r * S, S * 0.15, 0, Math.PI * 2); ctx.fill(); } }));
+  DEMARCS.forEach(d => {
+    const L = []; CAT_ORDER.forEach(id => { for (let i = 0; i < (porra[d.id][id] || 0); i++) L.push(id); });
+    seatCells[d.id].forEach((p, i) => {
+      ctx.beginPath(); ctx.arc(ox + p.c * S, oy + p.r * S, S * (L[i] ? 0.4 : 0.34), 0, Math.PI * 2);
+      if (L[i]) { ctx.fillStyle = PORRA_PARTY[L[i]].v; ctx.fill(); } else { ctx.strokeStyle = "rgba(255,255,255,.45)"; ctx.lineWidth = Math.max(1, S * 0.08); ctx.stroke(); }
+    });
+    const sc = seatCells[d.id], minR = Math.min(...sc.map(p => p.r)), mc = sc.reduce((a, p) => a + p.c, 0) / sc.length;
+    const fs = lfs * 0.72, t = `${d.c} `, n = String(d.seats);
+    setLS(ctx, fs * 0.08); ctx.font = `700 ${fs}px ${SANS}`; const tw = ctx.measureText(t).width; setLS(ctx, 0);
+    ctx.font = `500 ${fs}px ${SANS}`; const nw = ctx.measureText(n).width;
+    const lx = ox + mc * S - (tw + nw) / 2, ly = oy + minR * S - S * 0.95;
+    ctx.textAlign = "left"; ctx.textBaseline = "middle";
+    setLS(ctx, fs * 0.08); ctx.font = `700 ${fs}px ${SANS}`; ctx.fillStyle = "#fff"; ctx.fillText(t, lx, ly); setLS(ctx, 0);
+    ctx.font = `500 ${fs}px ${SANS}`; ctx.fillStyle = MUTE; ctx.fillText(n, lx + tw, ly);
+  });
+  ctx.textBaseline = "alphabetic";
+  const ly0 = oy + rows * S + gap * 0.6, colW = box.w / 3;
   items.forEach((id, i) => {
-    const x = box.x + (i % 3) * colW, y = ly + Math.floor(i / 3) * lineH + lfs;
+    const x = box.x + (i % 3) * colW, y = ly0 + Math.floor(i / 3) * lineH + lfs;
     ctx.beginPath(); ctx.arc(x + lfs * 0.42, y - lfs * 0.36, lfs * 0.4, 0, Math.PI * 2); ctx.fillStyle = PORRA_PARTY[id].v; ctx.fill();
     ctx.textAlign = "left"; ctx.font = `500 ${lfs}px ${SANS}`; ctx.fillStyle = "#fff";
     const name = pName(id, "cat"); ctx.fillText(name, x + lfs * 1.3, y);
@@ -4431,10 +4427,12 @@ function drawSharePorra(ctx, box, F, scopeId) {
 }
 
 initChartDOM();
+// Enllaç directe a la porra: /porra (o /#porra)
+const OPEN_PORRA = location.pathname.replace(/\/$/, "") === "/porra" || location.hash === "#porra";
 $("#q").value = "Habitatge";
 search("Habitatge");
 showParty();
-setStage("welcome");
+setStage(OPEN_PORRA ? "results" : "welcome", OPEN_PORRA ? "live" : undefined);
 requestAnimationFrame(tickChart);
 }
 </script>

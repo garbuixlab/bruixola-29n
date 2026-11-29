@@ -7,6 +7,7 @@ import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { parseResult, layoutBubbles, layoutMap, SITE } from "./_shared.js";
 import { LOGO, LOGO_RATIO } from "./_logo.js";
+import { CAT_MAP } from "./_catgrid.js";
 
 const W = 1200, H = 630;
 const INK = "#141513", LIME = "#d6f94e", MUTE = "rgba(255,255,255,.6)";
@@ -111,43 +112,37 @@ const HEMI_ORDER = {
   es: ["podemos", "bildu", "bng", "comuns", "erc", "psc", "pnb", "junts", "cc", "altres", "upn", "pp", "vox"],
   cat: ["comuns", "erc", "psc", "junts", "altres", "pp", "vox"]
 };
-// Catalunya: una filera de boles per demarcació i el total (no és una cambra: sense majoria)
-function porraCatRows(r, box) {
-  const COLS = 16, LW = 64, S = 20, d = 15, out = [];
-  const LAB = { bcn: "BCN", tgn: "TGN", gir: "GIR", lle: "LLE" };
-  let line = 0;
-  const row = (label, n, parties, yLine) => {
-    out.push(abs(box.x, box.y + yLine * S - 8, LW - 12, 16, { justifyContent: "flex-end", alignItems: "center" },
-      h("div", { fontSize: 12, fontWeight: 700, letterSpacing: 1, color: "#fff" }, label), h("div", { fontSize: 12, color: MUTE, marginLeft: 5 }, String(n))));
-    const L = []; parties.forEach(p => { for (let i = 0; i < p.seats; i++) L.push(p.v); });
-    for (let i = 0; i < n; i++) {
-      const x = box.x + LW + (i % COLS) * S, y = box.y + (yLine + Math.floor(i / COLS)) * S, c = L[i];
-      out.push(abs(x - d / 2, y - d / 2, d, d, c ? { borderRadius: 9999, background: c } : { borderRadius: 9999, border: "1px solid rgba(255,255,255,.3)" }));
-    }
-  };
-  const order = ["comuns", "erc", "psc", "junts", "pp", "vox", "altres"];
-  const sortP = ps => order.map(id => ps.find(p => p.id === id)).filter(Boolean);
-  r.demarcacions.forEach(dm => { row(LAB[dm.id], dm.seats, sortP(dm.parties), line); line += Math.ceil(dm.seats / COLS) + 0.7; });
-  line += 0.6;
-  out.push(abs(box.x, box.y + (line - 0.9) * S, LW + COLS * S, 1, { background: "rgba(255,255,255,.16)" }));
-  row("CAT", 48, sortP(r.parties), line);
-  out.push(abs(box.x + LW + COLS * S + 6, box.y + line * S - 14, 120, 60, { flexDirection: "column" },
-    h("div", { fontFamily: SERIF, fontSize: 52, color: "#fff", lineHeight: 1 }, String(r.total)),
-    h("div", { fontSize: 13, color: MUTE, marginTop: 2 }, "de 48 escons")));
-  const items = r.parties.filter(p => p.seats > 0).sort((a, b) => b.seats - a.seats), ly = box.y + (line + 3.6) * S;
-  items.forEach((p, i) => out.push(abs(box.x + (i % 3) * (box.w / 3), ly + Math.floor(i / 3) * 32, box.w / 3 - 12, 26, { alignItems: "center" },
-    h("div", { width: 11, height: 11, borderRadius: 9999, background: p.v, marginRight: 8 }),
-    h("div", { fontSize: 17, fontWeight: 500, color: "#fff", marginRight: 8 }, p.n),
-    h("div", { fontFamily: SERIF, fontSize: 25, color: LIME, lineHeight: 1 }, String(p.seats)))));
+// Catalunya: mapa de punts amb els escons de cada demarcació (com a la web)
+function porraCatMap(r, box) {
+  const { cells, seatCells, cols, rows } = CAT_MAP, out = [];
+  const legendH = 70, S = Math.min(box.w / (cols + 1), (box.h - legendH) / (rows + 1));
+  const ox = box.x + (box.w - cols * S) / 2, oy = box.y + S / 2;
+  const taken = new Set(Object.values(seatCells).flat().map(p => p.c + "," + p.r));
+  Object.values(cells).flat().forEach(p => { if (!taken.has(p.c + "," + p.r)) out.push(abs(ox + p.c * S - S * 0.15, oy + p.r * S - S * 0.15, S * 0.3, S * 0.3, { borderRadius: 9999, background: "rgba(255,255,255,.22)" })); });
+  const order = ["comuns", "erc", "psc", "junts", "pp", "vox", "altres"], LAB = { bcn: "BCN", tgn: "TGN", gir: "GIR", lle: "LLE" };
+  r.demarcacions.forEach(dm => {
+    const L = []; order.forEach(id => { const p = dm.parties.find(x => x.id === id); if (p) for (let i = 0; i < p.seats; i++) L.push(p.v); });
+    const sc = seatCells[dm.id], d = S * 0.8;
+    sc.forEach((p, i) => out.push(abs(ox + p.c * S - d / 2, oy + p.r * S - d / 2, d, d, L[i] ? { borderRadius: 9999, background: L[i] } : { borderRadius: 9999, border: "1px solid rgba(255,255,255,.45)" })));
+    const minR = Math.min(...sc.map(p => p.r)), mc = sc.reduce((a, p) => a + p.c, 0) / sc.length;
+    out.push(abs(ox + mc * S - 40, oy + minR * S - S - 12, 80, 14, { justifyContent: "center", alignItems: "center" },
+      h("div", { fontSize: 11, fontWeight: 700, letterSpacing: 1, color: "#fff" }, LAB[dm.id]), h("div", { fontSize: 11, color: MUTE, marginLeft: 4 }, String(dm.seats))));
+  });
+  const items = r.parties.filter(p => p.seats > 0).sort((a, b) => b.seats - a.seats), ly = box.y + box.h - legendH + 14;
+  items.forEach((p, i) => out.push(abs(box.x + (i % 4) * (box.w / 4), ly + Math.floor(i / 4) * 30, box.w / 4 - 8, 24, { alignItems: "center" },
+    h("div", { width: 11, height: 11, borderRadius: 9999, background: p.v, marginRight: 7 }),
+    h("div", { fontSize: 16, fontWeight: 500, color: "#fff", marginRight: 7 }, p.n),
+    h("div", { fontFamily: SERIF, fontSize: 24, color: LIME, lineHeight: 1 }, String(p.seats)))));
   return out;
 }
 
 function porraChart(r, box) {
-  if (r.scope === "cat") return porraCatRows(r, box);
+  if (r.scope === "cat") return porraCatMap(r, box);
   const by = Object.fromEntries(r.parties.map(p => [p.id, p]));
   const order = HEMI_ORDER[r.scope] || HEMI_ORDER.cat, m = r.scope === "es" ? 176 : null;
   const colors = []; order.forEach(id => { const p = by[id]; if (p) for (let i = 0; i < p.seats; i++) colors.push(p); });
-  const R = Math.min(box.w / 2 / 1.04, 205), cx = box.x + box.w / 2, cy = box.y + R * 1.04;
+  // Hemicicle gran: ocupa gairebé tota la meitat dreta, centrat verticalment (sense llegenda)
+  const R = Math.min(box.w / 2 / 1.03, box.h / 1.12), cx = box.x + box.w / 2, cy = box.y + (box.h + R * 1.04) / 2;
   const g = hemiSeats(r.seatsTotal), { seats, dot } = g;
   const ri = g.r0 - dot * 1.6, numF = Math.min(ri * 0.6, 0.3) * R, subF = Math.min(ri * 0.12, 0.058) * R;
   const out = seats.map((s, i) => {
@@ -157,15 +152,6 @@ function porraChart(r, box) {
   // Xifra central dins el forat i, a sota, «de N · majoria M»
   out.push(abs(cx - 120, cy - subF * 2.1 - numF * 0.95, 240, numF, { justifyContent: "center", alignItems: "flex-end", fontFamily: SERIF, fontSize: numF, color: "#fff", lineHeight: 1 }, String(r.total)));
   out.push(abs(cx - 150, cy - subF * 1.6, 300, subF * 1.4, { justifyContent: "center", fontSize: subF, fontWeight: 500, color: MUTE }, `de ${r.seatsTotal}${m ? ` · majoria ${m}` : ""}`));
-  // Llegenda: nom i escons just al costat
-  const items = r.parties.filter(p => p.seats > 0).sort((a, b) => b.seats - a.seats);
-  const cols = items.length > 8 ? 3 : 2, colW = box.w / cols, lh = cols === 3 ? 27 : 32, ly = cy + 30;
-  items.forEach((p, i) => {
-    out.push(abs(box.x + (i % cols) * colW, ly + Math.floor(i / cols) * lh, colW - 12, 24, { alignItems: "center" },
-      h("div", { width: 11, height: 11, borderRadius: 9999, background: p.v, marginRight: 8 }),
-      h("div", { fontSize: cols === 3 ? 15 : 17, fontWeight: 500, color: "#fff", marginRight: 8 }, p.n),
-      h("div", { fontFamily: SERIF, fontSize: cols === 3 ? 21 : 25, color: LIME, lineHeight: 1 }, String(p.seats))));
-  });
   return out;
 }
 
