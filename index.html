@@ -957,15 +957,11 @@
         #liveMap .lm-hemi-empty { fill: none; stroke: rgba(255, 255, 255, .35); }
     #liveMap .lm-hemi-num { font-family: var(--f-serif); fill: #fff; text-anchor: middle; }
     #liveMap .bb-d { font: 700 .042px var(--f-body); letter-spacing: .004px; fill: rgba(255, 255, 255, .62); }
-    #liveMap .bb-d .bb-n, .porra-blocs .bb-n { font-family: var(--f-serif); font-weight: 400; font-size: .07px; fill: #fff; letter-spacing: 0; }
+    #liveMap .bb-d .bb-n { font-family: var(--f-serif); font-weight: 400; font-size: .07px; fill: #fff; letter-spacing: 0; }
     .lm-pact { display: inline-flex; align-items: baseline; gap: 5px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .22); color: rgba(255, 255, 255, .8); font-size: 12px; }
     .lm-pact b { font-family: var(--f-serif); font-weight: 400; font-size: 17px; color: #fff; }
     .lm-pact.ok { background: var(--lime); border-color: var(--lime); color: var(--ink); }
     .lm-pact.ok b { color: var(--ink); }
-    .porra-blocs { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: -2px 0 0; }
-    .porra-bloc { font-size: 11.5px; color: var(--ink-2); padding: 3px 9px; border-radius: 999px; background: var(--soft); }
-    .porra-bloc b { font-family: var(--f-serif); font-weight: 400; font-size: 16px; color: var(--ink); }
-    .porra-bloc.ok { background: var(--lime); }
     #liveMap .lm-hemi-sub { font-family: var(--f-body); font-weight: 500; fill: rgba(255, 255, 255, .6); text-anchor: middle; }
     .lm-eyebrow { display: block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--lime); margin-bottom: 6px; }
     .lm-head h2 { font-size: 30px; color: #fff; }
@@ -1327,7 +1323,6 @@
             <div class="porra-toast" id="porraToast" role="status" aria-live="polite"></div>
             <p class="porra-dots-note" id="porraDotsNote" hidden><i></i>Les boles amb anella vénen de la teva porra de Catalunya</p>
             <p class="porra-left" id="porraLeft"></p>
-            <div class="porra-blocs" id="porraBlocs" aria-live="polite"></div>
             <div class="porra-inplay" id="porraInPlay"></div>
             <p class="porra-compare" id="porraCompare" hidden></p>
             <div class="porra-rows" id="porraRows"></div>
@@ -4144,13 +4139,6 @@ function inPlayHtml(scopeId) {
     `<p class="pip-line"><i style="background:${PORRA_PARTY[x.id].v}"></i>A ${esc(SC[dId].n)}, <b>${esc(PORRA_PARTY[x.id].n)}</b> és a <b>${x.need.toLocaleString("ca-ES", { maximumFractionDigits: 1, minimumFractionDigits: 1 })} punts</b> de treure un escó a ${esc(PORRA_PARTY[x.from].n)}.</p>`).join("");
 }
 
-function renderPorraBlocs(scopeId) {
-  const el = $("#porraBlocs"), counts = porraOf(scopeId), sc = SC[scopeId];
-  if (!(scopeId === "es" || scopeId === "cat") || !sumOf(scopeId)) { el.innerHTML = ""; return; }
-  const pacts = pactsOf(counts, scopeId);
-  el.innerHTML = blocSums(counts).filter(b => b.ids.some(id => sc.order.includes(id))).map(b => `<span class="porra-bloc">${esc(b.n)} <b>${b.seats}</b></span>`).join("")
-    + pacts.map(x => `<span class="porra-bloc${x.ok ? " ok" : ""}">${esc(x.n)} <b>${x.v}</b>${x.ok ? " ✓" : ""}</span>`).join("");
-}
 
 const pctFmt = v => v.toLocaleString("ca-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const hasVotes = scopeId => scopeId === "es" ? restSum() > 0 : VOTE_PARTIES.some(id => pctOf(scopeId, id) > 0);
@@ -4162,7 +4150,6 @@ function renderPorra() {
   $("#porraTabs").innerHTML = SCOPES.map(s => `<button type="button" role="tab" class="pt-tab${s.id === live.tab ? " active" : ""}${s.sum ? " pt-sum" : ""}" data-scope="${s.id}" aria-selected="${s.id === live.tab}">
       <span>${esc(s.n)}</span><small>${s.id === "es" ? `${sumOf("es")} escons` : `${sumOf(s.id)} escons`}</small></button>`).join("");
   renderPorraDots(scope.id);
-  renderPorraBlocs(scope.id);
   $("#porraDotsNote").hidden = scope.id !== "es";
   $("#porraHint").textContent = scope.id === "cat"
     ? "Posa el % de vot que creus que traurà cada partit a tot Catalunya. S'aplica a les quatre demarcacions i els escons es calculen sols (llei d'Hondt, llindar del 3 %)."
@@ -4276,7 +4263,7 @@ function afterPorraChange(full) {
         row.querySelector(".pr-step output").textContent = v;
       }
     });
-    renderPorraDots(scope.id); renderPorraBlocs(scope.id);
+    renderPorraDots(scope.id);
     if (scope.id !== "es") {
       $("#porraInPlay").innerHTML = inPlayHtml(scope.id);
       $("#porraLeft").innerHTML = `Altres i blanc: <b>${pctFmt(Math.max(0, 100 - VOTE_PARTIES.reduce((a, id) => a + pctOf(scope.id, id), 0)))}</b> %`;
