@@ -65,7 +65,9 @@ function parsePorraCode(code) {
   if (!total) return null;
   const top = [...parties].sort((a, b) => b.seats - a.seats)[0];
   const hora = minutes < 1440 ? `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}` : null;
-  return { type: "porra", scope, seatsTotal: seats, parties, top, total, hora, code };
+  const demarcacions = ["bcn", "tgn", "gir", "lle"].map(k => ({ id: k, seats: DEMARC_SEATS[k],
+    parties: CAT_ORDER.map((id, j) => ({ id, v: PORRA_COLORS[id][1], seats: dem[k][j] })) }));
+  return { type: "porra", scope, seatsTotal: seats, parties, top, total, hora, code, demarcacions };
 }
 export function parseResult(params) {
   if ((params.get("c") || "").startsWith("p")) return parsePorraCode(params.get("c")); // porra /r/p<codi>
