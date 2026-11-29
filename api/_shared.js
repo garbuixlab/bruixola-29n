@@ -70,7 +70,8 @@ function parsePorraCode(code) {
   return { type: "porra", scope, seatsTotal: seats, parties, top, total, hora, code, demarcacions };
 }
 export function parseResult(params) {
-  if ((params.get("c") || "").startsWith("p")) return parsePorraCode(params.get("c")); // porra /r/p<codi>
+  if (params.get("porra")) return parsePorraCode("p" + params.get("porra")); // porra /porra/<codi>
+  if ((params.get("c") || "").startsWith("p")) return parsePorraCode(params.get("c")); // porra (enllaços antics /r/p<codi>)
   if (params.get("c")) { params = decodeCode(params.get("c")); if (!params) return null; } // enllaç curt /r/<codi>
   const a = (params.get("a") || "").split(",");
   if (a.length !== PARTIES.length) return null;

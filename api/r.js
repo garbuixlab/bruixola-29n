@@ -17,7 +17,7 @@ export function GET(request) {
     ? "Fes la teva porra del 29N, per demarcació, per a Catalunya i per al Congrés, a la Brúixola 29N."
     : "Fes el test de la Brúixola 29N i descobreix quin programa electoral s'acosta més a les teves idees.";
   const landing = r && r.type === "porra" ? "/porra" : "/";
-  const pageUrl = r ? `${origin}/r/${r.code}` : `${origin}/`;
+  const pageUrl = !r ? `${origin}/` : r.type === "porra" ? `${origin}/porra/${r.code.slice(1)}` : `${origin}/r/${r.code}`;
   const html = `<!DOCTYPE html>
 <html lang="ca">
 <head>

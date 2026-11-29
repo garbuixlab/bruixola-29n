@@ -112,11 +112,21 @@ const HEMI_ORDER = {
   es: ["podemos", "bildu", "bng", "comuns", "erc", "psc", "pnb", "junts", "cc", "altres", "upn", "pp", "vox"],
   cat: ["comuns", "erc", "psc", "junts", "altres", "pp", "vox"]
 };
+// Llegenda compacta (columna esquerra de la targeta de Catalunya)
+function catLegend(r, x, y, w) {
+  const items = r.parties.filter(p => p.seats > 0).sort((a, b) => b.seats - a.seats).slice(0, 6);
+  return items.map((p, i) => abs(x + (i % 3) * (w / 3), y + Math.floor(i / 3) * 30, w / 3 - 8, 24, { alignItems: "center" },
+    h("div", { width: 10, height: 10, borderRadius: 9999, background: p.v, marginRight: 7 }),
+    h("div", { fontSize: 15, fontWeight: 500, color: "#fff", marginRight: 6 }, p.n),
+    h("div", { fontFamily: SERIF, fontSize: 22, color: LIME, lineHeight: 1 }, String(p.seats))));
+}
+
 // Catalunya: mapa de punts amb els escons de cada demarcació (com a la web)
 function porraCatMap(r, box) {
   const { cells, seatCells, cols, rows } = CAT_MAP, out = [];
-  const legendH = 70, S = Math.min(box.w / (cols + 1), (box.h - legendH) / (rows + 1));
-  const ox = box.x + (box.w - cols * S) / 2, oy = box.y + S / 2;
+  // Ocupa de dalt a baix de la caixa (alineat amb l'avantítol i el crèdit), arrambat a la dreta
+  const S = Math.min(box.w / cols, box.h / (rows - 1 + 1.6));
+  const ox = box.x + box.w - (cols - 1) * S - S * 0.5, oy = box.y + S * 1.2;
   const taken = new Set(Object.values(seatCells).flat().map(p => p.c + "," + p.r));
   Object.values(cells).flat().forEach(p => { if (!taken.has(p.c + "," + p.r)) out.push(abs(ox + p.c * S - S * 0.15, oy + p.r * S - S * 0.15, S * 0.3, S * 0.3, { borderRadius: 9999, background: "rgba(255,255,255,.22)" })); });
   const order = ["comuns", "erc", "psc", "junts", "pp", "vox", "altres"], LAB = { bcn: "BCN", tgn: "TGN", gir: "GIR", lle: "LLE" };
@@ -128,11 +138,6 @@ function porraCatMap(r, box) {
     out.push(abs(ox + mc * S - 40, oy + minR * S - S - 12, 80, 14, { justifyContent: "center", alignItems: "center" },
       h("div", { fontSize: 11, fontWeight: 700, letterSpacing: 1, color: "#fff" }, LAB[dm.id]), h("div", { fontSize: 11, color: MUTE, marginLeft: 4 }, String(dm.seats))));
   });
-  const items = r.parties.filter(p => p.seats > 0).sort((a, b) => b.seats - a.seats), ly = box.y + box.h - legendH + 14;
-  items.forEach((p, i) => out.push(abs(box.x + (i % 4) * (box.w / 4), ly + Math.floor(i / 4) * 30, box.w / 4 - 8, 24, { alignItems: "center" },
-    h("div", { width: 11, height: 11, borderRadius: 9999, background: p.v, marginRight: 7 }),
-    h("div", { fontSize: 16, fontWeight: 500, color: "#fff", marginRight: 7 }, p.n),
-    h("div", { fontFamily: SERIF, fontSize: 24, color: LIME, lineHeight: 1 }, String(p.seats)))));
   return out;
 }
 
@@ -142,11 +147,12 @@ function porraChart(r, box) {
   const order = HEMI_ORDER[r.scope] || HEMI_ORDER.cat, m = r.scope === "es" ? 176 : null;
   const colors = []; order.forEach(id => { const p = by[id]; if (p) for (let i = 0; i < p.seats; i++) colors.push(p); });
   // Hemicicle gran: ocupa gairebé tota la meitat dreta, centrat verticalment (sense llegenda)
-  const R = Math.min(box.w / 2 / 1.03, box.h / 1.12), cx = box.x + box.w / 2, cy = box.y + (box.h + R * 1.04) / 2;
   const g = hemiSeats(r.seatsTotal), { seats, dot } = g;
+  const R = box.w / 2 / (1 + dot), cx = box.x + box.w / 2, cy = box.y + box.h - dot * R;
+  const ky = Math.min(1.6, (box.h - 2 * dot * R) / R); // estira l'arc perquè toqui dalt i baix
   const ri = g.r0 - dot * 1.6, numF = Math.min(ri * 0.6, 0.3) * R, subF = Math.min(ri * 0.12, 0.058) * R;
   const out = seats.map((s, i) => {
-    const p = colors[i], d = R * dot * 2 * (p ? 1 : 0.85), x = cx + s.x * R, y = cy - s.y * R;
+    const p = colors[i], d = R * dot * 2 * (p ? 1 : 0.85), x = cx + s.x * R, y = cy - s.y * R * ky;
     return abs(x - d / 2, y - d / 2, d, d, p ? { borderRadius: 9999, background: p.v } : { borderRadius: 9999, border: "1px solid rgba(255,255,255,.28)" });
   });
   // Xifra central dins el forat i, a sota, «de N · majoria M»
@@ -158,7 +164,7 @@ function porraChart(r, box) {
 function card(r) {
   const isMap = r.mode === "matrix", isPorra = r.type === "porra";
   const pad = 56, colW = 470;
-  const box = { x: 600, y: 48, w: W - 600 - 48, h: H - 96 };
+  const box = isPorra ? { x: 480, y: pad, w: W - 480 - pad, h: H - pad * 2 } : { x: 600, y: 48, w: W - 600 - 48, h: H - 96 };
   const title = isPorra ? ["La meva porra", "del 29N"] : isMap ? ["On em situo", "de cara al 29N"] : ["La meva afinitat", "de cara al 29N"];
   const footFs = 17, logoH = 24;
   return h("div", { width: W, height: H, background: INK, position: "relative", fontFamily: SANS, color: "#fff" },
@@ -172,6 +178,7 @@ function card(r) {
       h("div", { marginTop: 8, fontFamily: SERIF, fontSize: 40, lineHeight: 1.1, flexWrap: "wrap" },
         h("div", { color: "#fff", marginRight: 12 }, r.top.f || r.top.n),
         h("div", { color: LIME }, isPorra ? `${r.top.seats} ${r.top.seats === 1 ? "escó" : "escons"}` : `${r.top.affinity}%`))),
+    ...(isPorra && r.scope === "cat" ? catLegend(r, pad, 352, 400) : []),
     // Peu de la columna: l'enllaç (crida a l'acció) i, a sota, el crèdit
     abs(pad, H - pad - 100, colW, 100, { flexDirection: "column", justifyContent: "flex-end", alignItems: "flex-start" },
       h("div", { border: `1.5px solid ${LIME}`, borderRadius: 999, padding: "9px 18px", fontSize: footFs, fontWeight: 500, color: LIME }, HOST),

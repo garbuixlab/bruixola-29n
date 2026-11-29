@@ -3661,7 +3661,7 @@ const porraCode = () => {
   return code;
 };
 const personalUrl = () => {
-  if (shareState.mode === "porra") return `${SHARE_URL}r/${porraCode()}`;
+  if (shareState.mode === "porra") return `${SHARE_URL}porra/${porraCode().slice(1)}`; // /porra/<codi>
   const aff = P.map(p => { const n = nodes.find(x => x.id === p.id); return n && n.affinity !== null ? n.affinity : null; });
   const ax = v => Math.max(-100, Math.min(100, Math.round(v || 0))) + 100;
   const bits = aff.map(v => (v === null ? 127 : v).toString(2).padStart(7, "0")).join("")
@@ -4189,7 +4189,7 @@ function renderPorra() {
       <div class="pr-step">
         <button type="button" data-pid="${id}" data-d="-1" aria-label="Treure un escó a ${esc(name)}" ${v - fromCat === 0 ? "disabled" : ""}>−</button>
         <output>${v}</output>
-        <button type="button" data-pid="${id}" data-d="1" aria-label="Afegir un escó a ${esc(name)}" ${free === 0 ? "disabled" : ""}>+</button>
+        <button type="button" data-pid="${id}" data-d="1" aria-label="Afegir un escó a ${esc(name)}" ${v - fromCat >= ES_REST ? "disabled" : ""}>+</button>
       </div>
       <input type="range" class="pr-range" min="0" max="350" step="1" value="${v}" data-pid="${id}" aria-label="Escons de ${esc(name)}" style="--fill:${(v / 350) * 100}%">
     </div>`;
@@ -4248,11 +4248,19 @@ function setVote(scopeId, id, value) {
   return true;
 }
 // Congrés (resta d'Espanya): `value` és el total del partit (Catalunya inclosa)
+// Si ja no queden escons lliures, en pujar un partit els escons es treuen dels altres (del que en té més)
 function setSeats(scopeId, id, value) {
-  const fromCat = catCounts()[id] || 0, cur = porra.es[id], free = ES_REST - restSum() + cur;
-  const v = Math.max(0, Math.min(free, Math.round(value) - fromCat));
+  const fromCat = catCounts()[id] || 0, cur = porra.es[id];
+  const v = Math.max(0, Math.min(ES_REST, Math.round(value) - fromCat));
   if (v === cur) return false;
-  porra.es[id] = v; live.madeAt = new Date();
+  let need = v - (ES_REST - restSum() + cur); // escons que falten per poder arribar a v
+  while (need > 0) {
+    const donor = ES_ORDER.filter(x => x !== id && porra.es[x] > 0).sort((a, b) => porra.es[b] - porra.es[a])[0];
+    if (!donor) break;
+    const take = Math.min(need, porra.es[donor]);
+    porra.es[donor] -= take; need -= take;
+  }
+  porra.es[id] = v - Math.max(0, need); live.madeAt = new Date();
   return true;
 }
 function afterPorraChange(full) {
