@@ -951,7 +951,9 @@
     .pr-delta.down { background: var(--soft-2); color: var(--ink-2); }
     .pr-vrow { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; }
     .pr-vrow .pr-range { flex: 1; }
-    .pr-pct { flex: none; min-width: 52px; text-align: right; font: 600 12.5px var(--f-body); color: var(--ink); }
+    .pr-pct { flex: none; min-width: 52px; text-align: center; font: 600 12.5px var(--f-body); color: var(--ink); }
+    .pr-vstep { flex: none; gap: 2px; }
+    @media (pointer: coarse) { .pr-step button { width: 36px; height: 36px; } }
     .pr-row.flash { animation: prFlash .9s var(--ease-out); }
     @keyframes prFlash { 0% { background: var(--lime); } 100% { background: transparent; } }
     .porra-filter { flex: none; display: flex; justify-content: flex-start; margin-bottom: -4px; }
@@ -4179,7 +4181,7 @@ function renderPorra() {
       return `<div class="pr-row pr-vote" style="--pv:${PORRA_PARTY[id].v}" data-row="${id}">
         <span class="pr-dot"></span><span class="pr-label"><span class="pr-name">${esc(name)}</span><span class="pr-real">${sub}</span></span>
         <span class="pr-seats"><output>${v}</output><small>${v === 1 ? "escó" : "escons"}</small>${deltaTxt(v - rf)}</span>
-        <div class="pr-vrow"><input type="range" class="pr-range" min="0" max="60" step="0.1" value="${p}" data-pid="${id}" aria-label="% de vot de ${esc(name)}" style="--fill:${(p / 60) * 100}%"><output class="pr-pct">${pctFmt(p)} %</output></div>
+        <div class="pr-vrow"><input type="range" class="pr-range" min="0" max="60" step="0.1" value="${p}" data-pid="${id}" aria-label="% de vot de ${esc(name)}" style="--fill:${(p / 60) * 100}%"><div class="pr-step pr-vstep"><button type="button" data-vpid="${id}" data-d="-0.5" aria-label="Baixar mig punt el vot de ${esc(name)}" ${p <= 0 ? "disabled" : ""}>−</button><output class="pr-pct">${pctFmt(p)} %</output><button type="button" data-vpid="${id}" data-d="0.5" aria-label="Pujar mig punt el vot de ${esc(name)}">+</button></div></div>
       </div>`;
     }
     const fromCat = catCounts()[id] || 0, free = ES_REST - restSum();
@@ -4273,6 +4275,7 @@ function afterPorraChange(full) {
         const p = pctOf(scope.id, id), v = counts[id] || 0;
         rg.value = p; rg.style.setProperty("--fill", `${(p / 60) * 100}%`);
         row.querySelector(".pr-pct").textContent = `${pctFmt(p)} %`;
+        row.querySelector('[data-vpid][data-d="-0.5"]').disabled = p <= 0;
         row.querySelector(".pr-seats").innerHTML = `<output>${v}</output><small>${v === 1 ? "escó" : "escons"}</small>${deltaTxt(v - (ref[id] || 0))}`;
       } else {
         // Màxim real: tota la resta d'Espanya (302) més el que el partit ja té a Catalunya
@@ -4336,6 +4339,13 @@ porraCard.addEventListener("click", e => {
   const t = e.target.closest("[data-scope]");
   if (t) { live.tab = t.dataset.scope; renderPorra(); porraCard.scrollTop = 0; return; }
   const b = e.target.closest("button[data-pid]");
+  // − / + del % de vot (Catalunya i demarcacions): de 0,5 en 0,5 punts
+  const vb = e.target.closest("button[data-vpid]");
+  if (vb && live.tab !== "es") {
+    const id = vb.dataset.vpid, nv = Math.round((pctOf(live.tab, id) + +vb.dataset.d) * 2) / 2;
+    if (setVote(live.tab, id, Math.max(0, nv))) { recomputeSeats(true); afterPorraChange(true); }
+    return;
+  }
   if (b && live.tab === "es" && setSeats("es", b.dataset.pid, (porraOf("es")[b.dataset.pid] || 0) + +b.dataset.d)) afterPorraChange(true);
 });
 $("#porraRows").addEventListener("input", e => {
