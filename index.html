@@ -4191,7 +4191,7 @@ function renderPorra() {
         <output>${v}</output>
         <button type="button" data-pid="${id}" data-d="1" aria-label="Afegir un escó a ${esc(name)}" ${v - fromCat >= ES_REST ? "disabled" : ""}>+</button>
       </div>
-      <input type="range" class="pr-range" min="0" max="350" step="1" value="${v}" data-pid="${id}" aria-label="Escons de ${esc(name)}" style="--fill:${(v / 350) * 100}%">
+      <input type="range" class="pr-range" min="0" max="${ES_REST + fromCat}" step="1" value="${v}" data-pid="${id}" aria-label="Escons de ${esc(name)}" style="--fill:${(v / (ES_REST + fromCat)) * 100}%">
     </div>`;
   }).join("");
   const cmp = $("#porraCompare");
@@ -4275,7 +4275,9 @@ function afterPorraChange(full) {
         row.querySelector(".pr-pct").textContent = `${pctFmt(p)} %`;
         row.querySelector(".pr-seats").innerHTML = `<output>${v}</output><small>${v === 1 ? "escó" : "escons"}</small>${deltaTxt(v - (ref[id] || 0))}`;
       } else {
-        const v = counts[id] || 0; rg.value = v; rg.style.setProperty("--fill", `${(v / 350) * 100}%`);
+        // Màxim real: tota la resta d'Espanya (302) més el que el partit ja té a Catalunya
+        const v = counts[id] || 0, mx = ES_REST + (catCounts()[id] || 0);
+        rg.max = mx; rg.value = v; rg.style.setProperty("--fill", `${(v / mx) * 100}%`);
         row.querySelector(".pr-step output").textContent = v;
       }
     });
