@@ -1172,7 +1172,7 @@
 
       <div class="nav-pills desktop-only" id="stage3Bar" hidden>
         <button type="button" data-subview="results" class="active">Resultats</button>
-        <button type="button" data-subview="live" class="nav-live"><i class="live-dot" aria-hidden="true"></i>29N en directe</button>
+        <button type="button" data-subview="live" class="nav-live"><i class="live-dot" aria-hidden="true"></i>Porra 29N</button>
         <button type="button" data-subview="search">Cercador</button>
         <button type="button" data-subview="parties">Partit a partit</button>
         <button type="button" data-subview="method">Mètode i fonts</button>
@@ -1293,7 +1293,7 @@
           <div class="live-map-card">
             <div class="lm-head">
               <div>
-                <span class="lm-eyebrow">29N en directe · Catalunya</span>
+                <span class="lm-eyebrow">Porra 29N</span>
                 <h2 id="lmTitle">Resultats a Catalunya</h2>
               </div>
               <div class="mode-switch" id="liveViewSwitch" role="group" aria-label="Què mostra el gràfic">
@@ -1302,8 +1302,7 @@
                 <button type="button" class="mode-btn" data-view="es">Escons Espanya</button>
               </div>
               <div class="mode-switch" id="liveModeSwitch" role="group" aria-label="Dades que es mostren">
-                <button type="button" class="mode-btn active" data-live="real">Resultats</button>
-                <button type="button" class="mode-btn" data-live="porra">La meva porra</button>
+                <button type="button" class="mode-btn active" data-live="porra">La meva porra</button>
                 <button type="button" class="mode-btn" data-live="ref">2023</button>
               </div>
             </div>
@@ -2427,7 +2426,7 @@ function renderMobileDrawer() {
   } else if (state.stage === "results") {
     const items = [
       { id:"results", label:"Resultats i bombolles" },
-      { id:"live", label:"29N en directe · porra" },
+      { id:"live", label:"Porra 29N" },
       { id:"search", label:"Cercador de propostes" },
       { id:"parties", label:"Partit a partit" },
       { id:"method", label:"Mètode i fonts" }
@@ -3863,7 +3862,8 @@ const GRID_KEY = { b: "bcn", t: "tgn", g: "gir", l: "lle" };
 
 const zeros = order => Object.fromEntries(order.map(id => [id, 0]));
 const porra = { es: zeros(ES_ORDER), ...Object.fromEntries(DEMARCS.map(d => [d.id, zeros(CAT_ORDER)])) };
-const live = { mode: "real", view: "map", tab: "cat", cmp: false, data: null, error: false, sim: false, madeAt: null };
+// Sense resultats en directe (es consulten en altres fonts): el gràfic mostra la porra o el 2023
+const live = { mode: "porra", view: "map", tab: "cat", cmp: false, data: null, error: false, sim: false, madeAt: null };
 // REFERÈNCIA: GENERALS DEL 23 DE JULIOL DE 2023 (Congrés). % sobre vots vàlids i escons per demarcació.
 // Font: resultats oficials recollits a en.wikipedia.org/wiki/Results_of_the_2023_Spanish_Congress_election.
 // Comprovat: la llei d'Hondt (llindar 3 %) sobre aquests % dona exactament els escons oficials.
@@ -4303,15 +4303,14 @@ async function fetchResults() {
   } catch (_) { live.error = true; }
   renderLive();
 }
-setInterval(fetchResults, 60000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden) fetchResults(); });
+
 // Simulació: només en local i amb ?simulacio=1 (el fitxer dev/simulacio.js no es publica)
 if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has("simulacio")) {
   live.sim = true;
   const s = document.createElement("script"); s.src = "/dev/simulacio.js"; s.onload = fetchResults; document.head.appendChild(s);
 }
 
-function enterLive() { renderLive(); fetchResults(); }
+function enterLive() { renderLive(); }
 resetPorra();
 
 const porraCard = document.querySelector(".porra-card");
