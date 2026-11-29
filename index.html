@@ -950,7 +950,14 @@
     .pr-pct { flex: none; min-width: 52px; text-align: right; font: 600 12.5px var(--f-body); color: var(--ink); }
     .pr-row.flash { animation: prFlash .9s var(--ease-out); }
     @keyframes prFlash { 0% { background: var(--lime); } 100% { background: transparent; } }
-    #porraCmpBtn.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .porra-filter { flex: none; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+    .porra-filter .pc-hint { flex: 1; }
+    .porra-switch { flex: none; display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 999px; padding: 5px 12px 5px 6px; font: 600 12px var(--f-body); cursor: pointer; white-space: nowrap; }
+    .porra-switch i { width: 26px; height: 15px; border-radius: 999px; background: var(--soft-2); position: relative; transition: background-color .2s var(--ease-out); }
+    .porra-switch i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 11px; height: 11px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.25); transition: transform .2s var(--ease-out); }
+    .porra-switch.on { border-color: var(--ink); }
+    .porra-switch.on i { background: var(--ink); }
+    .porra-switch.on i::after { transform: translateX(11px); background: var(--lime); }
     .porra-dots-note { flex: none; margin: -4px 0 0; text-align: center; font-size: 11.5px; color: var(--mute); }
     .porra-dots-note i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--ink-2); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .8); vertical-align: -1px; margin-right: 4px; }
     .pr-cat { font-size: 11.5px; color: var(--mute); }
@@ -1316,7 +1323,10 @@
               <h3>Com quedaran els escons?</h3>
             </div>
             <div class="porra-tabs" id="porraTabs" role="tablist" aria-label="Àmbit de la porra"></div>
-            <p class="pc-hint" id="porraHint"></p>
+            <div class="porra-filter">
+              <p class="pc-hint" id="porraHint"></p>
+              <button type="button" class="porra-switch" id="porraCmpBtn" role="switch" aria-checked="false"><i aria-hidden="true"></i>Veure el 2023</button>
+            </div>
             <div class="porra-dots" id="porraDots" role="img" aria-label="Escons del teu pronòstic"></div>
             <div class="porra-dots porra-dots-ref" id="porraDotsRef" aria-label="Escons del 2023" hidden></div>
             <div class="porra-toast" id="porraToast" role="status" aria-live="polite"></div>
@@ -1327,7 +1337,6 @@
             <div class="porra-rows" id="porraRows"></div>
             <div class="porra-actions">
               <button type="button" class="btn" id="porraShareBtn">Compartir la meva porra ↗</button>
-              <button type="button" class="btn btn-outline" id="porraCmpBtn" aria-pressed="false">Compara amb el 2023</button>
               <button type="button" class="btn btn-outline" id="porraResetBtn">Reiniciar</button>
             </div>
             <p class="porra-privacy">Com el test, la porra no es desa ni s'envia enlloc: si recarregues la pàgina, es perd. Si la comparteixes, l'enllaç només porta els escons del pronòstic.</p>
@@ -4192,7 +4201,7 @@ function renderPorra() {
     cmp.hidden = false;
     cmp.innerHTML = `Amb el ${live.data.escrutat.toLocaleString("ca-ES", { maximumFractionDigits: 1 })} % escrutat, encertes <b>${hits} de ${scope.seats}</b> escons a ${esc(scope.n)}.`;
   } else cmp.hidden = true;
-  $("#porraCmpBtn").setAttribute("aria-pressed", String(!!live.cmp));
+  $("#porraCmpBtn").setAttribute("aria-checked", String(!!live.cmp));
   $("#porraCmpBtn").classList.toggle("on", !!live.cmp);
   $("#porraShareBtn").disabled = porraSum() === 0;
 }
@@ -4330,7 +4339,6 @@ $("#porraRows").addEventListener("change", e => { if (e.target.closest(".pr-rang
 $("#porraResetBtn").addEventListener("click", () => { resetPorra(); renderLive(); });
 $("#porraCmpBtn").addEventListener("click", () => {
   live.cmp = !live.cmp;
-  $("#porraCmpBtn").textContent = live.cmp ? "Amaga el 2023" : "Compara amb el 2023";
   renderPorra();
 });
 $("#porraShareBtn").addEventListener("click", () => openShareDialog("porra"));
