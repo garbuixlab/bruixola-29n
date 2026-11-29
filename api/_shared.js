@@ -37,12 +37,38 @@ export function decodeCode(code) {
   return p;
 }
 
-// Llegeix el resultat de l'enllaç: /r/<codi> (?c=<codi>) o bé ?a=78,46,66,62,41,x&p=12,-30[&v=m]
-//  a = afinitat de cada partit (0-100, o «x» si no se'n pot calcular), en l'ordre de PARTIES
-//  p = posició de l'usuari als eixos (econòmic, territorial), de -100 a 100
-//  v = m per al mapa d'eixos; si no, bombolles
-// Qualsevol valor fora de rang invalida l'enllaç (es fa servir la imatge general del web).
+// Porra (enllaç /r/p<39 caràcters>): àmbit compartit, Congrés (350) i les quatre demarcacions de Catalunya
+const PORRA_COLORS = {
+  comuns: ["Comuns", "#b48cff", "Front Ampli"], erc: ["ERC", "#ffcf3f"], psc: ["PSC", "#ff5b3d", "PSOE"], junts: ["Junts", "#3fcfb2"],
+  pp: ["PP", "#3d6df2"], vox: ["Vox", "#45c463"], podemos: ["Podemos", "#7b3fa0"], bildu: ["EH Bildu", "#9bc53d"], bng: ["BNG", "#6fb7e8"],
+  pnb: ["PNB", "#2a9d8f"], cc: ["CC", "#f4a259"], upn: ["UPN", "#1f3a93"], altres: ["Altres", "#8d908b"]
+};
+export const CAT_ORDER = ["comuns", "erc", "psc", "junts", "pp", "vox", "altres"];
+export const ES_ORDER = ["podemos", "bildu", "bng", "comuns", "erc", "psc", "pnb", "junts", "cc", "upn", "pp", "vox", "altres"];
+const DEMARC_SEATS = { bcn: 32, tgn: 6, gir: 6, lle: 4 };
+function parsePorraCode(code) {
+  if (!/^p[A-Za-z0-9_-]{39}$/.test(code)) return null;
+  const bits = [...code.slice(1)].map(c => CODE_ABC.indexOf(c).toString(2).padStart(6, "0")).join("");
+  let i = 0; const take = n => { const v = parseInt(bits.slice(i, i + n), 2); i += n; return v; };
+  const scope = take(1) ? "es" : "cat";
+  const es = ES_ORDER.map(() => take(9));
+  const dem = { bcn: CAT_ORDER.map(() => take(6)), tgn: CAT_ORDER.map(() => take(3)), gir: CAT_ORDER.map(() => take(3)), lle: CAT_ORDER.map(() => take(3)) };
+  const minutes = take(11);
+  const sum = a => a.reduce((x, y) => x + y, 0);
+  // es = escons de la resta d'Espanya (302); el Congrés hi suma els de Catalunya
+  if (sum(es) > 302 || Object.entries(dem).some(([k, a]) => sum(a) > DEMARC_SEATS[k])) return null;
+  const cat = Object.fromEntries(CAT_ORDER.map((id, j) => [id, dem.bcn[j] + dem.tgn[j] + dem.gir[j] + dem.lle[j]]));
+  const counts = scope === "es" ? ES_ORDER.map((id, j) => es[j] + (cat[id] || 0)) : CAT_ORDER.map(id => cat[id]);
+  const order = scope === "es" ? ES_ORDER : CAT_ORDER, seats = scope === "es" ? 350 : 48;
+  const parties = order.map((id, j) => { const [n, v, nEs] = PORRA_COLORS[id]; return { id, n: (scope === "es" && nEs) || n, v, seats: counts[j] }; });
+  const total = sum(counts);
+  if (!total) return null;
+  const top = [...parties].sort((a, b) => b.seats - a.seats)[0];
+  const hora = minutes < 1440 ? `${String(Math.floor(minutes / 60)).padStart(2, "0")}:${String(minutes % 60).padStart(2, "0")}` : null;
+  return { type: "porra", scope, seatsTotal: seats, parties, top, total, hora, code };
+}
 export function parseResult(params) {
+  if ((params.get("c") || "").startsWith("p")) return parsePorraCode(params.get("c")); // porra /r/p<codi>
   if (params.get("c")) { params = decodeCode(params.get("c")); if (!params) return null; } // enllaç curt /r/<codi>
   const a = (params.get("a") || "").split(",");
   if (a.length !== PARTIES.length) return null;

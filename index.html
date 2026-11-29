@@ -911,6 +911,115 @@
     .floating-lime-card.compact .fl-actions { flex-direction: row; }
     .floating-lime-card.compact .fl-title { overflow: hidden; text-overflow: ellipsis; min-width: 0; flex: 0 1 auto; }
 
+    /* 29N EN DIRECTE: mapa de punts, porra i hemicicle */
+    .live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime); display: inline-block; margin-right: 6px; vertical-align: 1px; box-shadow: 0 0 0 0 rgba(214, 249, 78, .6); animation: livePulse 2s infinite; }
+    .btn-porra .live-dot { background: #e8462f; box-shadow: 0 0 0 0 rgba(232, 70, 47, .5); }
+    @keyframes livePulse { 0% { box-shadow: 0 0 0 0 rgba(214, 249, 78, .55); } 70% { box-shadow: 0 0 0 6px rgba(214, 249, 78, 0); } 100% { box-shadow: 0 0 0 0 rgba(214, 249, 78, 0); } }
+    .live-2col { flex: 1; min-height: 0; display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(320px, .75fr); gap: 12px; }
+    @media (max-width: 1023px) { .live-2col { grid-template-columns: 1fr; } }
+    .live-map-card { background: var(--ink); color: #fff; border-radius: var(--r); padding: 20px 22px; min-height: 0; display: flex; flex-direction: column; gap: 10px; }
+    .lm-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; flex-wrap: wrap; }
+    .lm-head > div:first-child { flex: 1 1 100%; }
+    .lm-head .mode-switch { flex: none; }
+    @media (max-width: 560px) {
+      #liveViewSwitch { display: grid; grid-template-columns: 1fr 1fr; border-radius: 16px; width: 100%; }
+      #liveViewSwitch .mode-btn { border-radius: 12px; text-align: center; }
+    }
+    .porra-dots { flex: none; width: 100%; align-self: center; display: flex; flex-wrap: wrap; justify-content: center; align-content: center; gap: var(--dg, 6px); min-height: 40px; padding: 4px 0; }
+    .porra-dots i { width: var(--ds, 18px); height: var(--ds, 18px); border-radius: 50%; display: block; background: var(--c); transition: background-color .2s var(--ease-out); }
+    .porra-dots i.e { background: none; box-shadow: inset 0 0 0 1.5px #c9cbcf; }
+    .porra-dots i.cat { box-shadow: inset 0 0 0 max(1.5px, calc(var(--ds) * .16)) rgba(255, 255, 255, .75); }
+    .porra-dots-note { flex: none; margin: -4px 0 0; text-align: center; font-size: 11.5px; color: var(--mute); }
+    .porra-dots-note i { display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--ink-2); box-shadow: inset 0 0 0 2px rgba(255, 255, 255, .8); vertical-align: -1px; margin-right: 4px; }
+    .pr-cat { font-size: 11.5px; color: var(--mute); }
+    #liveMap .lm-bg-cat { fill: rgba(214, 249, 78, .45); }
+    #liveMap .lm-inset { fill: none; stroke: rgba(255, 255, 255, .3); stroke-width: 1; }
+    #liveMap .lm-label-es { fill: rgba(255, 255, 255, .55); font-size: 7px; }
+    #liveMap .lm-hemi-empty { fill: none; stroke: rgba(255, 255, 255, .35); }
+    #liveMap .lm-hemi-num { font-family: var(--f-serif); fill: #fff; text-anchor: middle; }
+    #liveMap .bb-d { font: 700 .042px var(--f-body); letter-spacing: .004px; fill: rgba(255, 255, 255, .62); }
+    #liveMap .bb-d .bb-n, .porra-blocs .bb-n { font-family: var(--f-serif); font-weight: 400; font-size: .07px; fill: #fff; letter-spacing: 0; }
+    .lm-pact { display: inline-flex; align-items: baseline; gap: 5px; padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .22); color: rgba(255, 255, 255, .8); font-size: 12px; }
+    .lm-pact b { font-family: var(--f-serif); font-weight: 400; font-size: 17px; color: #fff; }
+    .lm-pact.ok { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+    .lm-pact.ok b { color: var(--ink); }
+    .porra-blocs { flex: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin: -2px 0 0; }
+    .porra-bloc { font-size: 11.5px; color: var(--ink-2); padding: 3px 9px; border-radius: 999px; background: var(--soft); }
+    .porra-bloc b { font-family: var(--f-serif); font-weight: 400; font-size: 16px; color: var(--ink); }
+    .porra-bloc.ok { background: var(--lime); }
+    #liveMap .lm-hemi-sub { font-family: var(--f-body); font-weight: 500; fill: rgba(255, 255, 255, .6); text-anchor: middle; }
+    .lm-eyebrow { display: block; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--lime); margin-bottom: 6px; }
+    .lm-head h2 { font-size: 30px; color: #fff; }
+    .lm-status { margin: 0; font-size: 12.5px; line-height: 1.5; color: rgba(255, 255, 255, .62); }
+    .lm-status .lm-sim { margin-right: 6px; }
+    .lm-status .lm-pulse { display: inline-block; margin-right: 7px; vertical-align: 0; }
+    .lm-sim { background: #e8462f; color: #fff; font-weight: 700; font-size: 11px; letter-spacing: .06em; padding: 3px 8px; border-radius: 999px; }
+    .lm-pulse { width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, .3); flex: none; }
+    .lm-pulse.on { background: var(--lime); animation: livePulse 2s infinite; }
+    .lm-map { flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+    .lm-map svg { width: 100%; height: 100%; max-height: 100%; display: block; }
+    @media (max-width: 1023px) { .lm-map svg { height: auto; } }
+    #liveMap .lm-bg { fill: rgba(255, 255, 255, .22); }
+    #liveMap .lm-empty { fill: none; stroke: rgba(255, 255, 255, .45); stroke-width: .9; }
+    #liveMap .lm-seat { transition: fill .4s var(--ease-out); }
+    #liveMap .lm-label { font: 700 7.5px var(--f-body); letter-spacing: .08em; fill: #fff; text-anchor: middle; paint-order: stroke; stroke: var(--ink); stroke-width: 3px; }
+    #liveMap .lm-label-n { font-weight: 500; fill: rgba(255, 255, 255, .6); }
+    .lm-legend { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 12.5px; color: rgba(255, 255, 255, .85); }
+    .lm-chip { display: inline-flex; align-items: center; gap: 6px; }
+    .lm-chip i { width: 10px; height: 10px; border-radius: 50%; display: block; }
+    .lm-chip b { font-family: var(--f-serif); font-weight: 400; font-size: 18px; color: #fff; }
+    .lm-chip-empty { color: rgba(255, 255, 255, .5); }
+    .porra-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 18px 20px; min-height: 0; overflow: auto; display: flex; flex-direction: column; gap: 10px; }
+    .porra-rows { gap: 5px; }
+    .pc-top h3 { font-size: 28px; margin: 0 0 6px; }
+    .pc-hint { flex: none; margin: 0; font-size: 12.5px; color: var(--mute); line-height: 1.45; }
+    .porra-hemi { flex: none; width: 100%; max-width: 340px; aspect-ratio: 2.2 / 1.18; height: auto; align-self: center; display: block; }
+    .porra-hemi .ph-empty { fill: none; stroke: #c9cbcf; stroke-width: .012; }
+    .porra-hemi circle { transition: fill .25s var(--ease-out); }
+    .porra-hemi .ph-num { font: 400 .3px var(--f-serif); fill: var(--ink); text-anchor: middle; letter-spacing: -.01px; }
+    .porra-hemi .ph-sub { font: 500 .062px var(--f-body); fill: var(--mute); text-anchor: middle; }
+    .porra-left { flex: none; margin: -4px 0 0; text-align: center; font-size: 13.5px; color: var(--ink-2); }
+    .porra-left b { font-family: var(--f-serif); font-weight: 400; font-size: 22px; color: var(--ink); }
+    .porra-compare { flex: none; margin: 0; padding: 10px 12px; border-radius: 12px; background: var(--lime); font-size: 13px; text-align: center; }
+    .porra-rows { display: flex; flex-direction: column; gap: 6px; }
+    .pr-row { display: grid; grid-template-columns: 12px minmax(0, 1fr) auto; grid-template-rows: auto auto; column-gap: 10px; row-gap: 5px; align-items: center; padding: 6px 8px 7px 12px; border: 1px solid var(--line); border-radius: 14px; }
+    .pr-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--pv); }
+    .pr-name { font-family: var(--f-serif); font-size: 20px; line-height: 1; display: flex; align-items: baseline; gap: 8px; }
+    .pr-label { min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .pr-real { font-size: 11.5px; color: var(--mute); }
+    .pr-step { display: inline-flex; align-items: center; gap: 4px; }
+    .pr-step button { width: 30px; height: 30px; border-radius: 50%; border: 1.5px solid var(--line); background: var(--surface); font: 500 18px/1 var(--f-body); color: var(--ink); cursor: pointer; display: grid; place-items: center; transition: background-color .15s ease, border-color .15s ease; }
+    @media (hover: hover) and (pointer: fine) { .pr-step button:not(:disabled):hover { background: var(--lime); border-color: var(--lime); } }
+    .pr-step button:disabled { opacity: .35; cursor: default; }
+    .pr-step output { min-width: 30px; text-align: center; font-family: var(--f-serif); font-size: 24px; line-height: 1; }
+    .pr-bar { grid-column: 1 / -1; height: 4px; border-radius: 999px; background: var(--soft-2); overflow: hidden; }
+    .pr-bar i { display: block; height: 100%; background: var(--pv); border-radius: 999px; transition: width .25s var(--ease-out); }
+    .porra-tabs { flex: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; }
+    @media (max-width: 560px) { .porra-tabs { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .pt-tab { min-width: 0; display: flex; flex-direction: column; align-items: center; gap: 1px; padding: 6px 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 12px; border: 1.5px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; font: 600 12.5px var(--f-body); transition: background-color .15s ease, border-color .15s ease; }
+    .pt-tab small { font: 500 11px var(--f-body); color: var(--mute); }
+    .pt-tab.pt-sum { background: var(--soft); }
+    .pt-tab span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; font-size: 12px; }
+    .pt-tab.active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .pt-tab.active small { color: rgba(255, 255, 255, .7); }
+    @media (hover: hover) and (pointer: fine) { .pt-tab:not(.active):hover { border-color: var(--ink); } }
+    .pt-next { margin-left: 6px; border: 0; background: var(--lime); color: var(--ink); font: 600 12.5px var(--f-body); padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+    .pr-total { font-family: var(--f-serif); font-size: 24px; line-height: 1; min-width: 30px; text-align: right; }
+    .pr-range { grid-column: 1 / -1; width: 100%; margin: 0; height: 18px; cursor: pointer; background: transparent; -webkit-appearance: none; appearance: none; }
+    .pr-range::-webkit-slider-runnable-track { height: 4px; border-radius: 999px; background: linear-gradient(to right, var(--pv) var(--fill, 0%), var(--soft-2) var(--fill, 0%)); }
+    .pr-range::-moz-range-track { height: 4px; border-radius: 999px; background: var(--soft-2); }
+    .pr-range::-moz-range-progress { height: 4px; border-radius: 999px; background: var(--pv); }
+    .pr-range::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: -6px; border-radius: 50%; background: var(--pv); border: 2.5px solid #fff; box-shadow: 0 0 0 1px var(--line); }
+    .pr-range::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--pv); border: 2.5px solid #fff; box-shadow: 0 0 0 1px var(--line); }
+    .pr-range:focus-visible { outline: none; }
+    .pr-range:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 3px var(--ink); }
+    .porra-actions { flex: none; display: flex; gap: 8px; flex-wrap: wrap; }
+    .porra-actions .btn { flex: 1 1 auto; justify-content: center; }
+    .porra-actions .btn:disabled { opacity: .4; cursor: default; }
+    .porra-privacy { flex: none; margin: 0; font-size: 11.5px; color: var(--mute); line-height: 1.45; }
+    .nav-pills .nav-live { display: inline-flex; align-items: center; }
+    .nav-pills .nav-live.active .live-dot { background: var(--ink); animation: none; }
+
     /* DIÀLEG PER EXPORTAR / COMPARTIR EL GRÀFIC */
     .share-dialog {
       border: 0; padding: 0; border-radius: var(--r); background: var(--surface); color: var(--ink);
@@ -943,6 +1052,8 @@
     }
     .sd-preview img { display: block; max-width: 100%; max-height: 100%; border-radius: 8px; box-shadow: 0 14px 30px -16px rgba(0, 0, 0, .45); transition: opacity .2s ease; }
     .sd-preview.loading img { opacity: .35; }
+    .sd-formats[hidden] { display: none; }
+    .sd-fmt:disabled { opacity: .35; cursor: default; }
     .sd-controls { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
     .sd-nets { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
     .sd-net {
@@ -1022,6 +1133,7 @@
             </div>
           </div>
           <div class="welcome-actions span2">
+            <button type="button" class="btn btn-mesa btn-porra" id="goLiveBtn"><i class="live-dot" aria-hidden="true"></i>Fes la teva porra del 29N <span class="arr" aria-hidden="true">→</span></button>
             <a class="btn btn-mesa" href="https://bruixola29n.garbuix.site/mesa">Ets presidenta de mesa? Consulta la guia <span class="arr" aria-hidden="true">→</span></a>
           </div>
         </div>
@@ -1045,6 +1157,7 @@
 
       <div class="nav-pills desktop-only" id="stage3Bar" hidden>
         <button type="button" data-subview="results" class="active">Resultats</button>
+        <button type="button" data-subview="live" class="nav-live"><i class="live-dot" aria-hidden="true"></i>29N en directe</button>
         <button type="button" data-subview="search">Cercador</button>
         <button type="button" data-subview="parties">Partit a partit</button>
         <button type="button" data-subview="method">Mètode i fonts</button>
@@ -1159,6 +1272,52 @@
         </div>
       </div>
 
+      <!-- SUBVISTA: 29N EN DIRECTE (PORRA I RESULTATS) -->
+      <div id="sub-live" class="subview" hidden>
+        <div class="live-2col">
+          <div class="live-map-card">
+            <div class="lm-head">
+              <div>
+                <span class="lm-eyebrow">29N en directe · Catalunya</span>
+                <h2 id="lmTitle">Resultats a Catalunya</h2>
+              </div>
+              <div class="mode-switch" id="liveViewSwitch" role="group" aria-label="Què mostra el gràfic">
+                <button type="button" class="mode-btn active" data-view="map">Mapa Catalunya</button>
+                <button type="button" class="mode-btn" data-view="mapes">Mapa Espanya</button>
+                <button type="button" class="mode-btn" data-view="cat">Escons Catalunya</button>
+                <button type="button" class="mode-btn" data-view="es">Escons Espanya</button>
+              </div>
+              <div class="mode-switch" id="liveModeSwitch" role="group" aria-label="Dades que es mostren">
+                <button type="button" class="mode-btn active" data-live="real">Resultats</button>
+                <button type="button" class="mode-btn" data-live="porra">La meva porra</button>
+              </div>
+            </div>
+            <p class="lm-status" id="lmStatus" role="status" aria-live="polite"></p>
+            <div class="lm-map"><svg id="liveMap" role="img" aria-label="Mapa de Catalunya amb els escons de cada demarcació"></svg></div>
+            <div class="lm-legend" id="lmLegend"></div>
+          </div>
+          <div class="porra-card scroll-area">
+            <div class="pc-top">
+              <span class="eyebrow">La teva porra del 29N</span>
+              <h3>Com quedaran els escons?</h3>
+            </div>
+            <div class="porra-tabs" id="porraTabs" role="tablist" aria-label="Àmbit de la porra"></div>
+            <p class="pc-hint" id="porraHint"></p>
+            <div class="porra-dots" id="porraDots" role="img" aria-label="Escons del teu pronòstic"></div>
+            <p class="porra-dots-note" id="porraDotsNote" hidden><i></i>Les boles amb anella vénen de la teva porra de Catalunya</p>
+            <p class="porra-left" id="porraLeft"></p>
+            <div class="porra-blocs" id="porraBlocs" aria-live="polite"></div>
+            <p class="porra-compare" id="porraCompare" hidden></p>
+            <div class="porra-rows" id="porraRows"></div>
+            <div class="porra-actions">
+              <button type="button" class="btn" id="porraShareBtn">Compartir la meva porra ↗</button>
+              <button type="button" class="btn btn-outline" id="porraResetBtn">Reiniciar</button>
+            </div>
+            <p class="porra-privacy">Com el test, la porra no es desa ni s'envia enlloc: si recarregues la pàgina, es perd. Si la comparteixes, l'enllaç només porta els escons del pronòstic.</p>
+          </div>
+        </div>
+      </div>
+
       <!-- SUBVISTA B: CERCADOR -->
       <div id="sub-search" class="subview" hidden>
         <div class="sbox">
@@ -1226,7 +1385,11 @@
         <button type="button" class="sd-close" id="sdClose" aria-label="Tancar">×</button>
       </div>
       <div class="sd-controls">
-        <div class="sd-formats" role="group" aria-label="Tipus de gràfic">
+        <div class="sd-formats" id="sdPorraSeg" role="group" aria-label="Porra que es comparteix" hidden>
+          <button type="button" class="sd-fmt" data-pscope="cat" aria-pressed="false">Catalunya</button>
+          <button type="button" class="sd-fmt" data-pscope="es" aria-pressed="false">Espanya</button>
+        </div>
+        <div class="sd-formats" id="sdChartSeg" role="group" aria-label="Tipus de gràfic">
           <button type="button" class="sd-fmt active" data-chart="cluster" aria-pressed="true">Bombolles</button>
           <button type="button" class="sd-fmt" data-chart="matrix" aria-pressed="false">Mapa d'eixos</button>
         </div>
@@ -2246,6 +2409,7 @@ function renderMobileDrawer() {
   } else if (state.stage === "results") {
     const items = [
       { id:"results", label:"Resultats i bombolles" },
+      { id:"live", label:"29N en directe · porra" },
       { id:"search", label:"Cercador de propostes" },
       { id:"parties", label:"Partit a partit" },
       { id:"method", label:"Mètode i fonts" }
@@ -2297,9 +2461,10 @@ function setStage(stage, subview) {
 
 function setSubview(sv) {
   state.subview = sv;
-  ["results", "search", "parties", "method"].forEach(id => {
+  ["results", "live", "search", "parties", "method"].forEach(id => {
     $("#sub-" + id).hidden = id !== sv;
   });
+  if (sv === "live") enterLive();
   document.querySelectorAll("#stage3Bar button[data-subview]").forEach(btn => {
     btn.classList.toggle("active", btn.dataset.subview === sv);
   });
@@ -3105,13 +3270,13 @@ const EXPORT_FORMATS = {
     W: 1080, H: 1080, pad: 60, padT: 64, padB: 56,
     eb: 18, title: 104, label: 24, result: 48, foot: 22, axis: 15, bgap: 24,
     sp: { ebTitle: 28, titleLabel: 44, labelResult: 16, headChart: 44, chartFoot: 40 },
-    titleLines: ["La meva afinitat de cara al 29N"], mapTitle: ["On em situo de cara al 29N"]
+    titleLines: ["La meva afinitat de cara al 29N"], mapTitle: ["On em situo de cara al 29N"], porraTitle: ["La meva porra del 29N"]
   },
   "9x16": {
     W: 1080, H: 1920, pad: 72, padT: 136, padB: 112,
     eb: 24, title: 168, label: 32, result: 64, foot: 28, axis: 20, bgap: 30,
     sp: { ebTitle: 40, titleLabel: 72, labelResult: 20, headChart: 84, chartFoot: 72 },
-    titleLines: ["La meva afinitat", "de cara al 29N"], mapTitle: ["On em situo", "de cara al 29N"]
+    titleLines: ["La meva afinitat", "de cara al 29N"], mapTitle: ["On em situo", "de cara al 29N"], porraTitle: ["La meva porra", "del 29N"]
   }
 };
 const C_INK = "#141513", C_LIME = "#d6f94e";
@@ -3254,14 +3419,17 @@ function drawLine(ctx, runs, x, capTop, size, maxW) {
 
 async function renderShareCanvas(fmtKey, mode = "cluster") {
   const [, logo] = await Promise.all([ensureExportFonts(), loadExportLogo()]);
-  const F = EXPORT_FORMATS[fmtKey], { W, H } = F, isMap = mode === "matrix";
+  const F = EXPORT_FORMATS[fmtKey], { W, H } = F, isMap = mode === "matrix", isPorra = mode === "porra";
   const canvas = document.createElement("canvas");
   canvas.width = W * EXPORT_SCALE; canvas.height = H * EXPORT_SCALE;
   const ctx = canvas.getContext("2d");
   ctx.scale(EXPORT_SCALE, EXPORT_SCALE);
 
   const scored = nodes.filter(n => n.affinity !== null);
-  const top = [...scored].sort((a, b) => b.affinity - a.affinity)[0];
+  const pScope = shareState.porraScope;
+  const top = isPorra
+    ? (() => { const c = porraOf(pScope), id = SC[pScope].order.slice().sort((a, b) => c[b] - c[a])[0]; return { f: pName(id, pScope), n: c[id] }; })()
+    : [...scored].sort((a, b) => b.affinity - a.affinity)[0];
   const maxW = W - F.pad * 2;
 
   // FONS
@@ -3272,18 +3440,21 @@ async function renderShareCanvas(fmtKey, mode = "cluster") {
   let y = F.padT;
   y = drawLine(ctx, [{ t: "BRÚIXOLA 29N · ELECCIONS GENERALS · 29 DE NOVEMBRE", c: C_LIME, w: 600, ls: 0.1 }], F.pad, y, F.eb, maxW).baseline;
   y += F.sp.ebTitle;
-  const lines = isMap ? F.mapTitle : F.titleLines;
+  const lines = isPorra ? F.porraTitle : isMap ? F.mapTitle : F.titleLines;
   const tSize = Math.min(...lines.map(t => fitSize(ctx, [{ t, f: SERIF, w: 400, ls: -0.012 }], F.title, maxW)));
   lines.forEach((t, i) => {
     const r = drawLine(ctx, [{ t, c: "#fff", w: 400, f: SERIF, ls: -0.012 }], F.pad - tSize * 0.02, y, tSize, maxW + tSize * 0.04);
     y = r.baseline + (i < lines.length - 1 ? tSize * 0.24 : 0);
   });
   y += F.sp.titleLabel;
-  y = drawLine(ctx, [{ t: "Programa més proper a les meves respostes", c: MUTE, w: 500 }], F.pad, y, F.label, maxW).baseline;
+  const label = isPorra
+    ? `${pScope === "es" ? "Pronòstic d'escons al Congrés" : "Pronòstic d'escons a Catalunya"}${pollsClosed() && live.madeAt ? ` · fet a les ${hhmm(live.madeAt)}` : ""}`
+    : "Programa més proper a les meves respostes";
+  y = drawLine(ctx, [{ t: label, c: MUTE, w: 500 }], F.pad, y, F.label, maxW).baseline;
   y += F.sp.labelResult;
   y = drawLine(ctx, [
     { t: top.f + "  ", c: "#fff", w: 400, f: SERIF, ls: -0.01 },
-    { t: `${top.affinity}%`, c: C_LIME, w: 400, f: SERIF, ls: -0.01 }
+    { t: isPorra ? `${top.n} ${top.n === 1 ? "escó" : "escons"}` : `${top.affinity}%`, c: C_LIME, w: 400, f: SERIF, ls: -0.01 }
   ], F.pad, y, F.result, maxW).baseline;
   const headerBottom = y + F.result * 0.22; // descendents del resultat
 
@@ -3313,7 +3484,8 @@ async function renderShareCanvas(fmtKey, mode = "cluster") {
 
   // GRÀFIC: tota la caixa entre la capçalera i el peu
   const box = { x: F.pad, y: headerBottom + F.sp.headChart, w: maxW, h: (yc - pillH / 2 - F.sp.chartFoot) - (headerBottom + F.sp.headChart) };
-  if (isMap) drawShareMap(ctx, box, scored, F);
+  if (isPorra) drawSharePorra(ctx, box, F, pScope);
+  else if (isMap) drawShareMap(ctx, box, scored, F);
   else drawShareBubbles(ctx, box, scored, F);
   return canvas;
 }
@@ -3438,14 +3610,29 @@ function drawShareMap(ctx, box, scored, F) {
 }
 
 /* ---------- Diàleg de compartir ---------- */
-const shareState = { fmt: "1x1", mode: "cluster", file: null, url: null, token: 0 };
+const shareState = { fmt: "1x1", mode: "cluster", porraScope: "cat", file: null, url: null, token: 0 };
 // Text que acompanya la imatge: només s'envia en compartir (no es mostra al diàleg)
 // Enllaç personal curt (/r/<codi>): porta el resultat i les xarxes en mostren la imatge com a
 // vista prèvia (api/r.js i api/og.js). Qui l'obre arriba a la portada.
 // Codi curt de l'enllaç compartit (10 caràcters): 6 afinitats × 7 bits (127 = sense dada),
 // eix econòmic i territorial × 8 bits (de -100 a 100, desplaçats +100), 1 bit per al mapa; 60 bits en base64url.
 const CODE_ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
+// Porra: enllaç «p» + 39 caràcters (234 bits): àmbit compartit (1 bit), Espanya 13 × 9 bits,
+// Barcelona 7 × 6 bits, Tarragona, Girona i Lleida 7 × 3 bits, i l'hora en minuts (11 bits; 2047 = sense hora).
+const porraCode = () => {
+  const b = (v, n) => v.toString(2).padStart(n, "0");
+  let bits = (shareState.porraScope === "es" ? "1" : "0")
+    + ES_ORDER.map(id => b(porra.es[id], 9)).join("")
+    + CAT_ORDER.map(id => b(porra.bcn[id], 6)).join("")
+    + ["tgn", "gir", "lle"].map(d => CAT_ORDER.map(id => b(porra[d][id], 3)).join("")).join("");
+  const p = live.madeAt && pollsClosed() ? madridParts(live.madeAt) : null;
+  bits += b(p ? (+p.hour) * 60 + (+p.minute) : 2047, 11);
+  let code = "p";
+  for (let i = 0; i < bits.length; i += 6) code += CODE_ABC[parseInt(bits.slice(i, i + 6).padEnd(6, "0"), 2)];
+  return code;
+};
 const personalUrl = () => {
+  if (shareState.mode === "porra") return `${SHARE_URL}r/${porraCode()}`;
   const aff = P.map(p => { const n = nodes.find(x => x.id === p.id); return n && n.affinity !== null ? n.affinity : null; });
   const ax = v => Math.max(-100, Math.min(100, Math.round(v || 0))) + 100;
   const bits = aff.map(v => (v === null ? 127 : v).toString(2).padStart(7, "0")).join("")
@@ -3456,12 +3643,17 @@ const personalUrl = () => {
   return `${SHARE_URL}r/${code}`;
 };
 const shareTextNoUrl = () => {
+  if (shareState.mode === "porra") {
+    const sc = shareState.porraScope, c = porraOf(sc);
+    const list = SC[sc].order.filter(id => c[id] > 0).sort((a, b) => c[b] - c[a]).map(id => `${pName(id, sc)} ${c[id]}`).join(", ");
+    return `La meva porra del 29N ${sc === "es" ? "al Congrés" : "a Catalunya"}: ${list}. I la teva? Fes-la aquí`;
+  }
   const top = [...nodes].filter(n => n.affinity !== null).sort((a, b) => b.affinity - a.affinity)[0];
   return `He fet la Brúixola 29N i el programa més proper a les meves respostes és ${top.f} (${top.affinity} %). Quina és la teva afinitat de cara al 29N? Fes el test aquí`;
 };
 const shareText = () => `${shareTextNoUrl()}: ${personalUrl()}`;
 // A X s'esmenta el compte de Garbuix
-const xText = () => `${shareTextNoUrl().replace(/Fes el test aquí$/, "Fes el test de @GarbuixLab aquí")}: ${personalUrl()}`;
+const xText = () => `${shareTextNoUrl().replace(/ aquí$/, " de @GarbuixLab aquí")}: ${personalUrl()}`;
 const canShareFiles = f => !!(navigator.canShare && f && navigator.canShare({ files: [f] }));
 
 // Enllaç de publicació de cada xarxa amb el text i l'enllaç al web
@@ -3496,16 +3688,30 @@ async function buildShareImage() {
   if (token !== shareState.token || !blob) return; // ha canviat el format mentrestant
   if (shareState.url) URL.revokeObjectURL(shareState.url);
   shareState.url = URL.createObjectURL(blob);
-  shareState.file = new File([blob], `bruixola29n-${shareState.mode === "matrix" ? "mapa" : "afinitat"}-${fmt === "1x1" ? "quadrat" : "story"}.png`, { type: "image/png" });
+  shareState.file = new File([blob], `bruixola29n-${shareState.mode === "porra" ? "porra" : shareState.mode === "matrix" ? "mapa" : "afinitat"}-${fmt === "1x1" ? "quadrat" : "story"}.png`, { type: "image/png" });
   $("#sdImg").src = shareState.url;
   prev.classList.remove("loading");
   setShareBusy(false);
 }
 
-function openShareDialog() {
-  if (!nodes.some(n => n.affinity !== null)) return;
+function openShareDialog(kind) {
+  const isPorra = kind === "porra"; // des del test arriba l'esdeveniment del clic, no un text
+  if (isPorra ? porraSum() === 0 : !nodes.some(n => n.affinity !== null)) return;
   $("#sdStatus").textContent = "";
-  shareState.mode = state.chartMode; // es comparteix el gràfic que s'està mirant (bombolles o mapa)
+  shareState.mode = isPorra ? "porra" : state.chartMode; // es comparteix el gràfic que s'està mirant
+  $("#sdChartSeg").hidden = isPorra;
+  $("#sdPorraSeg").hidden = !isPorra;
+  if (isPorra) {
+    const hasCat = sumOf("cat") > 0, hasEs = sumOf("es") > 0;
+    shareState.porraScope = live.tab === "es" ? (hasEs ? "es" : "cat") : (hasCat ? "cat" : "es");
+    document.querySelector('.sd-fmt[data-pscope="cat"]').disabled = !hasCat;
+    document.querySelector('.sd-fmt[data-pscope="es"]').disabled = !hasEs;
+    syncSeg("pscope", shareState.porraScope);
+  }
+  $("#sdTitle").textContent = isPorra ? "Comparteix la teva porra" : "Comparteix el teu resultat";
+  document.querySelector("#shareDialog .sd-head p").textContent = isPorra
+    ? "Tria el format i la xarxa. La imatge va amb un text i un enllaç que convida a fer la porra."
+    : "Tria el gràfic, el format i la xarxa. La imatge va amb un text i un enllaç que convida a fer el test.";
   shareState.token++;               // descarta una imatge anterior que encara s'estigués generant
   shareState.file = null;
   syncSeg("chart", shareState.mode);
@@ -3532,6 +3738,14 @@ document.querySelectorAll(".sd-fmt[data-fmt]").forEach(b => b.addEventListener("
   if (shareState.fmt === b.dataset.fmt) return;
   shareState.fmt = b.dataset.fmt;
   syncSeg("fmt", shareState.fmt);
+  $("#sdStatus").textContent = "";
+  buildShareImage();
+}));
+document.querySelectorAll(".sd-fmt[data-pscope]").forEach(b => b.addEventListener("click", () => {
+  if (b.disabled || shareState.porraScope === b.dataset.pscope) return;
+  shareState.porraScope = b.dataset.pscope;
+  syncSeg("pscope", shareState.porraScope);
+  updateNetLinks();
   $("#sdStatus").textContent = "";
   buildShareImage();
 }));
@@ -3584,6 +3798,521 @@ document.querySelectorAll(".sd-net").forEach(el => el.addEventListener("click", 
   if (el.tagName === "A") el.href = NETWORKS[net]();
   afterOpen(net);
 }));
+
+/* =========================================================
+   29N EN DIRECTE: PORRA I RESULTATS
+   Porra per demarcació (Catalunya = suma de les quatre) i per al Congrés (350 escons).
+   La porra no es desa enlloc: viu només en aquesta pestanya.
+   Els resultats venen de /api/resultats (font oficial); sense font, no es mostra cap xifra.
+   ========================================================= */
+const DEMARCS = [
+  { id: "bcn", n: "Barcelona", c: "BCN", seats: 32 },
+  { id: "tgn", n: "Tarragona", c: "TGN", seats: 6 },
+  { id: "gir", n: "Girona", c: "GIR", seats: 6 },
+  { id: "lle", n: "Lleida", c: "LLE", seats: 4 }
+];
+// Partits de la porra. Als de la Brúixola s'hi afegeixen els del Congrés (llista base, revisable) i «Altres».
+const PORRA_PARTY = {
+  comuns:  { n: "Comuns", nEs: "Front Ampli", v: PM.comuns.v },
+  erc:     { n: "ERC", v: PM.erc.v },
+  psc:     { n: "PSC", nEs: "PSOE", v: PM.psc.v },
+  junts:   { n: "Junts", v: PM.junts.v },
+  pp:      { n: "PP", v: PM.pp.v },
+  vox:     { n: "Vox", v: PM.vox.v },
+  podemos: { n: "Podemos", v: "#7b3fa0" },
+  bildu:   { n: "EH Bildu", v: "#9bc53d" },
+  bng:     { n: "BNG", v: "#6fb7e8" },
+  pnb:     { n: "PNB", v: "#2a9d8f" },
+  cc:      { n: "CC", v: "#f4a259" },
+  upn:     { n: "UPN", v: "#1f3a93" },
+  altres:  { n: "Altres", v: "#8d908b" }
+};
+const CAT_ORDER = ["comuns", "erc", "psc", "junts", "pp", "vox", "altres"];   // ordre a l'hemicicle, d'esquerra a dreta
+const ES_ORDER = ["podemos", "bildu", "bng", "comuns", "erc", "psc", "pnb", "junts", "cc", "upn", "pp", "vox", "altres"];
+const SCOPES = [
+  ...DEMARCS.map(d => ({ id: d.id, n: d.n, seats: d.seats, order: CAT_ORDER })),
+  { id: "cat", n: "Catalunya", seats: 48, order: CAT_ORDER, sum: true },
+  { id: "es", n: "Espanya", seats: 350, order: ES_ORDER }
+];
+const SC = Object.fromEntries(SCOPES.map(s => [s.id, s]));
+const pName = (id, scope) => (scope === "es" && PORRA_PARTY[id].nEs) || PORRA_PARTY[id].n;
+
+// Silueta de Catalunya en punts (1 punt ≈ 6 km), calculada a partir dels límits provincials.
+// b = Barcelona, t = Tarragona, g = Girona, l = Lleida, . = fora
+const CAT_GRID = [".......ll.................................", ".......llllll.............................", ".......llllll.l...........................", ".......llllllllll.........................", "........lllllllll.........................", "........lllllllll.........................", "........llllllllll..l.....................", "........lllllllll..llggg............ggg...", "........llllllllllllllgg...gggg...ggggggg.", "........lllllllllllllllggggggggggggggggggg", "........lllllllllllllbbbbbgggggggggggggggg", "........lllllllllllllbbbbggggggggggggggg..", ".......llllllllllllllbbbbggggggggggggggg..", ".......llllllllllllllbbbbbbbbgggggggggggg.", ".......llllllllllllllbbbbbbbbbbbggggggggg.", ".......lllllllllllllbbbbbbbbbbbbggggggggg.", "......llllllllllllllbbbbbbbbbbbggggggggggg", "......llllllllllllllbbbbbbbbbbbgggggggggg.", ".....lllllllllllllllbbbbbbbbbbgggggggggg..", "....lllllllllllllblbbbbbbbbbbbbgggggggg...", "...llllllllllllllbbbbbbbbbbbbbbbgbbbgg....", "..lllllllllllllllbbbbbbbbbbbbbbbbbbg......", "...lllllllllllllbbbbbbbbbbbbbbbbbb........", "....lllllllllltlltbbbbbbbbbbbbbb..........", "...llllllllllltttbbbbbbbbbbbbbb...........", "...lllllllllttttttbbbbbbbbbbb.............", "..llllllllllttttttbbbbbbbbbb..............", "...llllllltttttttttbbbbbbbb...............", "...lttttttttttttttttbbbbbbb...............", "...ttttttttttttttttbbbb...................", "..ttttttttttttttttt.......................", ".tttttttttttttt...........................", ".ttttttttttttt............................", ".tttttttttt...............................", "..tttttttt................................", ".tttttttt.................................", ".ttttttt..................................", ".tttttt...................................", "ttttttttt.................................", "..ttttttt.................................", "..ttttt...................................", "....t....................................."];
+const GRID_KEY = { b: "bcn", t: "tgn", g: "gir", l: "lle" };
+// Silueta d'Espanya en punts (1 punt ≈ 19 km), amb les Canàries en un requadre al sud-oest.
+// s = resta d'Espanya; b, t, g, l = demarcacions de Catalunya
+const ES_GRID = [".......s.....................................................", ".....sssssssssssss...........................................", "....sssssssssssssssssssssssssss..s...........................", ".sssssssssssssssssssssssssssssssssss.........................", "sssssssssssssssssssssssssssssssssssss........................", ".ssssssssssssssssssssssssssssssssssssss......................", ".sssssssssssssssssssssssssssssssssssssssssssslll.............", "..sssssssssssssssssssssssssssssssssssssssssssllll............", "..ssssssssssssssssssssssssssssssssssssssssssslllllggggggg....", "..ssssssssssssssssssssssssssssssssssssssssssslllllbggggg.....", "..s..ssssssssssssssssssssssssssssssssssssssssllllbbbbggg.....", ".....s..s...sssssssssssssssssssssssssssssssslllllbbbgggg.....", ".............sssssssssssssssssssssssssssssslllllbbbbbb.......", "..............ssssssssssssssssssssssssssssssllltbbbbb........", ".............ssssssssssssssssssssssssssssssllttttbbb.........", "............sssssssssssssssssssssssssssssssttttt.............", "...........ssssssssssssssssssssssssssssssssttt...............", "...........sssssssssssssssssssssssssssssssstt................", "...........sssssssssss.sssssssssssssssssssstt................", "...........sssssssssssssssssssssssssssssssss.................", "...........ssssssssssssssssssssssssssssssss..................", "..........sssssssssssssssssssssssssssssssss..................", "...........sssssssssssssssssssssssssssssss.................ss", "..........sssssssssssssssssssssssssssssss.............ss.....", "........sssssssssssssssssssssssssssssssss............ssss....", ".........ssssssssssssssssssssssssssssssss.............sss....", ".........ssssssssssssssssssssssssssssssss....................", "..........sssssssssssssssssssssssssssssss....................", "..........sssssssssssssssssssssssssssssss......ss............", "..........sssssssssssssssssssssssssssssssss..................", ".........sssssssssssssssssssssssssssssssss...................", ".........sssssssssssssssssssssssssssssss.....................", "..........ssssssssssssssssssssss.sssssss.....................", "..........ssssssssssssssssssss.ssssssss......................", ".........ssssssssssssssssssssssssssssss......................", "........ssssssssssssssssssssssssssssss.......................", "........sssssssssssssssssssssssssssss........................", "........sssssssssssssssssssssssssss..........................", "........ssssssssssssssssssssssssss...........................", "............ssssssssssssssssssssss...........................", ".............ssssssssssssssssssss............................", ".............ssssssssss...s..s...............................", "..............sssssss........................................", "..............sssss..........................................", "...............sss...........................................", "................s............................................", "........................s....................................", ".......................s.....................................", "....s........................................................", "....s.................s......................................", "...........s..........s......................................", ".........ss..........ss......................................", ".......s.ss..................................................", "..............ss.............................................", "....s.........ss............................................."];
+
+const zeros = order => Object.fromEntries(order.map(id => [id, 0]));
+const porra = { es: zeros(ES_ORDER), ...Object.fromEntries(DEMARCS.map(d => [d.id, zeros(CAT_ORDER)])) };
+const live = { mode: "real", view: "map", tab: "bcn", data: null, error: false, sim: false, madeAt: null };
+const ES_REST = 350 - 48; // escons de la resta d'Espanya (porra.es només guarda aquesta part)
+const catCounts = () => Object.fromEntries(CAT_ORDER.map(id => [id, DEMARCS.reduce((a, d) => a + porra[d.id][id], 0)]));
+// Espanya = el que has posat a Catalunya (automàtic) + el que repartes a la resta d'Espanya
+const porraOf = scope => {
+  if (scope === "cat") return catCounts();
+  if (scope === "es") { const c = catCounts(); return Object.fromEntries(ES_ORDER.map(id => [id, porra.es[id] + (c[id] || 0)])); }
+  return porra[scope];
+};
+const restSum = () => ES_ORDER.reduce((a, id) => a + porra.es[id], 0);
+const sumOf = scope => Object.values(porraOf(scope)).reduce((a, b) => a + b, 0);
+const porraSum = () => sumOf("es"); // inclou Catalunya
+
+// Hora de Catalunya (per a l'avís de les 20:00 i l'hora del pronòstic)
+const madridParts = (d = new Date()) => Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
+  timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+}).formatToParts(d).map(x => [x.type, x.value]));
+const pollsClosed = () => { const p = madridParts(); const day = `${p.year}-${p.month}-${p.day}`; return day > "2026-11-29" || (day === "2026-11-29" && +p.hour >= 20); };
+const hhmm = d => { const p = madridParts(d); return `${p.hour}:${p.minute}`; };
+
+// Seients de l'hemicicle en coordenades unitàries (x de -1 a 1, y de 0 a 1), d'esquerra a dreta.
+// Retorna també el radi de punt que hi cap.
+function hemiSeats(N) {
+  const rows = N <= 8 ? 1 : N <= 20 ? 2 : N <= 60 ? 4 : 10, r0 = rows === 1 ? 0.8 : rows === 2 ? 0.62 : rows === 4 ? 0.46 : 0.34;
+  const radii = rows === 1 ? [r0] : Array.from({ length: rows }, (_, k) => r0 + (1 - r0) * k / (rows - 1));
+  const sum = radii.reduce((a, b) => a + b, 0);
+  const counts = radii.map(r => Math.round(N * r / sum));
+  let diff = N - counts.reduce((a, b) => a + b, 0);
+  for (let k = rows - 1; diff !== 0; k = (k - 1 + rows) % rows) { counts[k] += Math.sign(diff); diff -= Math.sign(diff); }
+  const seats = [];
+  radii.forEach((r, k) => {
+    const n = counts[k];
+    for (let i = 0; i < n; i++) { const a = Math.PI * (1 - (n === 1 ? 0.5 : i / (n - 1))); seats.push({ x: Math.cos(a) * r, y: Math.sin(a) * r, a }); }
+  });
+  const nOut = counts[rows - 1], arc = Math.PI / Math.max(1, nOut - 1), radial = rows > 1 ? (1 - r0) / (rows - 1) : 1;
+  return { seats: seats.sort((p, q) => q.a - p.a || q.y - p.y), dot: Math.min(0.11, 0.42 * Math.min(arc, radial)), r0 };
+}
+// Ordre dels escons a l'hemicicle, agrupats per blocs (esquerra · frontissa i altres · dreta) per veure els pactes
+const HEMI_ORDER = {
+  es: ["podemos", "bildu", "bng", "comuns", "erc", "psc", "pnb", "junts", "cc", "altres", "upn", "pp", "vox"],
+  cat: ["comuns", "erc", "psc", "junts", "altres", "pp", "vox"]
+};
+const hemiOrder = scopeId => (scopeId === "es" ? HEMI_ORDER.es : HEMI_ORDER.cat);
+// Blocs orientatius per l'eix esquerra-dreta (no és cap pronòstic de pactes, només una agrupació per llegir el gràfic)
+const BLOCS = [
+  { id: "esq", n: "Esquerra", ids: ["podemos", "bildu", "bng", "comuns", "erc", "psc"] },
+  { id: "mig", n: "Frontissa i altres", ids: ["pnb", "junts", "cc", "altres"] },
+  { id: "dre", n: "Dreta", ids: ["upn", "pp", "vox"] }
+];
+const MAJORITY = { es: 176 };
+const blocSums = counts => BLOCS.map(b => ({ ...b, seats: b.ids.reduce((a, id) => a + (counts[id] || 0), 0) }));
+const centerSub = scopeId => `de ${SC[scopeId].seats}${MAJORITY[scopeId] ? ` · majoria ${MAJORITY[scopeId]}` : ""}`;
+// Mides del text central: cap dins el forat de l'hemicicle sense tocar cap escó
+function hemiCenter(g) {
+  const ri = g.r0 - g.dot * 1.6, num = Math.min(ri * 0.6, 0.3), sub = Math.min(ri * 0.12, 0.058);
+  return { num, sub, numY: -(sub * 2.1), subY: -0.02 };
+}
+// Pactes possibles (només amb majoria absoluta: el Congrés)
+function pactsOf(counts, scopeId) {
+  const m = MAJORITY[scopeId]; if (!m) return [];
+  const [esq, mig, dre] = blocSums(counts).map(b => b.seats);
+  return [{ n: "Esquerra + frontissa", v: esq + mig }, { n: "Dreta + frontissa", v: dre + mig }].map(x => ({ ...x, ok: x.v >= m }));
+}
+// Barra de blocs en SVG (unitats de l'hemicicle: amplada de -1 a 1). Retorna l'SVG i l'alçada que ocupa.
+function blocBarSvg(counts, scopeId, y0, light) {
+  const N = SC[scopeId].seats, order = hemiOrder(scopeId), m = MAJORITY[scopeId];
+  let x = -1, out = `<rect x="-1" y="${y0}" width="2" height=".045" rx=".0225" fill="${light ? "#e9eaed" : "rgba(255,255,255,.12)"}"/>`;
+  order.forEach(id => { const w = 2 * (counts[id] || 0) / N; if (w > 0) { out += `<rect x="${x.toFixed(4)}" y="${y0}" width="${w.toFixed(4)}" height=".045" fill="${PORRA_PARTY[id].v}"/>`; x += w; } });
+  if (m) { const mx = -1 + 2 * m / N; out += `<line x1="${mx}" x2="${mx}" y1="${y0 - 0.03}" y2="${y0 + 0.075}" stroke="${light ? "#141513" : "#fff"}" stroke-width=".008"/>`; }
+  const b = blocSums(counts), cls = light ? "bb-l" : "bb-d", ty = y0 + 0.13;
+  out += `<text x="-1" y="${ty}" class="${cls}" text-anchor="start">${b[0].n.toUpperCase()} <tspan class="bb-n">${b[0].seats}</tspan></text>`
+    + `<text x="0" y="${ty}" class="${cls}" text-anchor="middle">${b[1].n.toUpperCase()} <tspan class="bb-n">${b[1].seats}</tspan></text>`
+    + `<text x="1" y="${ty}" class="${cls}" text-anchor="end">${b[2].n.toUpperCase()} <tspan class="bb-n">${b[2].seats}</tspan></text>`;
+  return { svg: out, h: 0.17 };
+}
+// Llista de partits per seient, en l'ordre de l'hemicicle (null = encara sense assignar)
+const seatColors = (counts, order, N) => { const out = []; order.forEach(id => { for (let i = 0; i < (counts[id] || 0); i++) out.push(id); }); while (out.length < N) out.push(null); return out.slice(0, N); };
+
+// Resultats reals per àmbit (només Catalunya: la font és de les quatre demarcacions)
+function realOf(scope) {
+  if (!live.data || scope === "es") return null;
+  if (scope === "cat") return Object.fromEntries(CAT_ORDER.map(id => [id, DEMARCS.reduce((a, d) => a + (live.data.demarcacions[d.id]?.escons?.[id] || 0), 0)]));
+  return live.data.demarcacions[scope]?.escons || null;
+}
+const demarcSeats = d => (live.mode === "porra" ? porra[d.id] : (live.data ? (live.data.demarcacions[d.id]?.escons || {}) : {}));
+
+// Geometria del mapa: cel·les de cada demarcació i els punts que fan d'escó (els més propers al centre)
+const MAP_GEO = (() => {
+  const cells = { bcn: [], tgn: [], gir: [], lle: [] };
+  CAT_GRID.forEach((row, r) => [...row].forEach((ch, c) => { if (GRID_KEY[ch]) cells[GRID_KEY[ch]].push({ c, r }); }));
+  const seatCells = {};
+  DEMARCS.forEach(d => {
+    const L = cells[d.id], cx = L.reduce((a, p) => a + p.c, 0) / L.length, cy = L.reduce((a, p) => a + p.r, 0) / L.length;
+    seatCells[d.id] = [...L].sort((p, q) => Math.hypot(p.c - cx, p.r - cy) - Math.hypot(q.c - cx, q.r - cy)).slice(0, d.seats)
+      .sort((p, q) => p.r - q.r || p.c - q.c);
+  });
+  return { cells, seatCells, cols: Math.max(...CAT_GRID.map(r => r.length)), rows: CAT_GRID.length };
+})();
+
+const MAP_GEO_ES = (() => {
+  const cells = { bcn: [], tgn: [], gir: [], lle: [], s: [] };
+  ES_GRID.forEach((row, r) => [...row].forEach((ch, c) => { const k = GRID_KEY[ch] || (ch === "s" ? "s" : null); if (k) cells[k].push({ c, r }); }));
+  const cols = Math.max(...ES_GRID.map(r => r.length)), rows = ES_GRID.length, used = new Set(), seatCells = {};
+  ["lle", "gir", "tgn", "bcn"].forEach(id => {
+    const L = cells[id], cx = L.reduce((a, p) => a + p.c, 0) / L.length, cy = L.reduce((a, p) => a + p.r, 0) / L.length;
+    const need = DEMARCS.find(d => d.id === id).seats, cand = [];
+    for (let r = Math.floor(cy) - 6; r <= Math.ceil(cy) + 6; r++) for (let c = Math.floor(cx) - 8; c <= Math.ceil(cx) + 10; c++) {
+      if (r < 0 || c < 0 || used.has(c + "," + r)) continue;
+      const ch = (ES_GRID[r] || "")[c] || ".";
+      if (ch === "s") continue; // no tapa la resta d'Espanya
+      // Cada demarcació es queda dins el seu territori; només Barcelona (32 escons) es desplega cap al mar
+      const own = GRID_KEY[ch] === id, sea = ch === ".";
+      if (!own && !(id === "bcn" && sea)) continue;
+      cand.push({ c, r, d: Math.hypot(c - cx, (r - cy) * 1.05) + (own ? 0 : 0.5) });
+    }
+    seatCells[id] = cand.sort((a, b) => a.d - b.d).slice(0, need).sort((p, q) => p.r - q.r || p.c - q.c);
+    seatCells[id].forEach(p => used.add(p.c + "," + p.r));
+  });
+  const S = cells.s.filter(p => p.r < rows - 10); // península (sense Canàries) per a l'etiqueta
+  const mid = { c: S.reduce((a, p) => a + p.c, 0) / S.length, r: S.reduce((a, p) => a + p.r, 0) / S.length };
+  return { cells, seatCells, cols, rows, mid };
+})();
+
+function renderLiveMap() {
+  if (live.view === "cat" || live.view === "es") return renderLiveHemi(live.view);
+  if (live.view === "mapes") return renderSpainMap();
+  const S = 10, { cols, rows, cells, seatCells } = MAP_GEO;
+  const taken = new Set(DEMARCS.flatMap(d => seatCells[d.id].map(p => p.c + "," + p.r)));
+  let out = "";
+  DEMARCS.forEach(d => cells[d.id].forEach(p => { if (!taken.has(p.c + "," + p.r)) out += `<circle cx="${p.c * S}" cy="${p.r * S}" r="1.45" class="lm-bg"/>`; }));
+  DEMARCS.forEach(d => {
+    const seats = demarcSeats(d), list = [];
+    CAT_ORDER.forEach(id => { for (let i = 0; i < (seats[id] || 0); i++) list.push(id); });
+    seatCells[d.id].forEach((p, i) => {
+      const id = list[i];
+      out += id
+        ? `<circle cx="${p.c * S}" cy="${p.r * S}" r="3.9" fill="${PORRA_PARTY[id].v}" class="lm-seat"><title>${esc(d.n)} · ${esc(PORRA_PARTY[id].n)}</title></circle>`
+        : `<circle cx="${p.c * S}" cy="${p.r * S}" r="3.4" class="lm-empty"/>`;
+    });
+    const sc = seatCells[d.id], minR = Math.min(...sc.map(p => p.r)), mc = sc.reduce((a, p) => a + p.c, 0) / sc.length;
+    out += `<text x="${mc * S}" y="${minR * S - 8.5}" class="lm-label">${d.c}<tspan class="lm-label-n"> ${d.seats}</tspan></text>`;
+  });
+  $("#liveMap").setAttribute("viewBox", `-8 -10 ${cols * S + 6} ${rows * S + 12}`);
+  $("#liveMap").innerHTML = out;
+  const t = live.mode === "porra" ? porraOf("cat") : (realOf("cat") || {}), any = Object.values(t).some(v => v > 0);
+  $("#lmLegend").innerHTML = any
+    ? CAT_ORDER.filter(id => t[id] > 0).sort((a, b) => t[b] - t[a]).map(id =>
+        `<span class="lm-chip"><i style="background:${PORRA_PARTY[id].v}"></i>${esc(PORRA_PARTY[id].n)} <b>${t[id]}</b></span>`).join("")
+    : `<span class="lm-chip lm-chip-empty">${live.mode === "porra" ? "Reparteix els escons de cada demarcació a la teva porra per veure-la al mapa" : "48 escons: Barcelona 32 · Tarragona 6 · Girona 6 · Lleida 4"}</span>`;
+}
+
+// Mapa d'Espanya: silueta en punts, Catalunya amb els escons de cada demarcació i el Congrés a la llegenda
+function renderSpainMap() {
+  const S = 10, { cols, rows, cells, seatCells, mid } = MAP_GEO_ES;
+  const taken = new Set(DEMARCS.flatMap(d => seatCells[d.id].map(p => p.c + "," + p.r)));
+  let out = "";
+  cells.s.forEach(p => { out += `<circle cx="${p.c * S}" cy="${p.r * S}" r="1.6" class="lm-bg"/>`; });
+  DEMARCS.forEach(d => cells[d.id].forEach(p => { if (!taken.has(p.c + "," + p.r)) out += `<circle cx="${p.c * S}" cy="${p.r * S}" r="1.6" class="lm-bg-cat"/>`; }));
+  // Requadre de les Canàries
+  const can = cells.s.filter(p => p.r >= rows - 10);
+  if (can.length) {
+    const x0 = Math.min(...can.map(p => p.c)) * S - 8, x1 = Math.max(...can.map(p => p.c)) * S + 8, y0 = Math.min(...can.map(p => p.r)) * S - 8;
+    out += `<path d="M${x0} ${y0} L${x1} ${y0} L${x1 + 14} ${y0 - 14}" class="lm-inset"/>`;
+  }
+  DEMARCS.forEach(d => {
+    const seats = demarcSeats(d), list = [];
+    CAT_ORDER.forEach(id => { for (let i = 0; i < (seats[id] || 0); i++) list.push(id); });
+    seatCells[d.id].forEach((p, i) => {
+      const id = list[i];
+      out += id
+        ? `<circle cx="${p.c * S}" cy="${p.r * S}" r="3.9" fill="${PORRA_PARTY[id].v}" class="lm-seat"><title>${esc(d.n)} · ${esc(PORRA_PARTY[id].n)}</title></circle>`
+        : `<circle cx="${p.c * S}" cy="${p.r * S}" r="3.4" class="lm-empty"/>`;
+    });
+    // Etiquetes en posicions fixes perquè no es trepitgin
+    const sc = seatCells[d.id], minR = Math.min(...sc.map(p => p.r)), maxR = Math.max(...sc.map(p => p.r));
+    const minC = Math.min(...sc.map(p => p.c)), maxC = Math.max(...sc.map(p => p.c)), mc = sc.reduce((a, p) => a + p.c, 0) / sc.length;
+    const pos = { lle: [minC * S - 7, minR * S + 2.5, "end"], tgn: [minC * S - 7, (minR + maxR) / 2 * S + 2.5, "end"], gir: [mc * S, minR * S - 8.5, "middle"], bcn: [maxC * S + 7, (minR + maxR) / 2 * S + 2.5, "start"] }[d.id];
+    out += `<text x="${pos[0]}" y="${pos[1]}" class="lm-label" style="text-anchor:${pos[2]}">${d.c}<tspan class="lm-label-n"> ${d.seats}</tspan></text>`;
+  });
+  out += `<text x="${mid.c * S}" y="${mid.r * S}" class="lm-label lm-label-es">RESTA D'ESPANYA<tspan class="lm-label-n" x="${mid.c * S}" dy="11">302 escons</tspan></text>`;
+  $("#liveMap").setAttribute("viewBox", `-10 -16 ${cols * S + 14} ${rows * S + 22}`);
+  $("#liveMap").innerHTML = out;
+  const counts = live.mode === "porra" ? porraOf("es") : null, any = counts && Object.values(counts).some(v => v > 0);
+  $("#lmLegend").innerHTML = any
+    ? ES_ORDER.filter(id => counts[id] > 0).sort((a, b) => counts[b] - counts[a]).map(id =>
+        `<span class="lm-chip"><i style="background:${PORRA_PARTY[id].v}"></i>${esc(pName(id, "es"))} <b>${counts[id]}</b></span>`).join("")
+    : `<span class="lm-chip lm-chip-empty">${live.mode === "porra"
+        ? "Reparteix escons a les demarcacions i a la pestanya Espanya per veure la teva porra del Congrés"
+        : "Al mapa, els escons de Catalunya per demarcació. De moment només llegim els resultats de Catalunya"}</span>`;
+}
+
+// Hemicicle gran al panell fosc (escons de Catalunya o del Congrés)
+function renderLiveHemi(scopeId) {
+  const scope = SC[scopeId];
+  const counts = live.mode === "porra" ? porraOf(scopeId) : (realOf(scopeId) || {});
+  const g = hemiSeats(scope.seats), { seats, dot } = g, colors = seatColors(counts, hemiOrder(scopeId), scope.seats), cc = hemiCenter(g);
+  const sum = Object.values(counts).reduce((a, b) => a + b, 0);
+  const bar = blocBarSvg(counts, scopeId, 0.09, false);
+  $("#liveMap").setAttribute("viewBox", `-1.08 -1.08 2.16 ${(1.17 + bar.h).toFixed(3)}`);
+  $("#liveMap").innerHTML = seats.map((p, i) => colors[i]
+    ? `<circle cx="${p.x.toFixed(4)}" cy="${(-p.y).toFixed(4)}" r="${dot.toFixed(4)}" fill="${PORRA_PARTY[colors[i]].v}"><title>${esc(pName(colors[i], scopeId))}</title></circle>`
+    : `<circle cx="${p.x.toFixed(4)}" cy="${(-p.y).toFixed(4)}" r="${(dot * 0.85).toFixed(4)}" class="lm-hemi-empty" style="stroke-width:${(dot * 0.16).toFixed(4)}"/>`).join("")
+    + `<text x="0" y="${cc.numY.toFixed(4)}" class="lm-hemi-num" style="font-size:${cc.num.toFixed(4)}px">${sum}</text><text x="0" y="${cc.subY}" class="lm-hemi-sub" style="font-size:${cc.sub.toFixed(4)}px">${centerSub(scopeId)}</text>`
+    + bar.svg;
+  const any = sum > 0;
+  const pacts = pactsOf(counts, scopeId);
+  $("#lmLegend").innerHTML = any
+    ? pacts.map(x => `<span class="lm-pact${x.ok ? " ok" : ""}">${esc(x.n)} <b>${x.v}</b>${x.ok ? " · majoria" : ` · en falten ${MAJORITY[scopeId] - x.v}`}</span>`).join("")
+      + scope.order.filter(id => counts[id] > 0).sort((a, b) => counts[b] - counts[a]).map(id =>
+        `<span class="lm-chip"><i style="background:${PORRA_PARTY[id].v}"></i>${esc(pName(id, scopeId))} <b>${counts[id]}</b></span>`).join("")
+    : `<span class="lm-chip lm-chip-empty">${live.mode === "porra"
+        ? (scopeId === "es" ? "Reparteix escons a la pestanya Espanya i a les demarcacions per veure-ho aquí" : "Reparteix els escons de cada demarcació per veure-ho aquí")
+        : (scopeId === "es" ? "De moment només llegim els resultats de Catalunya" : "Esperant les dades oficials")}</span>`;
+}
+
+function renderLiveStatus() {
+  const d = live.data;
+  const where = live.view === "es" || live.view === "mapes" ? "al Congrés" : "a Catalunya";
+  $("#lmTitle").textContent = live.mode === "porra" ? `La meva porra ${where}` : `Resultats ${where}`;
+  let txt;
+  if (live.mode === "porra") txt = live.view === "es" || live.view === "mapes" ? `Pronòstic de ${sumOf("es")} de 350 escons al Congrés` : `Pronòstic de ${sumOf("cat")} de 48 escons a Catalunya`;
+  else if (live.view === "es" || live.view === "mapes") txt = "Els resultats del Congrés encara no es mostren: de moment només llegim les dades de Catalunya";
+  else if (d) txt = `Escrutat ${d.escrutat.toLocaleString("ca-ES", { maximumFractionDigits: 1 })} %${d.actualitzat ? ` · actualitzat a les ${hhmm(new Date(d.actualitzat))}` : ""}${live.error ? " · no s'ha pogut actualitzar, ho tornem a provar" : ""}`;
+  else txt = pollsClosed() ? "Esperant les dades oficials de l'escrutini…" : "Esperant les dades oficials · els col·legis tanquen a les 20:00";
+  $("#lmStatus").innerHTML = `${live.sim ? '<b class="lm-sim">SIMULACIÓ – dades de prova</b> ' : ""}<span class="lm-pulse${d && live.mode === "real" ? " on" : ""}"></span>${esc(txt)}`;
+}
+
+// Boles dels escons, una al costat de l'altra (mida segons el nombre d'escons)
+function renderPorraDots(scopeId) {
+  const scope = SC[scopeId], counts = porraOf(scopeId), cat = scopeId === "es" ? catCounts() : null;
+  const N = scope.seats, ds = N <= 6 ? 30 : N <= 32 ? 20 : N <= 48 ? 17 : 10, dg = N <= 6 ? 10 : N <= 48 ? 6 : 3;
+  const box = $("#porraDots");
+  box.style.setProperty("--ds", ds + "px"); box.style.setProperty("--dg", dg + "px");
+  box.style.maxWidth = N === 32 ? `${16 * (ds + dg)}px` : N === 48 ? `${16 * (ds + dg)}px` : "";
+  let html = "";
+  (scopeId === "es" || scopeId === "cat" ? hemiOrder(scopeId) : scope.order).forEach(id => {
+    const fromCat = cat ? Math.min(cat[id] || 0, counts[id]) : 0;
+    for (let i = 0; i < counts[id]; i++) html += `<i style="--c:${PORRA_PARTY[id].v}"${i < fromCat ? ' class="cat"' : ""} title="${esc(pName(id, scopeId))}"></i>`;
+  });
+  for (let i = Object.values(counts).reduce((a, b) => a + b, 0); i < N; i++) html += '<i class="e"></i>';
+  box.innerHTML = html;
+  box.setAttribute("aria-label", `${Object.values(counts).reduce((a, b) => a + b, 0)} de ${N} escons repartits`);
+}
+
+// Text d'estat sota les boles
+function porraLeftHtml(scope, withNext) {
+  const sum = sumOf(scope.id);
+  if (scope.sum) return `Has repartit <b>${sum}</b> de 48 escons a Catalunya.`;
+  if (scope.id === "es") {
+    const left = ES_REST - restSum(), catMissing = 48 - sumOf("cat");
+    return (left > 0 ? `Queden <b>${left}</b> ${left === 1 ? "escó" : "escons"} per repartir a la resta d'Espanya.` : "Has repartit els <b>302</b> escons de la resta d'Espanya.")
+      + (catMissing > 0 ? ` <span class="pr-cat">Falten ${catMissing} de Catalunya: omple les demarcacions.</span>` : "");
+  }
+  const left = scope.seats - sum, idx = SCOPES.indexOf(scope), next = SCOPES[idx + 1];
+  return left > 0 ? `Queden <b>${left}</b> ${left === 1 ? "escó" : "escons"} per repartir.`
+    : `Has repartit els <b>${scope.seats}</b> escons.${withNext && next ? ` <button type="button" class="pt-next" data-scope="${next.id}">Següent: ${esc(next.n)} →</button>` : ""}`;
+}
+// Escons que encara es poden afegir a l'àmbit
+const freeIn = scopeId => scopeId === "es" ? ES_REST - restSum() : SC[scopeId].seats - sumOf(scopeId);
+
+function renderPorraBlocs(scopeId) {
+  const el = $("#porraBlocs"), counts = porraOf(scopeId), sc = SC[scopeId];
+  if (!(scopeId === "es" || scopeId === "cat") || !sumOf(scopeId)) { el.innerHTML = ""; return; }
+  const pacts = pactsOf(counts, scopeId);
+  el.innerHTML = blocSums(counts).filter(b => b.ids.some(id => sc.order.includes(id))).map(b => `<span class="porra-bloc">${esc(b.n)} <b>${b.seats}</b></span>`).join("")
+    + pacts.map(x => `<span class="porra-bloc${x.ok ? " ok" : ""}">${esc(x.n)} <b>${x.v}</b>${x.ok ? " ✓" : ""}</span>`).join("");
+}
+
+function renderPorra() {
+  const scope = SC[live.tab], counts = porraOf(scope.id), sum = sumOf(scope.id), real = realOf(scope.id);
+  const free = freeIn(scope.id), cat = scope.id === "es" ? catCounts() : null;
+  // Pestanyes
+  $("#porraTabs").innerHTML = SCOPES.map(s => {
+    const n = sumOf(s.id), done = n === s.seats;
+    return `<button type="button" role="tab" class="pt-tab${s.id === live.tab ? " active" : ""}${s.sum ? " pt-sum" : ""}" data-scope="${s.id}" aria-selected="${s.id === live.tab}"${s.sum ? ' title="Suma de les quatre demarcacions"' : ""}>
+      <span>${esc(s.n)}</span><small>${done ? "✓" : `${n}/${s.seats}`}</small></button>`;
+  }).join("");
+  renderPorraDots(scope.id);
+  renderPorraBlocs(scope.id);
+  $("#porraDotsNote").hidden = scope.id !== "es" || sumOf("cat") === 0;
+  $("#porraHint").textContent = scope.sum
+    ? "Catalunya és la suma de les quatre demarcacions i també compta al Congrés. Tria una demarcació per repartir-ne els escons."
+    : scope.id === "es"
+      ? "El que has posat a Catalunya ja hi compta. Reparteix els 302 escons de la resta d'Espanya: arrossega el lliscador per anar ràpid i afina amb − i +."
+      : `Reparteix els ${scope.seats} escons de ${scope.n}. Catalunya i el Congrés se sumen sols.`;
+  $("#porraLeft").innerHTML = porraLeftHtml(scope, true);
+  // Files: control (demarcacions i Espanya) o resum (Catalunya)
+  $("#porraRows").innerHTML = scope.order.map(id => {
+    const v = counts[id], r = real ? (real[id] || 0) : null, name = pName(id, scope.id), fromCat = cat ? (cat[id] || 0) : 0;
+    const sub = r !== null
+      ? `<span class="pr-real">Resultat ${r}${v - r ? ` · ${v - r > 0 ? "+" : ""}${v - r}` : " · encert"}</span>`
+      : fromCat ? `<span class="pr-cat">Inclou ${fromCat} de Catalunya</span>` : "";
+    const ctrl = scope.sum ? `<output class="pr-total">${v}</output>` : `
+      <div class="pr-step">
+        <button type="button" data-pid="${id}" data-d="-1" aria-label="Treure un escó a ${esc(name)}" ${v - fromCat === 0 ? "disabled" : ""}>−</button>
+        <output>${v}</output>
+        <button type="button" data-pid="${id}" data-d="1" aria-label="Afegir un escó a ${esc(name)}" ${free === 0 ? "disabled" : ""}>+</button>
+      </div>`;
+    const bar = scope.sum
+      ? `<div class="pr-bar"><i style="width:${(v / scope.seats) * 100}%"></i></div>`
+      : `<input type="range" class="pr-range" min="0" max="${scope.seats}" step="1" value="${v}" data-pid="${id}" aria-label="Escons de ${esc(name)}" style="--fill:${(v / scope.seats) * 100}%">`;
+    return `<div class="pr-row" style="--pv:${PORRA_PARTY[id].v}">
+      <span class="pr-dot"></span><span class="pr-label"><span class="pr-name">${esc(name)}</span>${sub}</span>${ctrl}${bar}</div>`;
+  }).join("");
+  // Comparació amb el resultat (només Catalunya)
+  const cmp = $("#porraCompare");
+  if (real && sum && live.data.escrutat > 0) {
+    const hits = scope.order.reduce((a, id) => a + Math.min(counts[id], real[id] || 0), 0);
+    cmp.hidden = false;
+    cmp.innerHTML = `Amb el ${live.data.escrutat.toLocaleString("ca-ES", { maximumFractionDigits: 1 })} % escrutat, encertes <b>${hits} de ${scope.seats}</b> escons a ${esc(scope.n)}.`;
+  } else cmp.hidden = true;
+  $("#porraShareBtn").disabled = porraSum() === 0;
+  $("#porraResetBtn").disabled = scope.id === "es" ? restSum() === 0 : sum === 0;
+  $("#porraResetBtn").textContent = scope.sum ? "Reiniciar Catalunya" : scope.id === "es" ? "Reiniciar la resta d'Espanya" : `Reiniciar ${scope.n}`;
+}
+
+function renderLive() { renderLiveStatus(); renderLiveMap(); renderPorra(); }
+
+// Assigna escons a un partit sense passar del total de l'àmbit. A Espanya, `value` és el total del
+// partit (Catalunya inclosa): només se'n desa la part de la resta d'Espanya.
+function setSeats(scopeId, id, value) {
+  if (scopeId === "es") {
+    const fromCat = catCounts()[id] || 0, cur = porra.es[id], free = ES_REST - restSum() + cur;
+    const v = Math.max(0, Math.min(free, Math.round(value) - fromCat));
+    if (v === cur) return false;
+    porra.es[id] = v;
+  } else {
+    const sc = SC[scopeId], cur = porra[scopeId][id], free = sc.seats - sumOf(scopeId) + cur;
+    const v = Math.max(0, Math.min(free, Math.round(value)));
+    if (v === cur) return false;
+    porra[scopeId][id] = v;
+  }
+  live.madeAt = new Date();
+  return true;
+}
+function afterPorraChange(full) {
+  if (full) renderPorra();
+  else { // durant l'arrossegament: només s'actualitza el que canvia, perquè el lliscador no perdi el focus
+    const scope = SC[live.tab], counts = porraOf(scope.id), free = freeIn(scope.id), cat = scope.id === "es" ? catCounts() : {};
+    document.querySelectorAll("#porraRows .pr-row").forEach(row => {
+      const id = row.querySelector("[data-pid]").dataset.pid;
+      row.querySelector(".pr-step output").textContent = counts[id];
+      const rg = row.querySelector(".pr-range"); rg.value = counts[id]; rg.style.setProperty("--fill", `${(counts[id] / scope.seats) * 100}%`);
+      row.querySelector('[data-d="-1"]').disabled = counts[id] - (cat[id] || 0) === 0;
+      row.querySelector('[data-d="1"]').disabled = free === 0;
+    });
+    renderPorraDots(scope.id);
+    renderPorraBlocs(scope.id);
+    $("#porraLeft").innerHTML = porraLeftHtml(scope, false);
+    $("#porraShareBtn").disabled = porraSum() === 0;
+  }
+  if (live.mode === "porra") { renderLiveMap(); renderLiveStatus(); }
+}
+
+// Dades: valida l'estructura i només accepta números
+function normalizeResults(j) {
+  if (!j || j.estat !== "ok" || !j.demarcacions) return null;
+  const out = { escrutat: Math.max(0, Math.min(100, Number(j.escrutat) || 0)), actualitzat: j.actualitzat || null, demarcacions: {} };
+  DEMARCS.forEach(d => {
+    const src = j.demarcacions[d.id] || {}, e = {};
+    CAT_ORDER.forEach(id => { const v = Math.round(Number(src.escons?.[id]) || 0); e[id] = Math.max(0, Math.min(d.seats, v)); });
+    out.demarcacions[d.id] = { escrutat: Number(src.escrutat) || 0, escons: e };
+  });
+  return out;
+}
+async function fetchResults() {
+  if (document.hidden || state.stage !== "results" || state.subview !== "live") return;
+  try {
+    const j = live.sim && window.__BRUIXOLA_SIM__ ? window.__BRUIXOLA_SIM__() : await (await fetch("/api/resultats", { cache: "no-store" })).json();
+    const n = normalizeResults(j);
+    if (n) { live.data = n; live.error = false; } else if (j && j.estat === "error") live.error = true;
+  } catch (_) { live.error = true; }
+  renderLive();
+}
+setInterval(fetchResults, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden) fetchResults(); });
+// Simulació: només en local i amb ?simulacio=1 (el fitxer dev/simulacio.js no es publica)
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && new URLSearchParams(location.search).has("simulacio")) {
+  live.sim = true;
+  const s = document.createElement("script"); s.src = "/dev/simulacio.js"; s.onload = fetchResults; document.head.appendChild(s);
+}
+
+function enterLive() { renderLive(); fetchResults(); }
+
+const porraCard = document.querySelector(".porra-card");
+porraCard.addEventListener("click", e => {
+  const t = e.target.closest("[data-scope]");
+  if (t) { live.tab = t.dataset.scope; renderPorra(); porraCard.scrollTop = 0; return; }
+  const b = e.target.closest("button[data-pid]");
+  if (b && setSeats(live.tab, b.dataset.pid, porra[live.tab][b.dataset.pid] + +b.dataset.d)) afterPorraChange(true);
+});
+$("#porraRows").addEventListener("input", e => {
+  const r = e.target.closest(".pr-range"); if (!r) return;
+  setSeats(live.tab, r.dataset.pid, +r.value);
+  afterPorraChange(false);
+});
+$("#porraRows").addEventListener("change", e => { if (e.target.closest(".pr-range")) afterPorraChange(true); });
+$("#porraResetBtn").addEventListener("click", () => {
+  (live.tab === "cat" ? DEMARCS.map(d => d.id) : [live.tab]).forEach(k => Object.keys(porra[k]).forEach(id => { porra[k][id] = 0; })); // a Espanya, només la resta
+  renderLive();
+});
+$("#porraShareBtn").addEventListener("click", () => openShareDialog("porra"));
+document.querySelectorAll("#liveViewSwitch .mode-btn").forEach(b => b.addEventListener("click", () => {
+  live.view = b.dataset.view;
+  document.querySelectorAll("#liveViewSwitch .mode-btn").forEach(x => x.classList.toggle("active", x === b));
+  renderLiveStatus(); renderLiveMap();
+}));
+document.querySelectorAll("#liveModeSwitch .mode-btn").forEach(b => b.addEventListener("click", () => {
+  live.mode = b.dataset.live;
+  document.querySelectorAll("#liveModeSwitch .mode-btn").forEach(x => x.classList.toggle("active", x === b));
+  renderLiveStatus(); renderLiveMap();
+}));
+$("#goLiveBtn").addEventListener("click", () => setStage("results", "live"));
+
+// Imatge per compartir: hemicicle de l'àmbit triat, barra de blocs i llegenda
+function drawSharePorra(ctx, box, F, scopeId) {
+  const scope = SC[scopeId], counts = porraOf(scopeId), m = MAJORITY[scopeId];
+  const items = scope.order.filter(id => counts[id] > 0).sort((a, b) => counts[b] - counts[a]);
+  const cols = items.length > 9 ? 4 : items.length > 6 ? 3 : 2, lfs = F.label * (cols >= 3 ? 0.82 : 1.0), lineH = lfs * 1.8, legendH = Math.ceil(items.length / cols) * lineH;
+  const gap = F.sp.chartFoot * 0.55, barH = F.label * 2.6, availH = box.h - legendH - gap * 2 - barH;
+  const R = Math.min(box.w / 2 / 1.04, availH / 1.06), cx = box.x + box.w / 2, cy = box.y + R * 1.04;
+  const g = hemiSeats(scope.seats), { seats, dot } = g, colors = seatColors(counts, hemiOrder(scopeId), scope.seats), cc = hemiCenter(g);
+  seats.forEach((s, i) => {
+    const x = cx + s.x * R, y = cy - s.y * R;
+    ctx.beginPath(); ctx.arc(x, y, R * dot * (colors[i] ? 1 : 0.85), 0, Math.PI * 2);
+    if (colors[i]) { ctx.fillStyle = PORRA_PARTY[colors[i]].v; ctx.fill(); }
+    else { ctx.strokeStyle = "rgba(255,255,255,.28)"; ctx.lineWidth = Math.max(0.8, R * dot * 0.15); ctx.stroke(); }
+  });
+  // Xifra central dins el forat, i a sota «de N · majoria M»
+  // (mides mínimes llegibles, però sempre dins el forat: l'amplada lliure és 2·ri·R)
+  const ri = (g.r0 - dot * 1.6) * R, subPx = Math.min(F.label * 0.72, (2 * ri) / 11.5), numPx = Math.min(ri * 0.62, F.title * 0.75);
+  ctx.textAlign = "center"; ctx.textBaseline = "alphabetic";
+  ctx.font = `400 ${numPx}px ${SERIF}`; ctx.fillStyle = "#fff";
+  ctx.fillText(String(sumOf(scopeId)), cx, cy - subPx * 2.1);
+  ctx.font = `500 ${subPx}px ${SANS}`; ctx.fillStyle = MUTE;
+  ctx.fillText(centerSub(scopeId), cx, cy - R * 0.02);
+  // Barra de blocs amb la línia de majoria
+  const bx = cx - R, bw = 2 * R, by = cy + gap * 0.9, bh = Math.max(5, F.label * 0.38);
+  ctx.fillStyle = "rgba(255,255,255,.12)"; ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, bh / 2); ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.roundRect(bx, by, bw, bh, bh / 2); ctx.clip();
+  let x = bx; hemiOrder(scopeId).forEach(id => { const w = bw * (counts[id] || 0) / scope.seats; if (w > 0) { ctx.fillStyle = PORRA_PARTY[id].v; ctx.fillRect(x, by, w, bh); x += w; } });
+  ctx.restore();
+  if (m) { const mx = bx + bw * m / scope.seats; ctx.fillStyle = "#fff"; ctx.fillRect(mx - 0.75, by - bh * 0.6, 1.5, bh * 2.2); }
+  const bl = blocSums(counts), ty = by + bh + F.label * 1.25, bfs = F.label * 0.72;
+  // A les xarxes, més directe: només esquerra i dreta, als extrems de la barra
+  [["left", bx, bl[0]], ["right", bx + bw, bl[2]]].forEach(([al, tx, b]) => {
+    ctx.textAlign = al; ctx.font = `700 ${bfs}px ${SANS}`; ctx.fillStyle = MUTE; setLS(ctx, bfs * 0.08);
+    const lab = b.n.toUpperCase() + "  ";
+    ctx.font = `700 ${bfs}px ${SANS}`; const lw = ctx.measureText(lab).width; setLS(ctx, 0);
+    ctx.font = `400 ${bfs * 1.7}px ${SERIF}`; const nw = ctx.measureText(String(b.seats)).width;
+    const start = al === "left" ? tx : al === "right" ? tx - lw - nw : tx - (lw + nw) / 2;
+    ctx.textAlign = "left"; setLS(ctx, bfs * 0.08); ctx.font = `700 ${bfs}px ${SANS}`; ctx.fillStyle = MUTE; ctx.fillText(lab, start, ty); setLS(ctx, 0);
+    ctx.font = `400 ${bfs * 1.7}px ${SERIF}`; ctx.fillStyle = "#fff"; ctx.fillText(String(b.seats), start + lw, ty + bfs * 0.1);
+  });
+  // Llegenda: punt, nom i escons just al costat
+  const ly = ty + gap, colW = box.w / cols;
+  items.forEach((id, i) => {
+    const x0 = box.x + (i % cols) * colW, y = ly + Math.floor(i / cols) * lineH + lfs;
+    ctx.beginPath(); ctx.arc(x0 + lfs * 0.42, y - lfs * 0.36, lfs * 0.4, 0, Math.PI * 2); ctx.fillStyle = PORRA_PARTY[id].v; ctx.fill();
+    ctx.textAlign = "left"; ctx.font = `500 ${lfs}px ${SANS}`; ctx.fillStyle = "#fff";
+    const name = pName(id, scopeId); ctx.fillText(name, x0 + lfs * 1.3, y);
+    const nw = ctx.measureText(name).width;
+    ctx.font = `400 ${lfs * 1.4}px ${SERIF}`; ctx.fillStyle = C_LIME;
+    ctx.fillText(String(counts[id]), x0 + lfs * 1.3 + nw + lfs * 0.55, y + lfs * 0.06);
+  });
+}
 
 initChartDOM();
 $("#q").value = "Habitatge";

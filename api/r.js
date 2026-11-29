@@ -10,10 +10,12 @@ export function GET(request) {
   const origin = url.origin || SITE;
   const r = parseResult(url.searchParams);
   const image = r ? `${origin}/api/og?c=${r.code}` : `${origin}/og-image.png`;
-  const title = r
-    ? `${r.mode === "matrix" ? "On em situo de cara al 29N" : "La meva afinitat de cara al 29N"}: ${r.top.f} ${r.top.affinity}%`
-    : "Com orientes el teu vot el 29N?";
-  const description = "Fes el test de la Brúixola 29N i descobreix quin programa electoral s'acosta més a les teves idees.";
+  const title = !r ? "Com orientes el teu vot el 29N?"
+    : r.type === "porra" ? `La meva porra del 29N ${r.scope === "es" ? "al Congrés" : "a Catalunya"}: ${r.top.n} ${r.top.seats} escons`
+    : `${r.mode === "matrix" ? "On em situo de cara al 29N" : "La meva afinitat de cara al 29N"}: ${r.top.f} ${r.top.affinity}%`;
+  const description = r && r.type === "porra"
+    ? "Fes la teva porra del 29N, per demarcació, per a Catalunya i per al Congrés, a la Brúixola 29N."
+    : "Fes el test de la Brúixola 29N i descobreix quin programa electoral s'acosta més a les teves idees.";
   const pageUrl = r ? `${origin}/r/${r.code}` : `${origin}/`;
   const html = `<!DOCTYPE html>
 <html lang="ca">
