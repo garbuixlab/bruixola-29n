@@ -9,8 +9,8 @@ export function GET(request) {
   const url = new URL(request.url);
   const origin = url.origin || SITE;
   const r = parseResult(url.searchParams);
-  const image = !r ? `${origin}/og-image.png` : r.type === "porra" && !r.code.startsWith("p") ? `${origin}/api/og?porra=${r.code}` : `${origin}/api/og?c=${r.code}`;
-  const title = !r ? "Com orientes el teu vot el 29N?"
+  const image = !r ? `${origin}/og-porra-29n.png` : r.type === "porra" && !r.code.startsWith("p") ? `${origin}/api/og?porra=${r.code}` : `${origin}/api/og?c=${r.code}`;
+  const title = !r ? "Fes la teva porra del 29N"
     : r.type === "porra" ? `La meva porra del 29N ${r.scope === "es" ? "al Congrés" : "a Catalunya"}: ${r.top.n} ${r.top.seats} escons`
     : `${r.mode === "matrix" ? "On em situo de cara al 29N" : "La meva afinitat de cara al 29N"}: ${r.top.f} ${r.top.affinity}%`;
   const description = r && r.type === "porra"

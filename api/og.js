@@ -209,7 +209,7 @@ function card(r) {
 export async function GET(request) {
   const url = new URL(request.url);
   const r = parseResult(url.searchParams);
-  if (!r) return Response.redirect(new URL("/og-image.png", url), 302);
+  if (!r) return Response.redirect(new URL("/og-porra-29n.png", url), 302);
   return new ImageResponse(card(r), {
     width: W, height: H, fonts: await loadFonts(),
     headers: { "cache-control": "public, max-age=31536000, immutable" }

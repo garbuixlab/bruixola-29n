@@ -3,20 +3,20 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="description" content="Brúixola electoral i cercador dels programes oficials dels partits a Catalunya per al 29N." />
+  <meta name="description" content="Quants escons traurà cada partit? Fes la teva porra per Barcelona, Tarragona, Girona, Lleida, Catalunya i el Congrés, i comparteix-la." />
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="ca_ES" />
   <meta property="og:site_name" content="Brúixola 29N" />
-  <meta property="og:title" content="Com orientes el teu vot el 29N?" />
-  <meta property="og:description" content="Modula la teva posició en 15 temes clau i compara-la amb el que diu el programa de cada partit." />
+  <meta property="og:title" content="Fes la teva porra del 29N" />
+  <meta property="og:description" content="Quants escons traurà cada partit? Fes la teva porra per Barcelona, Tarragona, Girona, Lleida, Catalunya i el Congrés, i comparteix-la." />
   <meta property="og:url" content="https://bruixola29n.garbuix.site/" />
-  <meta property="og:image" content="https://bruixola29n.garbuix.site/og-image.png" />
-  <meta property="og:image:width" content="1200" />
-  <meta property="og:image:height" content="630" />
+  <meta property="og:image" content="https://bruixola29n.garbuix.site/og-porra-29n.png" />
+  <meta property="og:image:width" content="2400" />
+  <meta property="og:image:height" content="1260" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Com orientes el teu vot el 29N?" />
-  <meta name="twitter:description" content="Modula la teva posició en 15 temes clau i compara-la amb el que diu el programa de cada partit." />
-  <meta name="twitter:image" content="https://bruixola29n.garbuix.site/og-image.png" />
+  <meta name="twitter:title" content="Fes la teva porra del 29N" />
+  <meta name="twitter:description" content="Quants escons traurà cada partit? Fes la teva porra per Barcelona, Tarragona, Girona, Lleida, Catalunya i el Congrés, i comparteix-la." />
+  <meta name="twitter:image" content="https://bruixola29n.garbuix.site/og-porra-29n.png" />
   <title>Brúixola 29N · Garbuix i Sergio Alonso</title>
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
@@ -3885,15 +3885,18 @@ const REF_2023 = {
   // Congrés: escons del 2023 de la resta d'Espanya (350 − 48 de Catalunya)
   esRest: { pp: 131, psc: 102, vox: 31, comuns: 24, bildu: 6, pnb: 5, bng: 1, cc: 1, upn: 1 }
 };
-const ES_REST = 350 - 48; // escons de la resta d'Espanya (porra.es només guarda aquesta part)
+const ES_TOTAL = 350; // porra.es guarda el total de cada partit al Congrés (els escons catalans en són el mínim)
 const catCounts = () => Object.fromEntries(CAT_ORDER.map(id => [id, DEMARCS.reduce((a, d) => a + porra[d.id][id], 0)]));
 // Espanya = el que has posat a Catalunya (automàtic) + el que repartes a la resta d'Espanya
 const porraOf = scope => {
   if (scope === "cat") return catCounts();
-  if (scope === "es") { const c = catCounts(); return Object.fromEntries(ES_ORDER.map(id => [id, porra.es[id] + (c[id] || 0)])); }
+  if (scope === "es") { const c = catCounts(); return Object.fromEntries(ES_ORDER.map(id => [id, Math.max(porra.es[id], c[id] || 0)])); }
   return porra[scope];
 };
-const restSum = () => ES_ORDER.reduce((a, id) => a + porra.es[id], 0);
+const esSum = () => Object.values(porraOf("es")).reduce((a, b) => a + b, 0);
+const esFree = () => ES_TOTAL - esSum();
+// Un escó català més per a `id` no pot fer passar el Congrés de 350
+const catSeatBlocked = id => esFree() <= 0 && (catCounts()[id] || 0) >= porra.es[id];
 const sumOf = scope => Object.values(porraOf(scope)).reduce((a, b) => a + b, 0);
 const porraSum = () => sumOf("es"); // inclou Catalunya
 
@@ -4122,11 +4125,12 @@ function renderPorraDots(scopeId) {
 // Sota les boles: escons per repartir
 function seatsLeftHtml(scope) {
   if (scope.id === "es") {
-    const left = ES_REST - restSum();
-    return left > 0 ? `Queden <b>${left}</b> ${left === 1 ? "escó" : "escons"} per repartir a la resta d'Espanya.` : "Has repartit els <b>302</b> escons de la resta d'Espanya. Per donar-ne a un altre partit, treu-ne primer d'un altre.";
+    const left = esFree();
+    return left > 0 ? `Queden <b>${left}</b> ${left === 1 ? "escó" : "escons"} per repartir al Congrés.` : "Has repartit els <b>350</b> escons. Per donar-ne a un altre partit, treu-ne primer d'un altre.";
   }
   const left = scope.seats - sumOf(scope.id);
-  return left > 0 ? `Queden <b>${left}</b> ${left === 1 ? "escó" : "escons"} per repartir.` : `Has repartit els <b>${scope.seats}</b> escons.`;
+  const full = left > 0 && esFree() <= 0 ? ` <span class="pr-cat">El Congrés ja és ple: allibera un escó a Espanya per afegir-ne aquí.</span>` : "";
+  return (left > 0 ? `Queden <b>${left}</b> ${left === 1 ? "escó" : "escons"} per repartir.` : `Has repartit els <b>${scope.seats}</b> escons.`) + full;
 }
 const pctFmt = v => v.toLocaleString("ca-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 const deltaTxt = d => (d && live.cmp && sumOf(live.tab) > 0 ? `<span class="pr-delta ${d > 0 ? "up" : "down"}">${d > 0 ? "+" : ""}${d}</span>` : "");
@@ -4140,13 +4144,14 @@ function renderPorra() {
   $("#porraHint").textContent = scope.id === "cat"
     ? "Reparteix els 48 escons de Catalunya: es distribueixen sols entre les demarcacions i també compten al Congrés."
     : isEs
-      ? "Catalunya ja hi compta. Reparteix els 302 escons de la resta d'Espanya."
+      ? "Reparteix els 350 escons del Congrés. Si has fet la porra de Catalunya, hi compta com a mínim de cada partit."
       : `Reparteix els ${scope.seats} escons de ${scope.n}. Catalunya i el Congrés se sumen sols.`;
   $("#porraLeft").innerHTML = seatsLeftHtml(scope);
   const cat = catCounts();
   $("#porraRows").innerHTML = scope.order.map(id => {
     const name = pName(id, scope.id), v = counts[id] || 0, r = real ? (real[id] || 0) : null, rf = ref[id] || 0;
-    const fromCat = isEs ? (cat[id] || 0) : 0, max = isEs ? ES_REST + fromCat : scope.seats;
+    const fromCat = isEs ? (cat[id] || 0) : 0, max = isEs ? v + esFree() : scope.seats;
+    const plusOff = isEs ? esFree() <= 0 : (v >= max || catSeatBlocked(id));
     const p23 = !isEs && REF_2023[scope.id].pct ? REF_2023[scope.id].pct[id] : null;
     const ref23 = live.cmp ? (p23 != null ? `2023: ${pctFmt(p23)} % · ${rf} ${rf === 1 ? "escó" : "escons"}` : `2023: ${rf}`) : "";
     const sub = r !== null ? `Resultat ${r} escons` : [fromCat ? `Inclou ${fromCat} de Catalunya` : "", ref23].filter(Boolean).join(" · ");
@@ -4155,9 +4160,9 @@ function renderPorra() {
       <div class="pr-step"><span class="pr-dwrap">${deltaTxt(v - rf)}</span>
         <button type="button" data-pid="${id}" data-d="-1" aria-label="Treure un escó a ${esc(name)}" ${v - fromCat <= 0 ? "disabled" : ""}>−</button>
         <output>${v}</output>
-        <button type="button" data-pid="${id}" data-d="1" aria-label="Afegir un escó a ${esc(name)}" ${v >= max || (isEs && ES_REST - restSum() === 0) ? "disabled" : ""}>+</button>
+        <button type="button" data-pid="${id}" data-d="1" aria-label="Afegir un escó a ${esc(name)}" ${plusOff ? "disabled" : ""}>+</button>
       </div>
-      <input type="range" class="pr-range" min="0" max="${max}" step="1" value="${v}" data-pid="${id}" aria-label="Escons de ${esc(name)}" style="--fill:${(v / max) * 100}%">
+      <input type="range" class="pr-range" min="0" max="${Math.max(1, max)}" step="1" value="${v}" data-pid="${id}" aria-label="Escons de ${esc(name)}" style="--fill:${max ? (v / max) * 100 : 0}%">
     </div>`;
   }).join("");
   const cmp = $("#porraCompare");
@@ -4176,7 +4181,7 @@ function renderLive() { renderLiveStatus(); renderLiveMap(); renderPorra(); }
 // Escons de Catalunya i de les demarcacions (sense %): si una demarcació és plena, l'escó el perd el partit que en té més
 function addSeatIn(dId, id) {
   const n = SC[dId].seats, st = porra[dId];
-  if (st[id] >= n) return false;
+  if (st[id] >= n || catSeatBlocked(id)) return false; // el Congrés ja és ple per a aquest partit
   if (n - CAT_ORDER.reduce((a, x) => a + st[x], 0) <= 0) {
     const donor = CAT_ORDER.filter(x => x !== id && st[x] > 0).sort((a, b) => st[b] - st[a])[0];
     if (!donor) return false;
@@ -4216,13 +4221,14 @@ function setScopeSeats(scopeId, id, value) {
 }
 
 // Congrés (resta d'Espanya): `value` és el total del partit (Catalunya inclosa)
-// Mai es treuen escons d'altres partits: només es pot pujar fins als escons que queden lliures
+// Mai es treuen escons d'altres partits: només es pot pujar fins als escons lliures del Congrés (350),
+// i mai per sota dels escons que el partit té a Catalunya
 function setSeats(scopeId, id, value) {
-  const fromCat = catCounts()[id] || 0, cur = porra.es[id], free = ES_REST - restSum() + cur;
-  const v = Math.max(0, Math.min(free, Math.round(value) - fromCat));
-  if (v === cur) return false;
+  const fromCat = catCounts()[id] || 0, cur = porraOf("es")[id] || 0;
+  const v = Math.max(fromCat, Math.min(cur + esFree(), Math.round(value)));
+  if (v === cur && porra.es[id] === v) return false;
   porra.es[id] = v; live.madeAt = new Date();
-  return true;
+  return v !== cur;
 }
 function afterPorraChange(full) {
   if (full) renderPorra();
@@ -4230,12 +4236,12 @@ function afterPorraChange(full) {
     const scope = SC[live.tab], counts = porraOf(scope.id), ref = refOf(scope.id), isEs = scope.id === "es", cat = catCounts();
     document.querySelectorAll("#porraRows .pr-row").forEach(row => {
       const id = row.dataset.row, rg = row.querySelector(".pr-range"), v = counts[id] || 0;
-      const fromCat = isEs ? (cat[id] || 0) : 0, mx = isEs ? ES_REST + fromCat : scope.seats;
-      rg.max = mx; rg.value = v; rg.style.setProperty("--fill", `${(v / mx) * 100}%`);
+      const fromCat = isEs ? (cat[id] || 0) : 0, mx = isEs ? v + esFree() : scope.seats;
+      rg.max = Math.max(1, mx); rg.value = v; rg.style.setProperty("--fill", `${mx ? (v / mx) * 100 : 0}%`);
       row.querySelector(".pr-step output").textContent = v;
       row.querySelector(".pr-dwrap").innerHTML = deltaTxt(v - (ref[id] || 0));
       row.querySelector('[data-d="-1"]').disabled = v - fromCat <= 0;
-      row.querySelector('[data-d="1"]').disabled = v >= mx || (isEs && ES_REST - restSum() === 0);
+      row.querySelector('[data-d="1"]').disabled = isEs ? esFree() <= 0 : (v >= mx || catSeatBlocked(id));
     });
     renderPorraDots(scope.id);
     $("#porraLeft").innerHTML = seatsLeftHtml(scope);
@@ -4388,8 +4394,9 @@ function drawSharePorra(ctx, box, F, scopeId) {
 }
 
 initChartDOM();
-// Enllaç directe a la porra: /porra (o /#porra)
-const OPEN_PORRA = location.pathname.replace(/\/$/, "") === "/porra" || location.hash === "#porra";
+// La web s'obre directament a la Porra 29N. La portada del test continua accessible
+// des del logotip i «Tornar a l'inici» (i amb l'enllaç /#inici)
+const OPEN_PORRA = location.hash !== "#inici";
 $("#q").value = "Habitatge";
 search("Habitatge");
 showParty();
