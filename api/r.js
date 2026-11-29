@@ -9,7 +9,7 @@ export function GET(request) {
   const url = new URL(request.url);
   const origin = url.origin || SITE;
   const r = parseResult(url.searchParams);
-  const image = r ? `${origin}/api/og?c=${r.code}` : `${origin}/og-image.png`;
+  const image = !r ? `${origin}/og-image.png` : r.type === "porra" && !r.code.startsWith("p") ? `${origin}/api/og?porra=${r.code}` : `${origin}/api/og?c=${r.code}`;
   const title = !r ? "Com orientes el teu vot el 29N?"
     : r.type === "porra" ? `La meva porra del 29N ${r.scope === "es" ? "al Congrés" : "a Catalunya"}: ${r.top.n} ${r.top.seats} escons`
     : `${r.mode === "matrix" ? "On em situo de cara al 29N" : "La meva afinitat de cara al 29N"}: ${r.top.f} ${r.top.affinity}%`;
@@ -17,7 +17,7 @@ export function GET(request) {
     ? "Fes la teva porra del 29N, per demarcació, per a Catalunya i per al Congrés, a la Brúixola 29N."
     : "Fes el test de la Brúixola 29N i descobreix quin programa electoral s'acosta més a les teves idees.";
   const landing = r && r.type === "porra" ? "/porra" : "/";
-  const pageUrl = !r ? `${origin}/` : r.type === "porra" ? `${origin}/porra/${r.code.slice(1)}` : `${origin}/r/${r.code}`;
+  const pageUrl = !r ? `${origin}/` : r.type === "porra" ? `${origin}/porra/${r.code.startsWith("p") ? r.code.slice(1) : r.code}` : `${origin}/r/${r.code}`;
   const html = `<!DOCTYPE html>
 <html lang="ca">
 <head>

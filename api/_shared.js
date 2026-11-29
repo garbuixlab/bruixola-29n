@@ -69,8 +69,40 @@ function parsePorraCode(code) {
     parties: CAT_ORDER.map((id, j) => ({ id, v: PORRA_COLORS[id][1], seats: dem[k][j] })) }));
   return { type: "porra", scope, seatsTotal: seats, parties, top, total, hora, code, demarcacions };
 }
+// Codi curt de la porra (/porra/c… o /porra/e…): base mixta en base64url, mateix ordre que index.html (porraCode)
+function parseShortPorra(code) {
+  if (!/^[ce][A-Za-z0-9_-]{1,40}$/.test(code)) return null;
+  const scope = code[0] === "e" ? "es" : "cat";
+  let n = 0n;
+  for (const ch of code.slice(1)) n = n * 64n + BigInt(CODE_ABC.indexOf(ch));
+  const bases = [1441, ...(scope === "es" ? ES_ORDER.map(() => 351) : ["bcn", "tgn", "gir", "lle"].flatMap(k => CAT_ORDER.map(() => DEMARC_SEATS[k] + 1)))];
+  const digits = new Array(bases.length);
+  for (let i = bases.length - 1; i >= 0; i--) { const b = BigInt(bases[i]); digits[i] = Number(n % b); n /= b; }
+  if (n !== 0n) return null; // massa llarg: no és un codi vàlid
+  const t = digits[0], sum = a => a.reduce((x, y) => x + y, 0);
+  const hora = t > 0 ? `${String(Math.floor((t - 1) / 60)).padStart(2, "0")}:${String((t - 1) % 60).padStart(2, "0")}` : null;
+  let counts, demarcacions = null;
+  if (scope === "es") {
+    counts = digits.slice(1);
+    if (sum(counts) > 350) return null;
+  } else {
+    const dem = {}; let i = 1;
+    for (const k of ["bcn", "tgn", "gir", "lle"]) { dem[k] = CAT_ORDER.map(() => digits[i++]); if (sum(dem[k]) > DEMARC_SEATS[k]) return null; }
+    counts = CAT_ORDER.map((_, j) => dem.bcn[j] + dem.tgn[j] + dem.gir[j] + dem.lle[j]);
+    demarcacions = ["bcn", "tgn", "gir", "lle"].map(k => ({ id: k, seats: DEMARC_SEATS[k], parties: CAT_ORDER.map((id, j) => ({ id, v: PORRA_COLORS[id][1], seats: dem[k][j] })) }));
+  }
+  const order = scope === "es" ? ES_ORDER : CAT_ORDER, total = sum(counts);
+  if (!total) return null;
+  const parties = order.map((id, j) => { const [nm, v, nEs] = PORRA_COLORS[id]; return { id, n: (scope === "es" && nEs) || nm, v, seats: counts[j] }; });
+  const top = [...parties].sort((a, b) => b.seats - a.seats)[0];
+  return { type: "porra", scope, seatsTotal: scope === "es" ? 350 : 48, parties, top, total, hora, code, demarcacions };
+}
+
 export function parseResult(params) {
-  if (params.get("porra")) return parsePorraCode("p" + params.get("porra")); // porra /porra/<codi>
+  if (params.get("porra")) { // porra /porra/<codi>: curt (c…/e…) o llarg (enllaços d'abans)
+    const v = params.get("porra");
+    return /^[ce]/.test(v) && v.length < 39 ? parseShortPorra(v) : parsePorraCode("p" + v);
+  }
   if ((params.get("c") || "").startsWith("p")) return parsePorraCode(params.get("c")); // porra (enllaços antics /r/p<codi>)
   if (params.get("c")) { params = decodeCode(params.get("c")); if (!params) return null; } // enllaç curt /r/<codi>
   const a = (params.get("a") || "").split(",");

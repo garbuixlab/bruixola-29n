@@ -3646,22 +3646,19 @@ const shareState = { fmt: "1x1", mode: "cluster", porraScope: "cat", file: null,
 // Codi curt de l'enllaç compartit (10 caràcters): 6 afinitats × 7 bits (127 = sense dada),
 // eix econòmic i territorial × 8 bits (de -100 a 100, desplaçats +100), 1 bit per al mapa; 60 bits en base64url.
 const CODE_ABC = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789-_";
-// Porra: enllaç «p» + 39 caràcters (234 bits): àmbit compartit (1 bit), Espanya 13 × 9 bits,
-// Barcelona 7 × 6 bits, Tarragona, Girona i Lleida 7 × 3 bits, i l'hora en minuts (11 bits; 2047 = sense hora).
+// Porra: enllaç curt /porra/<c|e><codi>. Només porta l'àmbit compartit (Catalunya per demarcació, o el
+// Congrés) i l'hora, empaquetats en base mixta (BigInt) i escrits en base64url: com més buida, més curt.
 const porraCode = () => {
-  const b = (v, n) => v.toString(2).padStart(n, "0");
-  let bits = (shareState.porraScope === "es" ? "1" : "0")
-    + ES_ORDER.map(id => b(porra.es[id], 9)).join("")
-    + CAT_ORDER.map(id => b(porra.bcn[id], 6)).join("")
-    + ["tgn", "gir", "lle"].map(d => CAT_ORDER.map(id => b(porra[d][id], 3)).join("")).join("");
   const p = live.madeAt && pollsClosed() ? madridParts(live.madeAt) : null;
-  bits += b(p ? (+p.hour) * 60 + (+p.minute) : 2047, 11);
-  let code = "p";
-  for (let i = 0; i < bits.length; i += 6) code += CODE_ABC[parseInt(bits.slice(i, i + 6).padEnd(6, "0"), 2)];
-  return code;
+  const digits = [[p ? (+p.hour) * 60 + (+p.minute) + 1 : 0, 1441]]; // 0 = sense hora (va primer: així no allarga)
+  if (shareState.porraScope === "es") { const c = porraOf("es"); ES_ORDER.forEach(id => digits.push([c[id] || 0, 351])); }
+  else DEMARCS.forEach(d => CAT_ORDER.forEach(id => digits.push([porra[d.id][id], d.seats + 1])));
+  let n = 0n; digits.forEach(([v, base]) => { n = n * BigInt(base) + BigInt(v); });
+  let out = ""; do { out = CODE_ABC[Number(n % 64n)] + out; n /= 64n; } while (n > 0n);
+  return (shareState.porraScope === "es" ? "e" : "c") + out;
 };
 const personalUrl = () => {
-  if (shareState.mode === "porra") return `${SHARE_URL}porra/${porraCode().slice(1)}`; // /porra/<codi>
+  if (shareState.mode === "porra") return `${SHARE_URL}porra/${porraCode()}`; // /porra/<c|e><codi>
   const aff = P.map(p => { const n = nodes.find(x => x.id === p.id); return n && n.affinity !== null ? n.affinity : null; });
   const ax = v => Math.max(-100, Math.min(100, Math.round(v || 0))) + 100;
   const bits = aff.map(v => (v === null ? 127 : v).toString(2).padStart(7, "0")).join("")
